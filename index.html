@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Fakt dne o lidském těle a pohybu. Každý den jeden ověřený fakt pro žáky a rodiče, se zdroji.">
+  <meta name="theme-color" content="#f4efe6">
+  <title>Fakt dne · Tělo a pohyb</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="hlavicka">
+    <p class="znacka">Tělo a pohyb</p>
+    <p class="datum" id="datum">Fakt dne</p>
+  </header>
+
+  <main id="obsah">
+    <article class="plakat" id="plakat">
+      <p class="kategorie" id="kategorie"></p>
+      <h1 id="fakt">Načítá se dnešní fakt…</h1>
+      <button type="button" class="vic" id="vic" hidden aria-expanded="false" aria-controls="podrobnosti">
+        Zjistit víc
+      </button>
+      <section id="podrobnosti" class="podrobnosti" hidden>
+        <div id="vysvetleni"></div>
+        <p class="tip" id="tip" hidden></p>
+        <h2>Zdroje</h2>
+        <ul id="zdroje"></ul>
+      </section>
+    </article>
+    <noscript>
+      <p class="bez-js">Tahle stránka vybere fakt podle dnešního data v Česku a potřebuje zapnutý JavaScript. Žádné sledování nepoužívá.</p>
+    </noscript>
+  </main>
+
+  <footer class="pata">
+    <p>Vzdělávací materiál pro žáky a rodiče. Nenahrazuje radu lékaře ani vyšetření. Zdroje jsou u tlačítka Zjistit víc. Naposledy ověřeno 29.&nbsp;11.&nbsp;2026.</p>
+    <p>Gabriel Pták, učitel tělesné výchovy, ZŠ VIDA Chýně. Všichni dnes vidí stejný fakt. O půlnoci v Česku se vymění.</p>
+  </footer>
+
+  <script src="data/facts.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
