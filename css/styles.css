@@ -107,10 +107,12 @@ main {
 }
 .lice img {
   display: block;
-  width: calc(100% + 0.2rem);
-  margin: 0 -0.1rem 1.1rem;
-  max-height: 36vh;
+  width: 100%;
+  margin: 0 0 1.15rem;
+  aspect-ratio: 16 / 9;
+  max-height: 30vh;
   object-fit: cover;
+  object-position: center;
   border-radius: 1.05rem;
 }
 .lice img[hidden] { display: none; }
@@ -270,7 +272,8 @@ dialog::backdrop { background: rgba(16, 14, 12, 0.46); }
 
 @media (max-width: 640px) {
   h1 { letter-spacing: -0.02em; }
-  .karta, .lice { min-height: min(62vh, 34rem); }
+  .karta, .lice { min-height: min(70vh, 36rem); }
+  .lice img { max-height: 22vh; }
   .den { min-height: 3.2rem; }
   .den small { display: none; }
 }
