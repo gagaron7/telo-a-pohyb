@@ -64,39 +64,117 @@ main {
   padding: 0.25rem 1rem 1.25rem;
 }
 
-.ramec {
+.perspektiva {
   width: min(44rem, 100%);
+  perspective: 1600px;
+}
+
+.karta {
+  position: relative;
+  min-height: min(68vh, 38rem);
+  transform-style: preserve-3d;
+  transition: transform 0.65s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.karta.otocena { transform: rotateY(180deg); }
+.karta.otocena .lice { pointer-events: none; }
+
+.lice, .rub {
+  position: absolute;
+  inset: 0;
+  border-radius: 1.6rem;
   background: var(--card);
   border: 1px solid var(--line);
-  border-radius: 1.6rem;
   box-shadow: var(--shadow);
-  padding: 0.7rem 0.7rem 1.35rem;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
 }
 
-.ramec img {
-  display: block;
-  width: 100%;
-  height: auto;
-  max-height: 34vh;
-  object-fit: contain;
-  border-radius: 1.1rem;
-  background: #f4efe6;
+.lice {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 1.6rem 1.35rem 2.4rem;
+  cursor: pointer;
+  outline: none;
 }
+.lice:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 4px;
+}
+.lice.s-obrazkem {
+  justify-content: flex-start;
+  padding-top: 0.75rem;
+}
+.lice img {
+  display: block;
+  width: calc(100% + 0.2rem);
+  margin: 0 -0.1rem 1.1rem;
+  max-height: 36vh;
+  object-fit: cover;
+  border-radius: 1.05rem;
+}
+.lice img[hidden] { display: none; }
 
 h1 {
-  margin: 0.85rem 0.45rem 0.15rem;
-  font-size: clamp(1.7rem, 3.4vw + 0.7rem, 3.15rem);
+  margin: 0;
+  font-size: clamp(1.75rem, 3.5vw + 0.65rem, 3.2rem);
   line-height: 1.16;
   letter-spacing: -0.03em;
   font-weight: 720;
   text-wrap: pretty;
 }
 
-.rada {
-  display: flex;
-  gap: 0.75rem;
+.otoc, .otoc-zpet {
+  position: absolute;
+  right: 0.85rem;
+  bottom: 0.85rem;
+  width: 2.1rem;
+  height: 2.1rem;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: color-mix(in srgb, var(--card) 72%, transparent);
+  color: var(--muted);
+  display: grid;
+  place-items: center;
+  padding: 0;
 }
+.otoc svg, .otoc-zpet svg, .ikona svg {
+  width: 1.15rem;
+  height: 1.15rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.lice:hover .otoc,
+.otoc-zpet:hover { color: var(--accent); border-color: var(--accent); }
 
+.rub {
+  transform: rotateY(180deg);
+  overflow: hidden;
+}
+.rub-scroll {
+  height: 100%;
+  overflow: auto;
+  padding: 1.35rem 1.35rem 3.2rem;
+  font-size: clamp(1.05rem, 0.35vw + 1rem, 1.22rem);
+  line-height: 1.55;
+}
+.rub-scroll p { margin: 0 0 0.9rem; }
+.rub-scroll h2 {
+  margin: 1.35rem 0 0.55rem;
+  font-size: 0.82rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  font-weight: 700;
+}
+.rub-scroll ul { margin: 0; padding: 0; list-style: none; }
+.rub-scroll li { margin: 0.45rem 0; }
+.rub-scroll a { color: var(--ink); text-underline-offset: 0.18em; }
+
+.rada { display: flex; gap: 0.75rem; }
 .ikona {
   width: 3.1rem;
   height: 3.1rem;
@@ -109,17 +187,9 @@ h1 {
   cursor: pointer;
   padding: 0;
 }
-.ikona svg {
-  width: 1.45rem;
-  height: 1.45rem;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.8;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
+.ikona svg { width: 1.45rem; height: 1.45rem; }
 .ikona:hover { border-color: var(--accent); color: var(--accent); }
-.ikona:focus-visible, a:focus-visible {
+.ikona:focus-visible, a:focus-visible, .otoc-zpet:focus-visible {
   outline: 3px solid var(--focus);
   outline-offset: 3px;
 }
@@ -153,28 +223,7 @@ dialog::backdrop { background: rgba(16, 14, 12, 0.46); }
   padding: 1rem 1.15rem 1.3rem;
   overflow: auto;
   max-height: calc(85vh - 4.5rem);
-  font-size: clamp(1.05rem, 0.4vw + 1rem, 1.28rem);
-  line-height: 1.5;
 }
-.dialog-telo h3 {
-  margin: 1.1rem 0 0.35rem;
-  font-size: 0.95rem;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  color: var(--muted);
-}
-.dialog-telo h3:first-child { margin-top: 0; }
-.dialog-telo p { margin: 0 0 0.75rem; }
-.mytus, .pravda, .tip {
-  border-radius: 0.8rem;
-  padding: 0.8rem 0.9rem;
-  margin: 0 0 0.9rem;
-}
-.mytus { background: color-mix(in srgb, #c46b4a 16%, var(--card)); }
-.pravda { background: color-mix(in srgb, var(--accent) 14%, var(--card)); }
-.tip { background: color-mix(in srgb, #d7a441 22%, var(--card)); }
-#zdroje-telo { list-style: none; margin: 0; }
-#zdroje-telo a { color: var(--ink); }
 .mesic-rada {
   display: flex;
   align-items: center;
@@ -221,16 +270,23 @@ dialog::backdrop { background: rgba(16, 14, 12, 0.46); }
 
 @media (max-width: 640px) {
   h1 { letter-spacing: -0.02em; }
+  .karta, .lice { min-height: min(62vh, 34rem); }
   .den { min-height: 3.2rem; }
   .den small { display: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  * { scroll-behavior: auto !important; }
+  .karta { transition: none; transform: none; }
+  .rub { transform: none; visibility: hidden; }
+  .karta.otocena { transform: none; }
+  .karta.otocena .lice { visibility: hidden; }
+  .karta.otocena .rub { visibility: visible; }
 }
 
 @media print {
-  .lista, .rada, footer, dialog { display: none !important; }
+  .lista, .rada, .otoc, .otoc-zpet, footer, dialog { display: none !important; }
+  .perspektiva, .karta, .lice, .rub { position: static; transform: none; box-shadow: none; min-height: 0; }
+  .rub { visibility: visible; }
+  .lice { display: block; }
   body { background: #fff; color: #000; }
-  .ramec { box-shadow: none; }
 }

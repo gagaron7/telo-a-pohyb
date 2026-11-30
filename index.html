@@ -17,17 +17,24 @@
   </header>
 
   <main>
-    <article class="ramec" id="ramec">
-      <img id="obrazek" alt="" width="640" height="360">
-      <h1 id="veta">Načítá se…</h1>
-    </article>
+    <div class="perspektiva">
+      <div class="karta" id="karta">
+        <div class="lice" id="lice" tabindex="0" role="button" aria-expanded="false" aria-controls="rub">
+          <img id="obrazek" alt="" hidden>
+          <h1 id="veta">Načítá se…</h1>
+          <span class="otoc" aria-hidden="true" title="Otočit">
+            <svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.2-5.5"/><path d="M20 4v5h-5"/></svg>
+          </span>
+        </div>
+        <div class="rub" id="rub" tabindex="-1" aria-label="Vysvětlení a zdroje">
+          <div class="rub-scroll" id="rub-scroll"></div>
+          <button type="button" class="otoc otoc-zpet" id="otoc-zpet" aria-label="Otočit kartu zpět" title="Otočit zpět">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.2-5.5"/><path d="M20 4v5h-5"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
     <div class="rada" role="toolbar" aria-label="K výroku">
-      <button type="button" class="ikona" id="btn-detail" aria-haspopup="dialog" aria-controls="dialog-detail" aria-label="Vysvětlení" title="Vysvětlení">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v6M12 8h.01"/></svg>
-      </button>
-      <button type="button" class="ikona" id="btn-zdroje" aria-haspopup="dialog" aria-controls="dialog-zdroje" aria-label="Zdroje" title="Zdroje">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5.5h11a2 2 0 0 1 2 2V19l-4-2-4 2-4-2-4 2V7.5a2 2 0 0 1 2-2z"/></svg>
-      </button>
       <button type="button" class="ikona" id="btn-sdilet" aria-label="Sdílet odkaz na tento den" title="Sdílet">
         <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="12" r="2"/><circle cx="17" cy="7" r="2"/><circle cx="17" cy="17" r="2"/><path d="M8 11.2 15 8.2M8 12.8l7 3"/></svg>
       </button>
@@ -36,27 +43,7 @@
     <noscript><p class="bez-js">Stránka vybírá výrok podle data a potřebuje JavaScript.</p></noscript>
   </main>
 
-  <footer>Gabriel Pták · Radikální tělesná výchova pro 21. století</footer>
-
-  <dialog id="dialog-detail" aria-labelledby="detail-nadpis">
-    <div class="dialog-hlava">
-      <h2 id="detail-nadpis">Vysvětlení</h2>
-      <button type="button" class="ikona" data-zavri aria-label="Zavřít" title="Zavřít">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
-      </button>
-    </div>
-    <div class="dialog-telo" id="detail-telo"></div>
-  </dialog>
-
-  <dialog id="dialog-zdroje" aria-labelledby="zdroje-nadpis">
-    <div class="dialog-hlava">
-      <h2 id="zdroje-nadpis">Zdroje</h2>
-      <button type="button" class="ikona" data-zavri aria-label="Zavřít" title="Zavřít">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
-      </button>
-    </div>
-    <ul class="dialog-telo" id="zdroje-telo"></ul>
-  </dialog>
+  <footer>Gabriel Pták · Tělesná výchova pro 21. století</footer>
 
   <dialog id="dialog-kalendar" aria-labelledby="kalendar-nadpis">
     <div class="dialog-hlava">

@@ -4,14 +4,17 @@
   var banka = window.FAKT_DNE;
   var veta = document.getElementById("veta");
   var obrazek = document.getElementById("obrazek");
+  var lice = document.getElementById("lice");
+  var rub = document.getElementById("rub");
+  var rubScroll = document.getElementById("rub-scroll");
+  var karta = document.getElementById("karta");
   var ohlas = document.getElementById("ohlas");
-  var detailTelo = document.getElementById("detail-telo");
-  var zdrojeTelo = document.getElementById("zdroje-telo");
   var mriz = document.getElementById("mriz");
   var mesicNazev = document.getElementById("mesic-nazev");
   var mesice = ["leden", "únor", "březen", "duben", "květen", "červen", "červenec", "srpen", "září", "říjen", "listopad", "prosinec"];
   var posledni = null;
   var pohled = null;
+  var aktualniId = "";
 
   function esc(text) {
     return String(text).replace(/[&<>"']/g, function (ch) {
@@ -71,6 +74,31 @@
     return null;
   }
 
+  function dialogOtevreny() {
+    return !!document.querySelector("dialog[open]");
+  }
+
+  function jeOtocena() {
+    return karta.classList.contains("otocena");
+  }
+
+  function otoc(naRub) {
+    var chci = typeof naRub === "boolean" ? naRub : !jeOtocena();
+    karta.classList.toggle("otocena", chci);
+    lice.setAttribute("aria-expanded", chci ? "true" : "false");
+    lice.setAttribute("aria-label", chci ? "Otočit kartu zpět na výrok" : "Otočit kartu a zobrazit vysvětlení");
+    if (chci) {
+      lice.tabIndex = -1;
+      rub.tabIndex = 0;
+      rub.focus();
+      rubScroll.scrollTop = 0;
+    } else {
+      rub.tabIndex = -1;
+      lice.tabIndex = 0;
+      lice.focus();
+    }
+  }
+
   function otevri(dialog, tlacitko) {
     posledni = tlacitko || document.activeElement;
     if (tlacitko) tlacitko.setAttribute("aria-expanded", "true");
@@ -81,44 +109,58 @@
 
   function zavri(dialog) {
     dialog.close();
-    document.querySelectorAll("[aria-expanded='true']").forEach(function (el) {
+    document.querySelectorAll(".ikona[aria-expanded='true']").forEach(function (el) {
       el.setAttribute("aria-expanded", "false");
     });
     if (posledni && posledni.focus) posledni.focus();
   }
 
+  function nastavObrazek(id) {
+    obrazek.hidden = true;
+    obrazek.removeAttribute("src");
+    lice.classList.remove("s-obrazkem");
+    var kandidati = ["images/" + id + ".webp", "images/" + id + ".jpg"];
+    function zkus(i) {
+      if (i >= kandidati.length || aktualniId !== id) return;
+      var test = new Image();
+      test.onload = function () {
+        if (aktualniId !== id) return;
+        obrazek.src = kandidati[i];
+        obrazek.hidden = false;
+        lice.classList.add("s-obrazkem");
+      };
+      test.onerror = function () { zkus(i + 1); };
+      test.src = kandidati[i];
+    }
+    zkus(0);
+  }
+
   function ukaz(iso) {
     var id = idProDen(iso);
     var fakt = banka.items[id];
+    aktualniId = id;
     var k = rozpad(iso);
     document.title = "Fakt dne · " + k.d + ". " + k.m + ". " + k.y;
     veta.textContent = fakt.claim;
-    obrazek.src = fakt.image;
     document.getElementById("btn-kalendar").setAttribute("aria-label", "Kalendář a archiv, " + k.d + ". " + k.m + ". " + k.y);
+    nastavObrazek(id);
+    if (jeOtocena()) otoc(false);
 
-    var html = "";
-    if (fakt.kind === "mytus" && fakt.myth) {
-      html += "<p class=\"mytus\"><strong>Mýtus. </strong>" + esc(fakt.myth) + "</p>";
-      html += "<p class=\"pravda\"><strong>Jak to je doopravdy. </strong>" + esc(fakt.claim) + "</p>";
-    }
-    html += "<h3>Co to znamená</h3><p>" + esc(fakt.means) + "</p>";
-    html += "<h3>Proč to tak je</h3><p>" + esc(fakt.why) + "</p>";
-    html += "<h3>Co z toho plyne</h3><p>" + esc(fakt.leads) + "</p>";
-    if (fakt.tip) html += "<p class=\"tip\"><strong>Tip pro rodinu. </strong>" + esc(fakt.tip) + "</p>";
-    detailTelo.innerHTML = html;
-
-    zdrojeTelo.innerHTML = (fakt.sources || []).map(function (z) {
+    var html = (fakt.body || []).map(function (odstavec) {
+      return "<p>" + esc(odstavec) + "</p>";
+    }).join("");
+    html += "<h2>Zdroje</h2><ul>" + (fakt.sources || []).map(function (z) {
       return "<li><a href=\"" + esc(z[1]) + "\" target=\"_blank\" rel=\"noopener noreferrer\" referrerpolicy=\"no-referrer\">" +
         esc(z[0]) + "<span class=\"sr\"> (otevře se na nové kartě)</span></a></li>";
-    }).join("");
+    }).join("") + "</ul>";
+    rubScroll.innerHTML = html;
   }
 
   function nastavAdresu(iso, push) {
     var url = new URL(location.href);
     url.searchParams.set("d", iso);
     url.hash = "";
-    var fn = push ? "pushState" : "replaceState";
-    history[fn]({ d: iso }, "", url.pathname + url.search);
+    history[push ? "pushState" : "replaceState"]({ d: iso }, "", url.pathname + url.search);
   }
 
   function vyber(iso, push) {
@@ -164,31 +206,45 @@
     return;
   }
 
-  document.querySelectorAll("dialog").forEach(function (dialog) {
-    dialog.querySelector("[data-zavri]").addEventListener("click", function () { zavri(dialog); });
-    dialog.addEventListener("cancel", function () {
-      document.querySelectorAll("[aria-expanded='true']").forEach(function (el) {
-        el.setAttribute("aria-expanded", "false");
-      });
-    });
-    dialog.addEventListener("close", function () {
-      document.querySelectorAll("[aria-expanded='true']").forEach(function (el) {
-        el.setAttribute("aria-expanded", "false");
-      });
-    });
+  lice.addEventListener("click", function () { otoc(true); });
+  lice.addEventListener("keydown", function (e) {
+    if (e.key === "Enter" || e.key === " ") {
+      e.preventDefault();
+      otoc(true);
+    }
+  });
+  document.getElementById("otoc-zpet").addEventListener("click", function (e) {
+    e.stopPropagation();
+    otoc(false);
+  });
+  rub.addEventListener("click", function (e) {
+    if (e.target.closest("a, button")) return;
+    otoc(false);
+  });
+  rub.addEventListener("keydown", function (e) {
+    if ((e.key === "Enter" || e.key === " ") && !e.target.closest("a")) {
+      e.preventDefault();
+      otoc(false);
+    }
+  });
+  document.addEventListener("keydown", function (e) {
+    if (e.key !== "Escape" || !jeOtocena()) return;
+    if (e.target.closest && e.target.closest("dialog")) return;
+    e.preventDefault();
+    otoc(false);
   });
 
-  document.getElementById("btn-detail").addEventListener("click", function () {
-    otevri(document.getElementById("dialog-detail"), this);
+  var dialog = document.getElementById("dialog-kalendar");
+  dialog.querySelector("[data-zavri]").addEventListener("click", function () { zavri(dialog); });
+  dialog.addEventListener("close", function () {
+    var btn = document.getElementById("btn-kalendar");
+    btn.setAttribute("aria-expanded", "false");
   });
-  document.getElementById("btn-zdroje").addEventListener("click", function () {
-    otevri(document.getElementById("dialog-zdroje"), this);
-  });
+
   document.getElementById("btn-kalendar").addEventListener("click", function () {
-    var ted = rozpad(new URLSearchParams(location.search).get("d") || prahaDnes());
-    pohled = ted;
+    pohled = rozpad(new URLSearchParams(location.search).get("d") || prahaDnes());
     kresliMesic();
-    otevri(document.getElementById("dialog-kalendar"), this);
+    otevri(dialog, this);
   });
   document.getElementById("mesic-zpet").addEventListener("click", function () {
     pohled.m -= 1;
@@ -205,7 +261,7 @@
     if (!btn || btn.disabled) return;
     vyber(btn.getAttribute("data-den"), true);
     kresliMesic();
-    zavri(document.getElementById("dialog-kalendar"));
+    zavri(dialog);
   });
 
   document.getElementById("btn-sdilet").addEventListener("click", function () {
@@ -216,9 +272,7 @@
     var cil = url.toString();
     var hotovo = function () { ohlas.textContent = "Odkaz na tento den je zkopírovaný."; };
     if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(cil).then(hotovo).catch(function () {
-        ohlas.textContent = cil;
-      });
+      navigator.clipboard.writeText(cil).then(hotovo).catch(function () { ohlas.textContent = cil; });
     } else {
       ohlas.textContent = cil;
     }
@@ -234,6 +288,7 @@
   var start = zAdresy();
   var dnes = prahaDnes();
   if (!start || start < banka.launch || start > dnes) start = dnes;
+  lice.setAttribute("aria-label", "Otočit kartu a zobrazit vysvětlení");
   ukaz(start);
   nastavAdresu(start, false);
   pohled = rozpad(start);
