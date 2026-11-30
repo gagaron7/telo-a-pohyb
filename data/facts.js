@@ -17,7 +17,7 @@
     "id": "rust-posilovani",
     "kind": "mytus",
     "topic": "Síla",
-    "claim": "Činky dětem růst do výšky neuberou.",
+    "claim": "Posilování v dětství nebrzdí růst.",
     "body": [
       "Posilování je práce svalu proti odporu. Tím odporem může být činka, guma, lavice nebo vlastní tělo. U dětí nejde o rekordy, ale o čistý pohyb a o pravidelný podnět pro sval i kost.",
       "Drží se u toho představa, že činky růst zastaví. Rostoucí kost má na koncích růstové štěrbiny, měkčí místa, kde ještě přibývá do délky. Zní to, jako by je zátěž mohla zavřít. Stanoviska NSCA a UKSCA říkají něco jiného: není důkaz, že by dobře vedené posilování zhoršilo růst do výšky nebo ubralo dospělou postavu.",
