@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-label="Pět kratších procházek">
+  <rect width="640" height="360" fill="#f4efe6"/>
+  <g fill="none" stroke="#1c2b24" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+    
+    <circle cx="140" cy="200" r="16" fill="#1f4d3a" stroke="#1f4d3a"/>
+    <circle cx="250" cy="200" r="16" fill="#1f4d3a" stroke="#1f4d3a"/>
+    <circle cx="360" cy="200" r="16" fill="#1f4d3a" stroke="#1f4d3a"/>
+    <circle cx="470" cy="200" r="16" fill="#1f4d3a" stroke="#1f4d3a"/>
+    <circle cx="560" cy="200" r="16" stroke="#1f4d3a"/>
+    <path d="M140 230 H560" stroke="#6e8f72"/>
+  
+  </g>
+</svg>

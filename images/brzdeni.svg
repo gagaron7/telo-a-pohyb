@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-label="Běh z kopce">
+  <rect width="640" height="360" fill="#f4efe6"/>
+  <g fill="none" stroke="#1c2b24" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+    
+    <path d="M120 250 L300 140 L520 250" stroke="#6e8f72"/>
+    <circle cx="300" cy="150" r="22" fill="#f4efe6"/>
+    <path d="M300 174 l-20 40 M300 190 l24 36"/>
+    <path d="M430 200 l40 20" stroke="#c46b4a"/>
+  
+  </g>
+</svg>

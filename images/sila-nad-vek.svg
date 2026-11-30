@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-label="Síla roste rychleji než věk">
+  <rect width="640" height="360" fill="#f4efe6"/>
+  <g fill="none" stroke="#1c2b24" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+    
+    <circle cx="180" cy="200" r="36" fill="#f4efe6"/>
+    <path d="M180 240 v40"/>
+    <circle cx="320" cy="170" r="36" fill="#f4efe6"/>
+    <path d="M320 210 v70 M290 240 h60"/>
+    <path d="M430 250 c40-80 70-80 90-20" stroke="#1f4d3a"/>
+  
+  </g>
+</svg>

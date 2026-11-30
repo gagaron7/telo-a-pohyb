@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-label="Zvýrazněný pracující sval">
+  <rect width="640" height="360" fill="#f4efe6"/>
+  <g fill="none" stroke="#1c2b24" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+    
+    <circle cx="230" cy="120" r="26" fill="#f4efe6"/>
+    <path d="M230 150 v100 M190 180 h80"/>
+    <path d="M270 180 q50 10 40 50" stroke="#c46b4a" stroke-width="12"/>
+    <path d="M190 230 q-20 40 20 60" stroke="#1c2b24"/>
+  
+  </g>
+</svg>

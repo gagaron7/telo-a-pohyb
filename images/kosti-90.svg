@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-label="Pravidelná zátěž pro kosti">
+  <rect width="640" height="360" fill="#f4efe6"/>
+  <g fill="none" stroke="#1c2b24" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+    
+    <path d="M160 250 h300" />
+    <path d="M200 250 v-40 M280 250 v-80 M360 250 v-120 M440 250 v-70" stroke="#3d6f8f" stroke-width="12"/>
+    <path d="M360 110 l0-30" stroke="#6e8f72"/>
+  
+  </g>
+</svg>

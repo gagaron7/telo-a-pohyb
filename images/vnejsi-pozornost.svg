@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-label="Pohled na terč, ne na ruku">
+  <rect width="640" height="360" fill="#f4efe6"/>
+  <g fill="none" stroke="#1c2b24" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+    
+    <circle cx="180" cy="170" r="28" fill="#f4efe6"/>
+    <path d="M180 202 v70"/>
+    <path d="M210 190 L360 150" stroke="#1f4d3a"/>
+    <circle cx="430" cy="140" r="34" stroke="#c46b4a" fill="#c46b4a" fill-opacity="0.25"/>
+    <circle cx="430" cy="140" r="8" fill="#c46b4a" stroke="none"/>
+  
+  </g>
+</svg>

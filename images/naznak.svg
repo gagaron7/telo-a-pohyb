@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-label="Poloha na zádech přeškrtnutá">
+  <rect width="640" height="360" fill="#f4efe6"/>
+  <g fill="none" stroke="#1c2b24" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+    
+    <circle cx="180" cy="200" r="24" fill="#f4efe6"/>
+    <path d="M210 200 h160"/>
+    <path d="M250 160 v80" stroke="#c46b4a"/>
+    <path d="M430 120 l70 90 M500 120 l-70 90" stroke="#c46b4a"/>
+  
+  </g>
+</svg>

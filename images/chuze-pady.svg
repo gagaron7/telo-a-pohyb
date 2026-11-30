@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-label="Samotná chůze a rovnováha">
+  <rect width="640" height="360" fill="#f4efe6"/>
+  <g fill="none" stroke="#1c2b24" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+    
+    <circle cx="180" cy="160" r="24" fill="#f4efe6"/>
+    <path d="M180 188 v70 M150 250 l30-20 40 20"/>
+    <path d="M360 110 l60 60 M420 110 l-60 60" stroke="#c46b4a"/>
+    <circle cx="500" cy="200" r="36" stroke="#1f4d3a"/>
+    <path d="M500 176 v48" stroke="#1f4d3a"/>
+  
+  </g>
+</svg>

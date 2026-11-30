@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-label="Tři různé karty cviků">
+  <rect width="640" height="360" fill="#f4efe6"/>
+  <g fill="none" stroke="#1c2b24" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+    
+    <rect x="120" y="90" width="90" height="120" rx="12" stroke="#1f4d3a"/>
+    <rect x="250" y="130" width="90" height="120" rx="12" stroke="#d7a441"/>
+    <rect x="390" y="80" width="90" height="120" rx="12" stroke="#c46b4a"/>
+    <path d="M210 150 H250 M340 190 H390" stroke="#1c2b24"/>
+  
+  </g>
+</svg>

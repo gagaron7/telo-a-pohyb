@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-label="Protažení a přeškrtnuté zranění">
+  <rect width="640" height="360" fill="#f4efe6"/>
+  <g fill="none" stroke="#1c2b24" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+    
+    <circle cx="250" cy="110" r="26" fill="#f4efe6"/>
+    <path d="M250 140 v80 M210 250 l40-40 70 10"/>
+    <path d="M430 90 l70 70 M500 90 l-70 70" stroke="#c46b4a" stroke-width="8"/>
+  
+  </g>
+</svg>

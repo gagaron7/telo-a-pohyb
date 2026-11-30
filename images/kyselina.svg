@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-label="Kapky a přeškrtnutá bolest">
+  <rect width="640" height="360" fill="#f4efe6"/>
+  <g fill="none" stroke="#1c2b24" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+    
+    <path d="M200 90 c30 40 10 70-10 110" stroke="#3d6f8f"/>
+    <path d="M250 100 c20 50 0 80-16 120" stroke="#3d6f8f"/>
+    <path d="M360 110 l80 80 M440 110 l-80 80" stroke="#c46b4a"/>
+    <path d="M300 250 h160" stroke="#1c2b24"/>
+  
+  </g>
+</svg>

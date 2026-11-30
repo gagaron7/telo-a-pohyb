@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-label="Rozcvička s rovnováhou a výskokem">
+  <rect width="640" height="360" fill="#f4efe6"/>
+  <g fill="none" stroke="#1c2b24" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+    
+    <circle cx="160" cy="200" r="22" fill="#f4efe6"/>
+    <path d="M160 224 v50 M140 250 h40"/>
+    <path d="M250 250 l30-40 30 20 30-50 30 30" stroke="#d7a441"/>
+    <circle cx="470" cy="150" r="18" stroke="#6e8f72" fill="#6e8f72" fill-opacity="0.35"/>
+    <path d="M470 168 v40"/>
+  
+  </g>
+</svg>

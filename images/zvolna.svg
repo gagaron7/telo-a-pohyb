@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-label="Postupné zvětšování zátěže">
+  <rect width="640" height="360" fill="#f4efe6"/>
+  <g fill="none" stroke="#1c2b24" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+    
+    <circle cx="140" cy="240" r="14" fill="#1f4d3a" stroke="#1f4d3a"/>
+    <circle cx="260" cy="200" r="20" fill="#1f4d3a" stroke="#1f4d3a"/>
+    <circle cx="400" cy="150" r="28" fill="#1f4d3a" stroke="#1f4d3a"/>
+    <circle cx="530" cy="100" r="34" stroke="#1f4d3a"/>
+  
+  </g>
+</svg>

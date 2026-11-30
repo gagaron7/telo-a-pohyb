@@ -1,529 +1,840 @@
-/* Banka ověřených faktů pro stránku Fakt dne.
-   Pořadí pole je pořadí rotace: stejný kalendářní den v Europe/Prague
-   ukáže všem návštěvníkům stejnou položku. Pořadí neměňte, jinak se
-   posune, který den ukazuje který fakt. Naposledy ověřeno 29. 11. 2026. */
+/* Banka pro Fakt dne.
+   LAUNCH = 2026-11-30 (Europe/Prague).
+   Den D (počet dní od startu) ukazuje ORDER[D], pokud D < ORDER.length.
+   Až kalendář banku přeroste, jede se ORDER[D % CYCLE], kde CYCLE je délka
+   ORDER v den, kdy první kolo skončilo. Tu délku pak nezměníte.
+   Nový fakt přidejte na KONEC pole ORDER dřív, než kalendář dojde na konec.
+   Minulé dny se tím neposunou, protože používají přímý index, ne modulo.
+   Nikdy nevsouvejte doprostřed a neměňte pořadí. */
 (function (root) {
   "use strict";
-
-  var WHO_FS = "https://www.who.int/news-room/fact-sheets/detail/physical-activity";
-  var WHO_NEWS = "https://www.who.int/news/item/26-06-2024-nearly-1.8-billion-adults-at-risk-of-disease-from-not-doing-enough-physical-activity";
-  var WHO_GL = "https://www.who.int/publications/i/item/9789240015128";
-  var WHO_PDF = "https://iris.who.int/server/api/core/bitstreams/faa83413-d89e-4be9-bb01-b24671aef7ca/content";
-  var WHO_BJSM = "https://pmc.ncbi.nlm.nih.gov/articles/PMC7719906/";
-  var WHO_U5 = "https://www.who.int/publications/i/item/9789241550536";
-  var WHO_U5_PDF = "https://iris.who.int/server/api/core/bitstreams/60a1cbaa-2bef-4251-9557-e52ce22112b3/content";
-  var PAG = "https://health.gov/sites/default/files/2019-09/Physical_Activity_Guidelines_2nd_edition.pdf";
-  var ACOG = "https://www.acog.org/womens-health/faqs/exercise-during-pregnancy";
-  var CDC = "https://www.cdc.gov/physical-activity-basics/guidelines/";
-  var CDC_OA = "https://www.cdc.gov/physical-activity-basics/guidelines/older-adults.html";
-  var NHS = "https://www.nhs.uk/live-well/exercise/exercise-health-benefits/";
-  var MZ = "https://ministerstvozdravotnictvi.cz/magazin/pohyb/kolik-pohybu/";
-  var NIAMS_KIDS = "https://www.niams.nih.gov/health-topics/kids-and-their-bones";
-  var NIAMS_EX = "https://www.niams.nih.gov/health-topics/exercise-your-bone-health";
-  var NIAMS_MEN = "https://www.niams.nih.gov/health-topics/osteoporosis-men";
-  var DOI_ADULT = "https://doi.org/10.1016/S2214-109X(24)00150-5";
-  var DOI_ADOL = "https://doi.org/10.1016/j.langlo.2026.104099";
-
-  root.FAKTA = [
-    {
-      id: "definice-pohybu",
-      category: "Obecné přínosy",
-      teaser: "Pohyb není jen sport: podle WHO je to každý pohyb kosterních svalů, který spotřebuje energii, včetně cesty do školy nebo práce doma.",
-      explanation: "Světová zdravotnická organizace v přehledu faktů říká, že pohybová aktivita je jakýkoli pohyb způsobený kosterními svaly, při kterém tělo vydává energii. Patří do ní volný čas, doprava i domácí činnosti. Pomáhá střední i vysoká intenzita a může ji dělat každý, bez ohledu na výkonnost.",
-      tip: "Část cesty do školy nebo na nákup ujdete pěšky nebo na kole. I taková cesta se do pohybu počítá.",
-      sources: [
-        { name: "WHO: Physical activity, přehled faktů (4. 11. 2026)", url: WHO_FS }
+  var ORDER = ["rust-posilovani", "chrupavka", "sila-nad-vek", "dohled", "strecink", "sila-zraneni", "rozcvicka", "kyselina", "brzdeni", "lokalni-tuk", "pot", "vnejsi-pozornost", "spanek-pamet", "michani", "predstava", "zlate-okno", "skolka-mic", "biologicky-vek", "kosti-deti", "kosti-vrchol", "artritida", "tehotenstvi-klid", "tehotenstvi-davka", "naznak", "klouby-tehotenstvi", "panevni", "chuze-pady", "rovnovaha", "sezeni", "kratke-useky", "test-reci", "jeste-dnes", "spanek-kvalita", "nalada", "deti-60", "predskolaci", "konkretni-sval", "zvolna", "propriocepce", "kosti-90", "obrazovka"];
+  root.FAKT_DNE = {
+    launch: "2026-11-30",
+    order: ORDER,
+    items: {
+  "rust-posilovani": {
+    "id": "rust-posilovani",
+    "kind": "mytus",
+    "topic": "Síla",
+    "image": "images/rust-posilovani.svg",
+    "claim": "Činky dětem růst do výšky neuberou.",
+    "myth": "Když dítě posiluje, přestane růst.",
+    "means": "Posilování znamená, že sval pracuje proti odporu. Odpor může být činka, guma, lavice nebo vlastní tělo při kliku a dřepu. U dětí nejde o rekordy, ale o učení pohybu. Tělo pořád roste do výšky podle dědičnosti, jídla a spánku. Silový trénink tenhle plán růstu nevypne.",
+    "why": "Obava vznikla z toho, že u rostoucí kosti jsou růstové chrupavky měkčí než hotová kost. Vypadá to, jako by je zátěž mohla „zavřít“. Prospektivní studie dětského posilování ale poranění růstové chrupavky neukázaly. Stanovisko NSCA i britské UKSCA říká, že není vědecký důkaz, že by rozumné posilování zhoršilo růst nebo ubralo dospělou výšku. Naopak zátěž kostem pomáhá ukládat minerály.",
+    "leads": "Dítě, které se posilování bojí, přijde o sílu, kterou pak potřebuje při doskocích, pádech i v běžném sportu. Když cvičí s někým, kdo hlídá techniku, a nezvedá maximum „na krev“, riziko je nízké a síla roste nad to, co by přinesl samotný věk. Metaanalýzy, na které se NSCA odvolává, našly střední až větší přírůstek síly.",
+    "tip": "Domluvte si dvakrát týdně krátké kolo: dřepy ke židli, výstupy na schod, klik o stůl a přítah gumy. Dospělý je u toho a zastaví cvik, který dítě nezvládá čistě. Žádné závody, kdo zvedne nejvíc.",
+    "sources": [
+      [
+        "NSCA: Youth resistance training, stanovisko 2009 (PDF)",
+        "https://www.nsca.com/globalassets/about/position-statements/position_stand_youth_resistance_training---2009.pdf"
+      ],
+      [
+        "UKSCA: position statement on youth resistance training (PDF)",
+        "https://cdn.uksca.org.uk/assets/pdfs/UkscaIqPdfs/uksca-position-statement-youth-resistance-training-636830625999752322.pdf"
       ]
-    },
-    {
-      id: "kazdy-usek-se-pocita",
-      category: "Obecné přínosy",
-      teaser: "I pár minut se počítá: WHO v roce 2020 zrušila starší podmínku, že aerobní pohyb má trvat v kuse alespoň 10 minut.",
-      explanation: "V podkladech doporučení je střední jistota důkazů, že pohyb jakékoli délky souvisí s lepšími zdravotními výsledky, včetně nižšího rizika úmrtí. Dřívější požadavek bloků alespoň 10 minut proto odpadl. Stejný závěr mají americká doporučení z roku 2018: i krátký úsek, třeba vyjít pár pater schodů, se do celkového pohybu počítá.",
-      tip: "Když není čas na trénink, počítejte schody, cestu na zastávku nebo krátkou hru o přestávce.",
-      sources: [
-        { name: "WHO: plné znění doporučení k pohybu a sedavému chování (2020, PDF)", url: WHO_PDF },
-        { name: "WHO: stránka publikace doporučení (2020)", url: WHO_GL },
-        { name: "Ministerstvo zdravotnictví ČR: Kolik pohybu potřebujeme (23. 9. 2026)", url: MZ },
-        { name: "U.S. HHS: Physical Activity Guidelines for Americans, 2. vydání (2018, PDF)", url: PAG }
+    ]
+  },
+  "chrupavka": {
+    "id": "chrupavka",
+    "kind": "mytus",
+    "topic": "Síla",
+    "image": "images/chrupavka.svg",
+    "claim": "Růstovou chrupavku neničí samotná činka, ale špatná technika a zvedání nadoraz.",
+    "myth": "Každé posilování dětem ničí růstové ploténky.",
+    "means": "Růstová chrupavka je měkčí místo u konce dlouhé kosti, kde kost ještě přirůstá. Je citlivější na opakované nárazy a na špatně vedený pohyb než hotová kost. To ale není totéž jako zákaz posilování. NSCA píše, že v prospektivních studiích dětského posilování se zranění téhle chrupavky neobjevilo.",
+    "why": "Staré kazuistiky ze sedmdesátých a osmdesátých let popisovaly úrazy u dospívajících, kteří zvedali maximální váhy, měli špatnou techniku, nebo u nich nikdo dospělý nestál. Šlo o nehody z podmínek, ne o důkaz, že řízený trénink ploténky zavírá. Mladší děti mají růstovou chrupavku vůči některým střihovým silám dokonce odolnější než dospívající.",
+    "leads": "Strach z plotének často vede k tomu, že dítě nedostane žádnou silovou průpravu a pak skáče a dopadá bez přípravy. Bezpečnější cesta je opačná: málo opakování na začátku, váha, kterou cvik ještě vypadá čistě, a dospělý, který zastaví soutěž. Maximální pokusy „kdo dá víc“ do školní tělocvičny nepatří. Když cvik bolí v kloubu a ne ve svalu, je to důvod přestat, ne důvod přidat váhu.",
+    "tip": "Až bude dítě chtít činky, začněte vlastní vahou a gumou. Jedno pravidlo pro celou rodinu: jakmile se záda kulatí nebo kolena sjíždějí dovnitř, váha je moc velká a cvik se zjednoduší.",
+    "sources": [
+      [
+        "NSCA: Youth resistance training, stanovisko 2009 (PDF)",
+        "https://www.nsca.com/globalassets/about/position-statements/position_stand_youth_resistance_training---2009.pdf"
       ]
-    },
-    {
-      id: "vyssi-riziko-umrti",
-      category: "Obecné přínosy",
-      teaser: "Lidé, kteří se hýbou málo, mají podle WHO o 20 až 30 % vyšší riziko úmrtí než lidé, kteří se hýbou dostatečně.",
-      explanation: "WHO řadí nedostatek pohybu mezi hlavní rizikové faktory úmrtí na neinfekční nemoci. Věta porovnává celé skupiny lidí, ne osud jednoho člověka. „Dostatečně“ u dospělých znamená splnit doporučení, tedy aspoň 150 minut středně intenzivní nebo 75 minut vysoce intenzivní aktivity týdně, případně kombinaci.",
-      tip: "Kdo zatím na 150 minut nedosáhne, přidává po malých krocích. I menší množství je podle WHO lepší než žádné.",
-      sources: [
-        { name: "WHO: Physical activity, přehled faktů (4. 11. 2026)", url: WHO_FS }
+    ]
+  },
+  "sila-nad-vek": {
+    "id": "sila-nad-vek",
+    "kind": "fakt",
+    "topic": "Síla",
+    "image": "images/sila-nad-vek.svg",
+    "claim": "Děti umí zesílit víc, než by jim přidal jen samotný růst.",
+    "myth": "",
+    "means": "I bez tréninku děti sílí, protože rostou. Proto krátký a lehký program nemusí být od růstu vůbec rozeznat. Když je ale zátěž dost dlouhá a dost výrazná, přibývá síla nad tenhle přirozený trend. NSCA to shrnuje tak, že děti a dospívající sílu zvýší, pokud má program dostatečnou intenzitu, objem i délku.",
+    "why": "Sval i nervová soustava se učí zapojit víc vláken a lépe je časovat. U dětí je velká část přírůstku právě v tom „řízení“, ne v tom, že by sval najednou vypadal jako u kulturisty. Dvě metaanalýzy, které stanovisko cituje, měly průměrné velikosti účinku 0,57 a 0,75. To je v řeči výzkumu střední až větší posun.",
+    "leads": "Dítě, které jen roste, má sílu svých vrstevníků. Dítě, které se navíc učí zvedat, tahat a držet, má rezervu pro sport, pro nošení batohu i pro pád, ze kterého se chce zvednout. Síla se ale bez opakování zase ztrácí směrem k tomu, co by dítě mělo jen z růstu. Proto má smysl vracet se k ní víc než jednou za sezonu.",
+    "tip": "Vyberte čtyři cviky na celé tělo a dělejte je dvakrát týdně po dobu aspoň dvou měsíců. Zapisujte jen počet čistých opakování, ne kila na hrdinství. Až cvik vypadá lehce a čistě, přidejte opakování, ne skok ve váze.",
+    "sources": [
+      [
+        "NSCA: Youth resistance training, stanovisko 2009 (PDF)",
+        "https://www.nsca.com/globalassets/about/position-statements/position_stand_youth_resistance_training---2009.pdf"
       ]
-    },
-    {
-      id: "tretina-dospelych",
-      category: "Obecné přínosy",
-      teaser: "V roce 2022 nesplňovalo doporučený pohyb 31,3 % dospělých na světě, tedy asi 1,8 miliardy lidí.",
-      explanation: "Jde o věkově standardizovaný odhad ze studie v Lancet Global Health (interval nejistoty 28,6 až 34,0 %). V roce 2010 to bylo 26,4 % a v roce 2000 23,4 %. Autoři popisují nárůst mezi lety 2010 a 2022 jako 5 procentních bodů. WHO v přehledu faktů i v tiskové zprávě uvádí přibližně 31 % a 1,8 miliardy lidí.",
-      tip: "Číslo je světový průměr, ne výsledek jedné třídy. Ve škole si můžete férově spočítat, kolik z vás se za týden hýbe aspoň těch 150 minut.",
-      sources: [
-        { name: "Strain a spol., Lancet Global Health 2024 (DOI 10.1016/S2214-109X(24)00150-5)", url: DOI_ADULT },
-        { name: "WHO: Physical activity, přehled faktů (4. 11. 2026)", url: WHO_FS },
-        { name: "WHO: tisková zpráva 26. 6. 2024", url: WHO_NEWS }
+    ]
+  },
+  "dohled": {
+    "id": "dohled",
+    "kind": "fakt",
+    "topic": "Síla",
+    "image": "images/dohled.svg",
+    "claim": "Dětské posilování je podle NSCA poměrně bezpečné, když je někdo učí a hlídá.",
+    "myth": "",
+    "means": "Stanovisko NSCA staví bezpečnost na dvou slovech: dobře postavený a dohlížený program. Dítě nemá samo zkoušet, co unese. Dospělý vybere cvik, který odpovídá síle a koordinaci, a zastaví ho, když se rozpadá technika. V takovém rámci je posilování pro mládež poměrně bezpečné a sílu i výkon umí zlepšit.",
+    "why": "Většina vážných příhod v literatuře nevznikla u řízeného cvičení, ale tam, kde se zvedalo maximum, technika byla špatná, nebo chyběl dohled. Růstová chrupavka je zranitelná právě při opakovaném špatném pohybu. Dohled není ozdoba. Je to podmínka, kvůli které se z rizika stává cvičení.",
+    "leads": "Rodina, která nechá činky v garáži „ať si dítě zkusí“, hraje jinou hru než rodina, která cvičí spolu deset minut. Společné cvičení navíc drží techniku i náladu. Dítě, které cvičení baví a rozumí mu, u něj zůstane. Samotný zákaz ze strachu ho nepřipraví na sport, kde se skáče a dopadá. Jedna společná řada cviků je lepší než tiché experimentování za zavřenými dveřmi.",
+    "tip": "Cvičte ve stejné místnosti. Jeden dospělý komentuje jen jednu věc najednou, třeba „kolena nad špičky“. Když je v místnosti víc dětí, ať se střídají a neopravují se navzájem křikem.",
+    "sources": [
+      [
+        "NSCA: Youth resistance training, stanovisko 2009 (PDF)",
+        "https://www.nsca.com/globalassets/about/position-statements/position_stand_youth_resistance_training---2009.pdf"
       ]
-    },
-    {
-      id: "projekce-2030",
-      category: "Obecné přínosy",
-      teaser: "Když bude trend z let 2010 až 2022 pokračovat, studie odhaduje pro rok 2030 podíl málo aktivních dospělých na 34,7 %.",
-      explanation: "Interval nejistoty u tohoto odhadu je 30,4 až 39,1 % a svět je podle autorů mimo cestu ke cíli snížit nedostatek pohybu do roku 2030 o 15 % oproti roku 2010. WHO v přehledu faktů zaokrouhluje stejný výhled na 35 %. Jde o projekci, ne o už změřený výsledek.",
-      tip: "Cíl se týká států a měst, nejen jednotlivce: bezpečné cesty pěšky a na kole, hřiště a kvalitní tělocvik.",
-      sources: [
-        { name: "Strain a spol., Lancet Global Health 2024 (DOI 10.1016/S2214-109X(24)00150-5)", url: DOI_ADULT },
-        { name: "WHO: Physical activity, přehled faktů (4. 11. 2026)", url: WHO_FS },
-        { name: "WHO: tisková zpráva 26. 6. 2024", url: WHO_NEWS }
+    ]
+  },
+  "strecink": {
+    "id": "strecink",
+    "kind": "mytus",
+    "topic": "Zranění",
+    "image": "images/strecink.svg",
+    "claim": "Dlouhé statické protažení před sportem zraněním samo nezabrání.",
+    "myth": "Když se před zápasem pořádně vytáhnu, nic si neudělám.",
+    "means": "Statický strečink je pozice, ve které sval podržíte v protažení. Lidé od něj čekají, že sval „připraví“ a úraz se mu vyhne. Velká metaanalýza náhodných studií v British Journal of Sports Medicine to u strečinku nepotvrdila. Relativní riziko zranění bylo 0,963 a interval 0,846 až 1,095. Interval zahrnuje jedničku, tedy „bez rozdílu“.",
+    "why": "Zranění při sportu často vzniká ve chvíli, kdy sval nestihne udržet kloub, nebo když je zatížení nové a velké. Dlouhé protažení tuhle pohotovost nezvýší. Naopak programy, které sval posílily, riziko snížily výrazně: relativní riziko 0,315, interval 0,207 až 0,480. Kombinované programy a cvičení rovnováhy také vycházely lépe než samotný strečink.",
+    "leads": "Kdo před tréninkem jen stojí v předklonu, má pocit, že pro prevenci něco udělal, a přitom vynechal to, co ve studiích opravdu snižovalo úrazy. Protažení může patřit k večernímu uvolnění nebo k dlouhodobé pohyblivosti. Jako jediná pojistka před zápasem nestačí. Pojistka, která ve studiích fungovala, byla síla a příprava, která sílu a rovnováhu obsahuje.",
+    "tip": "Před pohybem dejte pět minut chůze a pak dřepy, výpady a lehké poskoky. Dlouhé tahy „až to bolí“ si nechte na jindy, ne jako jedinou přípravu.",
+    "sources": [
+      [
+        "Lauersen, Bertelsen a Andersen, British Journal of Sports Medicine 2014",
+        "https://pubmed.ncbi.nlm.nih.gov/24100287/"
       ]
-    },
-    {
-      id: "zeny-a-po-sedesatce",
-      category: "Obecné přínosy",
-      teaser: "V roce 2022 bylo málo aktivních 33,8 % žen a 28,7 % mužů, a po 60. roce věku nedostatek pohybu roste u obou.",
-      explanation: "Studie uvádí, že podíl u žen byl o 5 procentních bodů vyšší než u mužů (intervaly 29,9 až 37,7 % a 25,0 až 32,6 %). WHO doplňuje, že průměrný rozdíl pěti procentních bodů se od roku 2000 nezměnil. Po 60. roce věku nedostatek pohybu stoupá u žen i u mužů ve všech regionech, které studie sledovala.",
-      tip: "Nabídka pohybu má být otevřená všem. Zkuste ve třídě i aktivity, do kterých se snadno zapojí holky i kluci s různou zkušeností.",
-      sources: [
-        { name: "Strain a spol., Lancet Global Health 2024 (DOI 10.1016/S2214-109X(24)00150-5)", url: DOI_ADULT },
-        { name: "WHO: Physical activity, přehled faktů (4. 11. 2026)", url: WHO_FS }
+    ]
+  },
+  "sila-zraneni": {
+    "id": "sila-zraneni",
+    "kind": "fakt",
+    "topic": "Zranění",
+    "image": "images/sila-zraneni.svg",
+    "claim": "Silový trénink ve studiích srazil sportovní zranění zhruba na třetinu.",
+    "myth": "",
+    "means": "Stejná metaanalýza, která u strečinku nenašla ochranu, našla u silového tréninku relativní riziko 0,315. Interval spolehlivosti byl 0,207 až 0,480, tedy celý pod jedničkou. Autoři to shrnuli tak, že silový trénink snížil sportovní zranění na méně než třetinu. Šlo o 25 studií, 26 610 lidí a 3 464 zranění.",
+    "why": "Silnější sval a šlacha lépe podrží kloub, když přijde náhlá změna směru nebo dopad. Trénink také učí tělo zvládat zátěž, kterou by jinak potkalo poprvé až v zápase. Proto vycházel účinek u akutních úrazů i u úrazů z přetížení. Není to amulet. Je to opakovaná příprava tkáně na to, co ji pak čeká.",
+    "leads": "Tým, který posiluje, nemá jistotu nulových úrazů. Má ale ve studiích výrazně míň úrazů než tým, který jen protahuje nebo jen hraje. Pro rodinu z toho plyne jednoduchá věc: část týdne má patřit síle, ne jen hře. Děti i dospělí. A postupně, ne jednorázovým „doháněním“ před turnajem. Posilování proto patří do týdne i těm, kdo „jen“ hrají.",
+    "tip": "Vyberte dva dny, kdy se nehraje zápas, a dejte na ně dřep, výpad, přítah a výdrž břicha. Stačí tolik opakování, aby poslední byla těžká, ale pořád čistá.",
+    "sources": [
+      [
+        "Lauersen, Bertelsen a Andersen, British Journal of Sports Medicine 2014",
+        "https://pubmed.ncbi.nlm.nih.gov/24100287/"
       ]
-    },
-    {
-      id: "naklady-300-miliard",
-      category: "Obecné přínosy",
-      teaser: "WHO odhaduje, že nedostatek pohybu bude v letech 2020 až 2030 stát veřejné zdravotnictví téměř 300 miliard dolarů.",
-      explanation: "V přehledu faktů WHO to odpovídá asi 27 miliardám dolarů ročně. Jde o odhad nákladů zdravotních systémů, ne o částku pro jednu rodinu. Autoři tím ukazují, že málo pohybu není jen soukromá věc.",
-      tip: "Až budete doma mluvit o tom, proč má tělocvik smysl, můžete vedle zdraví zmínit i tuhle společnou cenu nečinnosti.",
-      sources: [
-        { name: "WHO: Physical activity, přehled faktů (4. 11. 2026)", url: WHO_FS }
+    ]
+  },
+  "rozcvicka": {
+    "id": "rozcvicka",
+    "kind": "fakt",
+    "topic": "Rozcvička",
+    "image": "images/rozcvicka.svg",
+    "claim": "Rozcvička, která chrání, není jen klus. Obsahuje sílu, rovnováhu a dopady.",
+    "myth": "",
+    "means": "Program FIFA 11+ je rozcvička pro fotbal, ve které se běhá, ale taky se posiluje, balancuje a skáče s důrazem na dopad. Metaanalýza šesti studií u rekreačního a nižšího fotbalu našla u téhle novější verze incidence rate ratio 0,61, interval 0,48 až 0,77. To je zhruba o 39 % míň zranění. Starší, kratší verze FIFA 11 ten účinek neukázala.",
+    "why": "Klasické proběhnutí zvedne tep, ale nenaučí koleno a kotník, jak dopadnout. 11+ přidává právě ty úkoly, při kterých se zranění v zápase stávají. Studie byly u lidí, kteří nehrají nejvyšší soutěž, a sledovaly hodiny na hřišti. Není to tedy slib pro profesionální kádr ani pro každý sport stejnými procenty. Je to důkaz, že obsah rozcvičky rozhoduje.",
+    "leads": "Kdo před tréninkem jen dvakrát oběhne hřiště, je teplý, ale nepřipravený na změnu směru. Rodina i školní družstvo můžou okopírovat princip, i když nehrají fotbal: zahřát, pak výpady, stoj na jedné noze a pár kontrolovaných doskoků. Až potom hra.",
+    "tip": "Sestavte si tříminutové kolečko a dejte ho na ledničku: chůze, výpad na každou nohu, stoj na jedné, a pět tichých doskoků. Děláte ho před každou hrou, ne jen když zbude čas.",
+    "sources": [
+      [
+        "Thorborg a spol., British Journal of Sports Medicine 2017 (PDF)",
+        "https://bjsm.bmj.com/content/bjsports/51/7/562.full.pdf"
       ]
-    },
-    {
-      id: "test-reci",
-      category: "Obecné přínosy",
-      teaser: "Střední intenzitu poznáte bez hodinek: ještě mluvíte, ale nezazpíváte slova písničky.",
-      explanation: "Tak střední zátěž popisuje britská NHS. Dech a tep jsou rychlejší a je vám tepleji, větu ale udržíte. Ministerstvo zdravotnictví ČR používá stejnou pomůcku a vysokou intenzitu poznává podle toho, že člověk dýchá zhluboka a rychle a bez zastavení zvládne jen pár slov.",
-      tip: "Při svižné chůzi zkuste větu o tom, co bylo ve škole. Když ji řeknete a nezpíváte, jste nejspíš ve střední intenzitě.",
-      sources: [
-        { name: "NHS: Benefits of exercise", url: NHS },
-        { name: "Ministerstvo zdravotnictví ČR: Kolik pohybu potřebujeme (23. 9. 2026)", url: MZ }
+    ]
+  },
+  "kyselina": {
+    "id": "kyselina",
+    "kind": "mytus",
+    "topic": "Svaly",
+    "image": "images/kyselina.svg",
+    "claim": "Bolest svalů druhý den nedělá kyselina mléčná, která v těle zůstala.",
+    "myth": "Svaly bolí, protože jsou zalité kyselinou mléčnou.",
+    "means": "Při tuhé práci sval tvoří laktát. Lidé tomu říkají kyselina mléčná a čekají, že právě ona bolí ještě zítra. Přehledy k opožděné svalové bolesti, zvané DOMS, tuhle teorii odmítají kvůli času. Hladina laktátu se vrací k původu zhruba do hodiny. Bolest na dotek a při pohybu přichází až později a často je nejhorší další den.",
+    "why": "Kdyby šlo o laktát, bolelo by to nejvíc tam, kde ho vzniklo nejvíc. Přitom zkracující, soustředná práce laktát vyrábí víc a opožděnou bolest skoro nedělá. Brzdící, excentrická práce, třeba sběh z kopce, laktát zvedne míň a bolest ano. Klasický pokus s během po rovině a z kopce to ukázal už v osmdesátých letech a novější přehledy se o něj opírají.",
+    "leads": "Kdo druhý den cítí svaly, nemá v nich „jed“ z poslední minuty tréninku. Má tkáň, která se potkala s neznámým brzděním. Protřepání a „vypocení kyseliny“ tenhle typ bolesti nevymaže. Pomůže spíš to, že příště podobnou zátěž přidáte po kouskách, a že bolest nečtete jako důkaz špatného tréninku.",
+    "tip": "Až půjdete poprvé po dlouhé době z dlouhého kopce, zkraťte trasu. Druhý den čekejte citlivost, ne důkaz, že jste si zničili sval. Lehká procházka je v pořádku, další tvrdý sběh hned ne.",
+    "sources": [
+      [
+        "Mizumura a Taguchi, Journal of Physiological Sciences 2016",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC10716961/"
+      ],
+      [
+        "Wilke a kol., International Journal of Molecular Sciences 2021",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC8431437/"
       ]
-    },
-    {
-      id: "pomer-intenzity",
-      category: "Obecné přínosy",
-      teaser: "V doporučení WHO odpovídá 75 minut vysoké intenzity týdně stejným základním přínosům jako 150 minut střední intenzity.",
-      explanation: "Dospělí mají pro podstatný zdravotní přínos dělat 150 až 300 minut středně intenzivní aerobní aktivity, nebo 75 až 150 minut vysoké intenzity, nebo odpovídající kombinaci. Ministerstvo zdravotnictví ČR k tomu uvádí, že jedna minuta intenzivní aktivity přibližně odpovídá dvěma minutám střední. Poměr vychází právě z dvojice 150 a 75 minut.",
-      tip: "Kdo má rád běh nebo rychlý sport, může část týdenního cíle splnit kratším, ale intenzivnějším pohybem. Posilování tím ale neodpadá.",
-      sources: [
-        { name: "WHO: plné znění doporučení k pohybu a sedavému chování (2020, PDF)", url: WHO_PDF },
-        { name: "British Journal of Sports Medicine 2020: otevřené shrnutí doporučení WHO", url: WHO_BJSM },
-        { name: "Ministerstvo zdravotnictví ČR: Kolik pohybu potřebujeme (23. 9. 2026)", url: MZ }
+    ]
+  },
+  "brzdeni": {
+    "id": "brzdeni",
+    "kind": "fakt",
+    "topic": "Svaly",
+    "image": "images/brzdeni.svg",
+    "claim": "Sval nejvíc bolí po pohybu, při kterém brzdí, ne po tom, při kterém jen tlačí.",
+    "myth": "",
+    "means": "Když sval pod zátěží povoluje a prodlužuje se, říká se tomu excentrická práce. Je to sběh, dosednutí do dřepu nebo spouštění činky. Právě tenhle typ pohybu, hlavně když je nový, souvisí s opožděnou bolestí. Soustředná práce, kdy sval jen zkracuje a zvedá, bolest druhý den spouští mnohem míň, i když je metabolicky náročná.",
+    "why": "Při brzdění se část vláken a jejich obalů potká se silou, na kterou nejsou zvyklá. Sval a jeho čidla pak několik hodin až dní hlásí citlivost. Přehled v Journal of Physiological Sciences dodává, že viditelné poškození pod mikroskopem není nutná podmínka. Bolest umí vzniknout i cestou růstových faktorů v samotném vlákně. Poškození stačí, ale není jediná cesta.",
+    "leads": "Trénink, který jen zvedá a nikdy nespouští, tělo na život nepřipraví. Schody dolů, doskok i položení nákupu jsou brzdění. Když je přidáte poprvé ve velkém, přijde bolest. Když je přidáváte často a po mále, tělo si zvykne a další stejná dávka už bolí míň. To není výmluva, to je důvod začínat kratší trasou.",
+    "tip": "V jednom tréninku dejte vědomě pomalé spouštění: tři vteřiny dolů při dřepu ke židli. Pět opakování stačí. Druhý den si sval připomeňte procházkou, ne dalším kopcem.",
+    "sources": [
+      [
+        "Mizumura a Taguchi, Journal of Physiological Sciences 2016",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC10716961/"
       ]
-    },
-    {
-      id: "prinos-jeste-dnes",
-      category: "Obecné přínosy",
-      teaser: "Jediný úsek středního až intenzivního pohybu může ještě tentýž den snížit krevní tlak, zmírnit úzkost a zlepšit spánek i část myšlení.",
-      explanation: "Americká doporučení to říkají přímo: jedno sezení může snížit krevní tlak, zlepšit citlivost na inzulin, zlepšit spánek, zmírnit příznaky úzkosti a zlepšit některé poznávací funkce v ten samý den. Při pravidelném pohybu jsou tyto změny většinou ještě větší. Snížení rizika nemocí a lepší tělesná zdatnost přicházejí v řádu dnů až týdnů, ne až po letech.",
-      tip: "Před učením nebo před spaním zkuste jeden kratší úsek svižného pohybu. Část účinků se podle amerických doporučení může ukázat ještě tentýž den.",
-      sources: [
-        { name: "U.S. HHS: Physical Activity Guidelines for Americans, 2. vydání (2018, PDF)", url: PAG }
+    ]
+  },
+  "lokalni-tuk": {
+    "id": "lokalni-tuk",
+    "kind": "mytus",
+    "topic": "Tělo",
+    "image": "images/lokalni-tuk.svg",
+    "claim": "Sedy-lehy nespalují tuk z břicha. Tuk se neodebírá z místa, které zrovna cvičíte.",
+    "myth": "Kdo maká na břicho, zhubne na břiše.",
+    "means": "Představa zní lákavě: cvičím jednu partii a tuk vedle ní mizí. Říká se tomu lokální spalování. Metaanalýza 13 kontrolovaných studií u 1 158 lidí ve věku 14 až 71 let srovnávala procvičenou končetinu s tou druhou, která odpočívala. Souhrnný účinek byl −0,03, interval −0,10 až 0,05, p = 0,508. Rozdíl v tuku u svalu, který pracoval, se neukázal.",
+    "why": "Sval při práci pálí palivo, které mu přinese krev, ne tukovou vrstvu, která leží nad ním jako sklad. Tuk se uvolňuje z tukových buněk do oběhu podle hormonů a celkové energetické bilance, ne podle toho, který sval se zrovna hýbe. Studie zahrnovaly různé programy i různé lidi a výsledek byl pořád stejný: lokální úbytek se nekonal.",
+    "leads": "Hodina zkracovaček zpevní sval břicha, když je jich dost a technika drží. Břišní tuk tím sama neodebere. Kdo chce měnit množství tuku, potřebuje pohyb celého těla a to, kolik energie za den přijme a vydá. Kdo chce silnější střed těla kvůli zádům a sportu, sedy-lehy nebo lepší varianty pořád dávají smysl. Jen čekají jiný výsledek.",
+    "tip": "Necvičte „partii na hubnutí“. Dejte do týdne chůzi nebo hru, která zadýchá, a dvakrát cviky na celé tělo včetně středu. Měřte oblečení a sílu, ne centimetry jednoho místa po týdnu.",
+    "sources": [
+      [
+        "Ramírez-Campillo a spol., Human Movement 2022",
+        "https://doi.org/10.5114/hm.2022.110373"
       ]
-    },
-    {
-      id: "neni-minimalni-prah",
-      category: "Obecné přínosy",
-      teaser: "Neexistuje povinné minimum, od kterého teprve pohyb začne pomáhat: i malé přidání střední intenzity má zdravotní přínos.",
-      explanation: "Americká doporučení to formulují tak, že práh, který by bylo nutné překročit, není. Platí to pro lidi, kteří se už trochu hýbou, ale ještě nesplní cíl 150 až 300 minut střední intenzity týdně. Větší přínos přinese víc pohybu, méně sezení, nebo obojí. Neaktivní lidé mají začít zvolna a zátěž postupně zvyšovat.",
-      tip: "Přidejte tento týden jen jednu krátkou procházku navíc. Nemusíte hned splnit celý cíl.",
-      sources: [
-        { name: "U.S. HHS: Physical Activity Guidelines for Americans, 2. vydání (2018, PDF)", url: PAG },
-        { name: "WHO: Physical activity, přehled faktů (4. 11. 2026)", url: WHO_FS }
+    ]
+  },
+  "pot": {
+    "id": "pot",
+    "kind": "mytus",
+    "topic": "Tělo",
+    "image": "images/pot.svg",
+    "claim": "Větší pot neznamená, že jste právě spálili víc tuku.",
+    "myth": "Kdo se víc potí, víc hubne.",
+    "means": "MedlinePlus popisuje pot jako čirou slanou tekutinu, kterou žlázy v kůži vypouštějí proto, aby se tělo ochladilo. Víc potu je normální v horku, při cvičení, při úzkosti nebo při horečce. Pot tedy hlásí teplotu a námahu, ne účet za tuk. Kapka na čele není tuk, který právě opustil břicho.",
+    "why": "Tělo se při práci zahřívá a chlazení řeší odparem vody z kůže. Kolik vody odejde, záleží na horku, oblečení, vlhkosti vzduchu i na tom, jak je kdo zvyklý se potit. Dva lidé mohou udělat stejnou práci a jeden bude mokrý a druhý skoro suchý. Energetický výdej je o práci svalů, ne o tom, kolik slané vody steklo na podlahu.",
+    "leads": "Sauna, igelit nebo vrstvy oblečení „ať to teče“ zvednou pot a váha na druhý den může klesnout o vodu. Jakmile se napijete, voda se vrátí. Kdo hubnutí měří ručníkem, měří špatnou věc a ještě riskuje přehřátí. Správná otázka zní, jestli pohyb trval dost dlouho a byl dost živý, ne jestli je tričko mokré.",
+    "tip": "Cvičte v oblečení, ve kterém vám není vedro navíc. Pijte, když máte žízeň, a pokrok sledujte na tom, co zvládnete, ne na tom, jak moc jste se zpotili.",
+    "sources": [
+      [
+        "MedlinePlus: Sweat",
+        "https://medlineplus.gov/sweat.html"
+      ],
+      [
+        "Ramírez-Campillo a spol., Human Movement 2022",
+        "https://doi.org/10.5114/hm.2022.110373"
       ]
-    },
-    {
-      id: "srdce-se-uci",
-      category: "Srdce",
-      teaser: "Srdce je sval, který se tréninkem učí pracovat účinněji: při aerobním pohybu musí přečerpat víc krve a časem mu to jde lépe.",
-      explanation: "Americká doporučení popisují princip přetížení. Aerobní aktivita nutí plíce hnát víc vzduchu a srdce pumpovat víc krve do pracujících svalů. Opakovanou zátěží roste výkonnost plic, srdce, oběhu i svalů. Změna nepřijde po jedné hodině, tělo se přizpůsobuje postupně.",
-      tip: "Prodlužujte nebo zrychlujte pohyb pomalu, ať se srdce i klouby stihnou přizpůsobit. Americká doporučení tomu říkají začít nízko a pokračovat zvolna.",
-      sources: [
-        { name: "U.S. HHS: Physical Activity Guidelines for Americans, 2. vydání (2018, PDF)", url: PAG }
+    ]
+  },
+  "vnejsi-pozornost": {
+    "id": "vnejsi-pozornost",
+    "kind": "fakt",
+    "topic": "Motorické učení",
+    "image": "images/vnejsi-pozornost.svg",
+    "claim": "Pohyb se lépe učí, když koukáte na výsledek, ne na vlastní loket.",
+    "myth": "",
+    "means": "Vnější pozornost znamená soustředit se na účinek pohybu: kam letí míč, jak zní dopad, kam má dojít činka. Vnitřní pozornost kouká do těla: „ohněte koleno, zvedněte loket“. Metaanalýza 73 studií u výkonu našla pro vnější pozornost Hedgesovo g 0,264. U zapamatování to bylo 0,583 a u přenosu do nové situace 0,584. Věk, zdraví ani úroveň dovednosti ten rozdíl nestíraly.",
+    "why": "Když mozek hlídá každý kus těla, pohyb se rozpadne na návod a svaly se zapojí zbytečně tvrdě. Když hlídá cíl, řízení se víc podobá tomu, jak pohyb používáme venku. Doplňková analýza ukázala i úspornější práci svalů. Vzdálenější cíl, třeba let míče místo pohybu ruky, vycházel ještě o něco lépe, g 0,224.",
+    "leads": "Rada „dívej se na nohy“ často pohyb zhorší právě ve chvíli, kdy ho chceme opravit. Lepší věta míří ven: „polož míč do rohu“, „dokrokni potichu“, „činka ať skončí u stropu“. Platí to u dětí i u dospělých, u začátečníků i u lidí, kteří už dovednost umí. Není to jediná rada na světě, ale je to ta, která ve studiích opakovaně vyhrává nad radou do těla.",
+    "tip": "Příště místo „zvedni koleno“ řekněte „ťukni kolenem do mé dlaně“ nebo „hoď pytlík na židli“. Jedna věta, jeden cíl venku z těla.",
+    "sources": [
+      [
+        "Chua a spol., Psychological Bulletin 2021 (PDF)",
+        "https://www.apa.org/pubs/journals/features/bul-bul0000335.pdf"
       ]
-    },
-    {
-      id: "tlak-a-cevni-nemoci",
-      category: "Srdce",
-      teaser: "Pravidelný pohyb souvisí s nižším rizikem vysokého krevního tlaku, ischemické choroby srdeční a mozkové mrtvice.",
-      explanation: "WHO mezi přínosy u dospělých a starších dospělých uvádí nižší riziko úmrtí na kardiovaskulární nemoci a nižší výskyt hypertenze. Jedno cvičení může krevní tlak snížit ještě tentýž den a při pravidelné aktivitě bývá pokles trvalejší, popisují americká doporučení. Pohyb nenahrazuje léčbu, kterou člověku předepsal lékař.",
-      tip: "Svižná chůze je středně intenzivní aerobní pohyb a může být hlavní cestou, jak týdenní cíl pro srdce plnit.",
-      sources: [
-        { name: "WHO: Physical activity, přehled faktů (4. 11. 2026)", url: WHO_FS },
-        { name: "WHO: plné znění doporučení k pohybu a sedavému chování (2020, PDF)", url: WHO_PDF },
-        { name: "U.S. HHS: Physical Activity Guidelines for Americans, 2. vydání (2018, PDF)", url: PAG }
+    ]
+  },
+  "spanek-pamet": {
+    "id": "spanek-pamet",
+    "kind": "fakt",
+    "topic": "Motorické učení",
+    "image": "images/spanek-pamet.svg",
+    "claim": "Nový pohyb se do paměti ukládá i v noci, ne jen při samotném tréninku.",
+    "myth": "",
+    "means": "Po nácviku dovednost často ještě přes noc „dozraje“. Přehled motorického představování shrnuje, že spánek hraje podstatnou roli v upevnění výkonu po skutečném cvičení. Laboratorní studie našly podobné noční přírůstky i po tom, co lidé pohyb jen pečlivě prošli v hlavě. Krátký spánek přes den, který obsahoval aspoň lehký spánek, uměl u představovaného pohybu pomoct taky.",
+    "why": "Během spánku mozek přehrává čerstvé stopy a spojuje je, aniž byste museli cvik znovu dělat. Není to magie polštáře. Je to pokračování učení v klidu. Když po nácviku hned přijde další, úplně jiný úkol, může se čerstvá stopa přepsat. Noc mezi učením a dalším použitím proto není ztracený čas.",
+    "leads": "Dítě, které odpoledne zkouší nový hod a večer má krátký spánek, má šanci že ráno hod sedí líp. Dospělý, který se novou dovednost učí pozdě v noci a pak ještě hodinu kouká na jiný pohyb, si tuhle výhodu bere. Trénink nekončí posledním opakováním. Končí až tím, že tělo dostane spánek.",
+    "tip": "Novou dovednost dávejte dřív během dne, ne jako poslední věc před půlnocí. Večer už jen klidně zopakujte pohyb v hlavě a běžte spát v podobnou hodinu jako včera.",
+    "sources": [
+      [
+        "Di Rienzo a spol., Frontiers in Human Neuroscience 2016",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC4923126/"
       ]
-    },
-    {
-      id: "cukrovka-a-konkretni-nadory",
-      category: "Obecné přínosy",
-      teaser: "Vyšší pohybová aktivita u dospělých souvisí s nižším rizikem cukrovky 2. typu a jen některých nádorů, ne rakoviny jako celku.",
-      explanation: "Doporučení WHO z roku 2020 jmenuje nižší výskyt nádorů močového měchýře, prsu, tlustého střeva, děložní sliznice, adenokarcinomu jícnu (jednoho typu nádoru jícnu), žaludku a ledviny. Stejný dokument řadí mezi přínosy i nižší výskyt cukrovky 2. typu. Jde o výsledky studií v populaci, ne o záruku pro jednoho člověka.",
-      tip: "Na tyto přínosy stačí běžný týdenní cíl: aerobní pohyb a k tomu aspoň dva dny posilování hlavních svalových skupin.",
-      sources: [
-        { name: "WHO: plné znění doporučení k pohybu a sedavému chování (2020, PDF)", url: WHO_PDF },
-        { name: "WHO: Physical activity, přehled faktů (4. 11. 2026)", url: WHO_FS }
+    ]
+  },
+  "michani": {
+    "id": "michani",
+    "kind": "fakt",
+    "topic": "Motorické učení",
+    "image": "images/michani.svg",
+    "claim": "Střídání variant dospělým pomáhá si dovednost udržet. U malých dětí ten efekt skoro mizí.",
+    "myth": "",
+    "means": "Když se pořád dokola opakuje jedna verze cviku, jde učení na místě lehce. Když se verze střídají, je to těžší a vypadá to hůř. Metaanalýza z roku 2024 ale u zapamatování našla u střídání střední přínos. V laboratoři byl výrazný. V běžném sportu byl téměř zanedbatelný. U dospělých a starších byl, u mladých účastníků byl malý a statisticky nevyšel.",
+    "why": "Střídání nutí mozek pokaždé znovu vybrat plán pohybu, místo aby jel podle jedné šablony. Tenhle „odpor“ učení zpomalí a paměť pak drží líp. U dětí je učení jinak rozjeté a studie tenhle trik spolehlivě neukazují. Není tedy pravda, že by škola měla malým dětem zakázat opakování. Není ani pravda, že by dospělý měl celou hodinu jet jedinou variantu a čekat, že mu zůstane.",
+    "leads": "Dospělý, který se učí hod, servis nebo krok, a dělá pořád totéž, se na tréninku cítí dobře a za týden je zaskočený. Lepší je střídat vzdálenost, stranu nebo tempo. U dítěte na prvním stupni klidně nechte delší série stejného úkolu a pestrost dávejte do hry, ne do umělého míchání po každém pokusu.",
+    "tip": "Dospělí v rodině: tři hody na blízko, tři na dálku, tři levou. Děti: nejdřív ať se strefí do jednoho koše, a až to jde, koš posuňte. Nemíchejte jim úkol dřív, než jeden opravdu chytnou.",
+    "sources": [
+      [
+        "Czyż a spol., Scientific Reports 2024",
+        "https://www.nature.com/articles/s41598-024-65753-3"
+      ],
+      [
+        "Czyż a spol., Frontiers in Psychology 2024",
+        "https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2024.1377122/full"
       ]
-    },
-    {
-      id: "deti-mysleni-a-skola",
-      category: "Mozek a učení",
-      teaser: "U dětí a dospívajících má podle WHO pohyb střední až vysoké intenzity příznivý vliv na myšlení, školní výsledky i duševní zdraví.",
-      explanation: "V podkladech doporučení z roku 2020 je to závěr se střední jistotou důkazů a týká se krátkodobého i dlouhodobého pohybu. Mezi poznávacími výsledky WHO jmenuje školní výkon a exekutivní funkce, tedy třeba pracovní paměť, pružné myšlení a sebeovládání. Neznamená to, že jedna hodina tělocviku sama opraví známku.",
-      tip: "Před učením zařaďte krátkou hru nebo svižnou chůzi. I jeden úsek pohybu může ještě tentýž den zlepšit část poznávacích funkcí.",
-      sources: [
-        { name: "WHO: plné znění doporučení k pohybu a sedavému chování (2020, PDF)", url: WHO_PDF },
-        { name: "British Journal of Sports Medicine 2020: otevřené shrnutí doporučení WHO", url: WHO_BJSM },
-        { name: "U.S. HHS: Physical Activity Guidelines for Americans, 2. vydání (2018, PDF)", url: PAG }
+    ]
+  },
+  "predstava": {
+    "id": "predstava",
+    "kind": "mytus",
+    "topic": "Motorické učení",
+    "image": "images/predstava.svg",
+    "claim": "Představa pohybu pomáhá, ale trénink na hřišti nenahradí.",
+    "myth": "Stačí si to v hlavě projet a tělo to umí.",
+    "means": "Motorické představování znamená živě projít pohyb, aniž by se sval opravdu hýbal tak jako při výkonu. Přehled chování i snímků mozku ukazuje, že takové zkoušení umí výkon posunout a že část přírůstku se objeví až později, třeba po spánku. Není to ale stejná dávka jako skutečné opakování. Představa je doplněk, ne náhrada.",
+    "why": "Mozek při živé představě zapíná část sítí, které používá i při opravdovém pohybu. Chybí mu ale zpětná zpráva z dopadu, z míče a z únavy. Bez téhle zprávy se dovednost nedoladí do podmínek, ve kterých ji pak chcete použít. Laboratorní úkoly, třeba posloupnost prstů, představě sedí líp než chaotická hra.",
+    "leads": "Zraněný člověk, který pohyb aspoň prochází v hlavě, neztrácí celý týden. Dítě, které si hod jen představuje a nikdy nehodí, se hod nenaučí. Nejlepší pořádek je krátká představa, pak skutečné pokusy, a v noci spánek. Představa těsně před pokusem může navíc srovnat pozornost na cíl. Deset skutečných hodů naučí víc než deset minut se zavřenýma očima.",
+    "tip": "Než poprvé zkoušíte nový hod, zavřete oči a třikrát ho v klidu projděte až do dopadu. Pak hoďte doopravdy desetkrát. Večer už jen jeden průchod v hlavě.",
+    "sources": [
+      [
+        "Di Rienzo a spol., Frontiers in Human Neuroscience 2016",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC4923126/"
       ]
-    },
-    {
-      id: "poznavani-6-az-13",
-      category: "Mozek a učení",
-      teaser: "Americká doporučení uvádějí lepší poznávací funkce u dětí ve věku 6 až 13 let jako jeden z nověji doložených přínosů pohybu.",
-      explanation: "Jde o závěr druhého vydání Physical Activity Guidelines for Americans. Pohyb podle nich může u dětí i dospělých zlepšovat paměť, pozornost a exekutivní funkce. U dospělých se mezi přínosy střední až vysoké intenzity uvádí i nižší riziko demence včetně Alzheimerovy nemoci.",
-      tip: "Přestávka s během nebo míčem není ztracený čas na učení. Pro mozek může být součástí učení.",
-      sources: [
-        { name: "U.S. HHS: Physical Activity Guidelines for Americans, 2. vydání (2018, PDF)", url: PAG }
+    ]
+  },
+  "zlate-okno": {
+    "id": "zlate-okno",
+    "kind": "mytus",
+    "topic": "Vývoj",
+    "image": "images/zlate-okno.svg",
+    "claim": "Kdo se dovednost nenaučí mezi šestým a dvanáctým rokem, nemá ji zavřenou navždy.",
+    "myth": "Po zlatém věku už se pohyb nenaučíte.",
+    "means": "Ve sportu se často říká, že věk zhruba 6 až 12 let je zlaté okno pro techniku. Studie, která srovnala desetileté, osmnáctileté a čtyřicetileté na hodu šipkou nedominantní rukou, to nepotvrdila. Všichni začínali podobně a terč byl přizpůsobený velikosti těla. Křivky učení se nelišily. Děti byly jen proměnlivější.",
+    "why": "Modely dlouhodobého rozvoje sportovce kreslí „okna“ pro rychlost, sílu nebo vytrvalost podle věku. Přehled v Strength and Conditioning Journal dochází k tomu, že obecná citlivá období pro celé pohybové schopnosti nemají oporu a neměla by řídit trénink mládeže. Chybějící trénink v jednom věku neznamená, že dospělý už svůj strop nepotká. Dovednost je výsledek cvičení, ne razítka v kalendáři.",
+    "leads": "Rodič, který vzdá tenis v patnácti, protože „už je pozdě“, se řídí mapou, kterou výzkum nepotvrdil. Dítě, které začne později, se učit může. Zároveň platí, že rané hraní s míčem, během a rovnováhou dá širší zásobu, ze které se později staví. Nejde o poslední vlak. Jde o to, že čím dřív je hra pestrá, tím víc je z čeho brát. Vlak ale jezdí dál.",
+    "tip": "Když někdo v rodině začíná s pohybem „pozdě“, vyberte jednu dovednost a dejte jí dvacet krátkých pokusů obden. Nesrovnávejte ho s dítětem, které ji dělá pět let. Srovnávejte ho s ním samým před týdnem.",
+    "sources": [
+      [
+        "Solum, Lorås a Pedersen, Frontiers in Psychology 2020",
+        "https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2020.00538/full"
+      ],
+      [
+        "Van Hooren a De Ste Croix, Strength and Conditioning Journal 2020 (PDF)",
+        "https://eprints.glos.ac.uk/8211/1/8211-De-Ste-Croix-%282020%29-Sensitive-periods-to-train-general-motor-abilities-in-children.pdf"
       ]
-    },
-    {
-      id: "pohyb-a-demence",
-      category: "Mozek a učení",
-      teaser: "WHO doporučuje pohyb dospělým s běžným myšlením i lidem s mírnou kognitivní poruchou, aby se snížilo riziko úbytku poznávacích funkcí.",
-      explanation: "V úvodu doporučení k pohybu z roku 2020 se cituje samostatné vodítko WHO ke snížení rizika kognitivního úbytku a demence. Pro dospělé s normální kognicí je to silné doporučení, pro lidi s mírnou kognitivní poruchou podmíněné. Podmíněné doporučení znamená, že důkazy jsou slabší a rozhodnutí má být individuální.",
-      tip: "Pro starší příbuzné je pravidelná chůze nebo tanec rozumný návyk i tehdy, když už jim myšlení nejde jako dřív. Konkrétní plán patří k lékaři.",
-      sources: [
-        { name: "WHO: plné znění doporučení k pohybu a sedavému chování (2020, PDF)", url: WHO_PDF }
+    ]
+  },
+  "skolka-mic": {
+    "id": "skolka-mic",
+    "kind": "fakt",
+    "topic": "Vývoj",
+    "image": "images/skolka-mic.svg",
+    "claim": "V českém souboru předškoláků holčičky výrazně zaostávaly v házení a chytání.",
+    "myth": "",
+    "means": "Tým z FTVS UK, včetně Martina Musálka, změřil 121 dětí na konci školky, průměrně 6,5 roku. Test MABC-2 sledoval obratnost rukou, míření a chytání a rovnováhu. Těžké motorické obtíže mělo 2,5 % dětí a riziko dalších obtíží 10,7 %. Na 50. percentilu testu nebo pod ním bylo 64 % chlapců a 81,6 % dívek. Chlapci byli v házení a chytání lepší, velikost rozdílu d = 1,10.",
+    "why": "Házení a chytání není dárek, který přijde s věkem. Je to dovednost z opakované hry s míčem. Když holčičky takovou hru potkávají míň, test to na konci školky ukáže jako velký rozdíl, i když v rovnováze a v jemné motorice ruky už celkové skóre stejný příběh neřeklo. Jde o jeden soubor, ne o všechna česká města. Pořád je to varování z domácí laboratoře.",
+    "leads": "Konec školky je doba, kdy se základní dovednosti mají stihnout, protože na nich stojí pozdější sport. Když chybí hod a chycení, dítě se míčovým hrám vyhne a mezera se zvětší. Rodina to mění bez kroužku: míč, terč, a ať hází i ten, kdo se trefuje míň. Musálkův tým výslovně zmiňuje, že právě u předškolních dívek je potřeba míření a chytání podpořit.",
+    "tip": "Dejte na chodbu měkký míč a krabici. Každý den deset hodů každým dítětem, klidně v ponožkách. Počítejte trefy, ne výkon proti sourozenci.",
+    "sources": [
+      [
+        "Kokštejn, Musálek, Šťastný a Golas, Acta Gymnica 2017",
+        "https://doi.org/10.5507/ag.2017.024"
       ]
-    },
-    {
-      id: "deprese-a-uzkost",
-      category: "Psychika",
-      teaser: "Pravidelný pohyb podle WHO zmírňuje příznaky deprese a úzkosti, ale není to náhrada pomoci, když je člověku opravdu těžko.",
-      explanation: "Aktuální přehled faktů WHO to uvádí mezi hlavními přínosy u dospělých. V doporučení z roku 2020 je snížení příznaků úzkosti a deprese mezi výsledky, pro které pohyb přináší prospěch. Jedno cvičení může příznaky úzkosti zmírnit ještě tentýž den, zatímco ústup depresivních příznaků se podle amerických doporučení objevuje spíš s pravidelností.",
-      tip: "Když je nálada špatná, zkuste krátkou procházku nebo sport s někým, komu věříte. Když úzkost nebo smutek trvají, je na místě říct to dospělému nebo lékaři.",
-      sources: [
-        { name: "WHO: Physical activity, přehled faktů (4. 11. 2026)", url: WHO_FS },
-        { name: "WHO: plné znění doporučení k pohybu a sedavému chování (2020, PDF)", url: WHO_PDF },
-        { name: "U.S. HHS: Physical Activity Guidelines for Americans, 2. vydání (2018, PDF)", url: PAG }
+    ]
+  },
+  "biologicky-vek": {
+    "id": "biologicky-vek",
+    "kind": "fakt",
+    "topic": "Vývoj",
+    "image": "images/biologicky-vek.svg",
+    "claim": "Dítě, které na testu zaostává, může být jen pomaleji vyspělé, ne netalentované.",
+    "myth": "",
+    "means": "Martin Musálek z FTVS UK v rozhovoru pro magazín Univerzity Karlovy vysvětluje, že motorická výkonnost dětí se s růstem mění nerovnoměrně. Někdo je dočasně nad vrstevníky, protože dřív vyspěl, ne proto, že by měl výjimečný talent. Někdo vypadá podprůměrně, protože jeho biologické tempo je pomalejší. Kalendářní věk a zralost těla nejsou totéž.",
+    "why": "Testy síly a rychlosti čtou i velikost těla a hormonální posun puberty. Dřívější vyspělost přidá centimetry a sílu, které trénink ještě nevyrobil. V českém dorosteneckém hokeji se podle Musálka prosazují spíš vyspělí hráči a těm pomalejším se nedává čas dozrát. Obě skupiny přitom potřebují jiný trénink, mají-li obstát až v dospělých kategoriích.",
+    "leads": "Výběr „podle výsledku dnes“ vyhazuje pozdní typy a přeceňuje rané. Rodič, který dítě srovnává jen s nejvyšším ve třídě, může odhlásit právě toho, kdo bude za tři roky silný. Užitečnější je ptát se, jak je dítě zralé, a dát mu úlohu, kterou jeho tělo teď unese. Antropomotorika umí zralost odhadnout. Doma stačí neudělat z jednoho testu ortel.",
+    "tip": "Když dítě v kondičním testu propadne, zeptejte se nejdřív, jestli je mezi nejmenšími ve třídě. Nechte ho u pohybu, který ho baví, a za rok test opakujte. Neberte mu místo v týmu kvůli jednomu podzimu.",
+    "sources": [
+      [
+        "Rozhovor s Martinem Musálkem, iForum Univerzity Karlovy, 7. 6. 2019",
+        "https://iforum.cuni.cz/IFORUM-16510.html"
       ]
-    },
-    {
-      id: "spanek-dospelych",
-      category: "Spánek",
-      teaser: "Střední až intenzivní pohyb u dospělých zlepšuje spánek: člověk rychleji usne, v noci se méně budí a má víc hlubokého spánku.",
-      explanation: "Americká doporučení to označují za silný důkaz. Pohyb také může zkrátit čas, kdy je člověk po usnutí vzhůru, a snížit denní ospalost. WHO doplňuje, že spánek a kvalitu života zlepšují jak jednotlivé úseky pohybu, tak pravidelná aktivita.",
-      tip: "Zkuste většinu dní aspoň svižnou procházku. Pravidelnost spánku, tedy podobný čas vstávání, k tomu pomáhá taky.",
-      sources: [
-        { name: "U.S. HHS: Physical Activity Guidelines for Americans, 2. vydání (2018, PDF)", url: PAG },
-        { name: "WHO: plné znění doporučení k pohybu a sedavému chování (2020, PDF)", url: WHO_PDF }
+    ]
+  },
+  "kosti-deti": {
+    "id": "kosti-deti",
+    "kind": "fakt",
+    "topic": "Kosti",
+    "image": "images/kosti-deti.svg",
+    "claim": "Skoky a běh v dětství staví kost, kterou si pak nesete desítky let.",
+    "myth": "",
+    "means": "Kost je živá tkáň. Staré kousky se odbourávají a nové se ukládají. V dětství a v dospívání se ukládá mnohem víc, než se bere. NIAMS píše, že u většiny lidí množství kosti vrcholí v polovině až na konci dvacátých let a že tahle zásoba pak ovlivňuje kosti po zbytek života. Fyzicky aktivní děti získají víc kostní hmoty a obvykle si ji udrží i v dospělosti.",
+    "why": "Kost sílí tam, kde cítí náraz a tah. Nejvíc zabírají činnosti, které nesou váhu a ještě přidají odpor: skoky, běh, tanec, gymnastika, míčové hry. Načasování vrcholu určují geny, ale pohyb před pubertou je pro růst zdravé kosti zvlášť důležitý. Americká doporučení doplňují, že aktivní děti od 3 do 17 let mají vyšší kostní hmotu, lepší stavbu i větší pevnost.",
+    "leads": "Dítě, které celé dětství jen sedí, přijde o část zásoby, kterou už později tak snadno nedožene. Nemusí být vrcholový gymnasta. Stačí, že několikrát týdně dopadá, skáče a běhá. Plavání je výborné pro srdce a pro klouby, kostem ale chybí náraz o zem, proto ho NIAMS mezi kostními tipy nejmenuje a naopak jmenuje skákání a běh.",
+    "tip": "Ke každé procházce přidejte jednu minutu poskoků nebo švihadla. Před pubertou je to investice do kosti, ne jen hra.",
+    "sources": [
+      [
+        "NIAMS: Kids and Their Bones",
+        "https://www.niams.nih.gov/health-topics/kids-and-their-bones"
+      ],
+      [
+        "U.S. HHS: Physical Activity Guidelines for Americans, 2. vydání (PDF)",
+        "https://health.gov/sites/default/files/2019-09/Physical_Activity_Guidelines_2nd_edition.pdf"
       ]
-    },
-    {
-      id: "sezeni-a-spanek-deti",
-      category: "Spánek",
-      teaser: "U dětí a dospívajících souvisí větší množství sezení s kratším spánkem.",
-      explanation: "WHO to řadí mezi nepříznivé souvislosti sedavého chování, spolu s vyšším množstvím tělesného tuku, horším stavem srdce a metabolismu, horší zdatností a chováním vůči druhým. Jde o souvislost ve studiích, ne o důkaz, že každé sezení samo o sobě spánek vždy zkrátí. Doporučení proto zní sezení omezit, zejména rekreační čas u obrazovek.",
-      tip: "Večer zkraťte rekreační čas u obrazovky a místo toho se projděte. WHO spojuje u dětí víc sezení s kratším spánkem.",
-      sources: [
-        { name: "WHO: plné znění doporučení k pohybu a sedavému chování (2020, PDF)", url: WHO_PDF },
-        { name: "WHO: Physical activity, přehled faktů (4. 11. 2026)", url: WHO_FS },
-        { name: "British Journal of Sports Medicine 2020: otevřené shrnutí doporučení WHO", url: WHO_BJSM }
+    ]
+  },
+  "kosti-vrchol": {
+    "id": "kosti-vrchol",
+    "kind": "fakt",
+    "topic": "Kosti",
+    "image": "images/kosti-vrchol.svg",
+    "claim": "Nejvíc kosti máme až kolem pětadvaceti, ne v patnácti. Do té doby se pořád vyplatí do ní sahat.",
+    "myth": "",
+    "means": "NIAMS uvádí dva blízké popisy téhož: u většiny lidí vrcholí kostní hmota v polovině až na konci dvacátých let, a typicky se zásoba nabírá během růstu a vrcholí ve dvacátých letech. U mužů bývá vrchol vyšší a úbytek později pomalejší, mimo jiné proto, že ženy po menopauze přijdou o estrogen, který kost hlídá. Téměř celá dospělá kost se přestaví zhruba každých deset let.",
+    "why": "I po skončení růstu do výšky kost pořád vyměňuje materiál. Když je zatížená, nová vrstva se ukládá hustěji. Když je jen v klidu, přestavba umí hmotu ubírat. Proto má smysl běhat a posilovat i ve dvaceti, kdy už člověk neroste, ale zásoba ještě není uzavřená. Desetiletý cyklus přestavby znamená, že dnešní návyk se do kosti zapíše znovu a znovu.",
+    "leads": "Patnáctiletý, který „už vyrostl“, nemá hotovou kost. Pětadvacetiletý, který přestal skákat, pořád může hustotu ovlivnit, i když vrchol už je blízko nebo za ním. Čím dřív se nárazy a tah stanou zvykem, tím vyšší je strop, od kterého se později ubírá.",
+    "tip": "Ať je vám patnáct nebo čtyřicet, dejte do týdne aspoň jednu činnost s dopadem nebo se zátěží: schody, poskoky, nebo činka. Kost potřebuje signál, ne jen vápník na lžičce.",
+    "sources": [
+      [
+        "NIAMS: Kids and Their Bones",
+        "https://www.niams.nih.gov/health-topics/kids-and-their-bones"
+      ],
+      [
+        "NIAMS: Osteoporosis in Men",
+        "https://www.niams.nih.gov/health-topics/osteoporosis-men"
       ]
-    },
-    {
-      id: "televize-a-hry",
-      category: "Spánek",
-      teaser: "V přehledu, z něhož vychází WHO, souvisel delší čas u televize a u obrazovek s kratším spánkem dětí, u počítačových her se stejná souvislost nenašla.",
-      explanation: "Doporučení WHO z roku 2020 to uvádí s odkazem na konkrétní přehled studií. Neznamená to, že hraní je pro spánek jedno, ani že televize vždy spánek zkrátí. Širší závěr WHO pořád platí: čím víc sedavého času, tím častěji se u dětí objevuje kratší spánek.",
-      tip: "Sledujte spíš celkový čas vsedě než jen jednu aplikaci. Pohyb přes den a klidná poslední hodina před spaním jsou praktický začátek.",
-      sources: [
-        { name: "WHO: plné znění doporučení k pohybu a sedavému chování (2020, PDF)", url: WHO_PDF }
+    ]
+  },
+  "artritida": {
+    "id": "artritida",
+    "kind": "fakt",
+    "topic": "Klouby",
+    "image": "images/artritida.svg",
+    "claim": "Při osteoartróze pohyb bolest spíš zvládá, než by kloub dál ničil.",
+    "myth": "",
+    "means": "Osteoartróza je opotřebení kloubu, při kterém bolí pohyb i klid. Americká doporučení k pohybové aktivitě píšou, že pravidelný pohyb lidem s osteoartrózou pomáhá. Konkrétně 150 minut středně intenzivní aerobní aktivity týdně plus posilování zlepšuje zvládání bolesti, funkci a kvalitu života. Velmi vysoká nárazová zátěž u vrcholových sportovců už s vyšším rizikem osteoartrózy kyčle a kolena souvisí, hlavně kvůli zraněním.",
+    "why": "Kloub potřebuje pohyb, aby se chrupavka proplachovala a sval kolem něj kloub držel. Když člověk z bolesti přestane chodit, sval slábne a další krok bolí víc. Běžná chůze a posilování jsou jiná dávka než roky profesionálních dopadů. Doporučení proto neodrazují od pohybu. Odrazují od představy, že klid kloub zachrání.",
+    "leads": "Člověk, který s artrózou zůstane na židli, ztratí sílu a sebeobsluhu rychleji než člověk, který chodí a posiluje v mezích bolesti. Bolest je signál k úpravě cviku, ne automaticky k konci pohybu. Plán při silné bolesti patří k lékaři nebo fyzioterapeutovi. Princip ze směrnic je ale jasný: hýbat se.",
+    "tip": "Začněte deseti minutami chůze po rovině a dvěma dny, kdy posílíte stehna o židli. Když bolest druhý den není horší než obvykle, minutu přidejte. Nechoďte do kopce s doskoky.",
+    "sources": [
+      [
+        "U.S. HHS: Physical Activity Guidelines for Americans, 2. vydání (PDF)",
+        "https://health.gov/sites/default/files/2019-09/Physical_Activity_Guidelines_2nd_edition.pdf"
       ]
-    },
-    {
-      id: "tehotenstvi-nezvysuje-riziko",
-      category: "Těhotenství",
-      teaser: "Při zdravém, běžně probíhajícím těhotenství pohyb podle ACOG nezvyšuje riziko samovolného potratu, nízké porodní hmotnosti ani předčasného porodu.",
-      explanation: "ACOG píše, že zdravá žena s normálním těhotenstvím může v pravidelném pohybu pokračovat nebo s ním začít. WHO dochází se střední jistotou důkazů k podobnému závěru: pohyb nesouvisí s vyšším výskytem potratu, mrtvorozenosti ani komplikací porodu a nemá nepříznivý vliv na porodní hmotnost. Týká se to žen bez zdravotní kontraindikace a plán patří do rozhovoru s lékařem.",
-      tip: "Při krvácení, závrati, bolesti na hrudi, bolesti hlavy, otoku lýtka nebo pravidelných stazích dělohy ACOG radí aktivitu přerušit a ozvat se lékaři.",
-      sources: [
-        { name: "ACOG: Exercise During Pregnancy (aktualizace září 2024, revize listopad 2025)", url: ACOG },
-        { name: "WHO: plné znění doporučení k pohybu a sedavému chování (2020, PDF)", url: WHO_PDF }
+    ]
+  },
+  "tehotenstvi-klid": {
+    "id": "tehotenstvi-klid",
+    "kind": "mytus",
+    "topic": "Těhotenství",
+    "image": "images/tehotenstvi-klid.svg",
+    "claim": "Zdravé těhotenství není důvod přestat se hýbat.",
+    "myth": "Těhotná má ležet a šetřit se.",
+    "means": "Americká gynekologicko-porodnická společnost ACOG píše, že při zdravém a běžně probíhajícím těhotenství je bezpečné v pohybu pokračovat nebo s ním začít. Pohyb nezvyšuje riziko samovolného potratu, nízké porodní hmotnosti ani předčasného porodu. WHO dochází k podobnému závěru: u žen bez kontraindikace pohyb nesouvisí s vyšším výskytem potratu, mrtvorozenosti ani komplikací porodu.",
+    "why": "Stará rada „šetři se“ vznikla v době, kdy se každý otřes bral jako hrozba. Novější souhrny studií ukazují opak u běžné zátěže. Svaly, srdce i záda pracují dál a plod z klidu matky výhodu nemá. Výjimky existují. Krvácení, bolest na hrudi, závrať nebo pravidelné stahy jsou důvod hned přestat a zavolat lékaři. Plán patří do prenatální poradny.",
+    "leads": "Žena, která z těhotenství udělá klid na lůžku bez důvodu, ztrácí kondici, hůř spí a záda ji bolí víc. Žena, která chodí a plave, si drží sílu na porod i na měsíce po něm. Není to závod. Je to pokračování obyčejného pohybu, který tělo zná, nebo velmi pozvolný start.",
+    "tip": "Pokud lékař neřekl jinak, jděte spolu na svižnou procházku, při které ještě jde mluvit. Když se objeví krvácení, bolest hlavy, otok lýtka nebo pravidelné stahy, procházka končí a volá se poradna.",
+    "sources": [
+      [
+        "ACOG: Exercise During Pregnancy",
+        "https://www.acog.org/womens-health/faqs/exercise-during-pregnancy"
+      ],
+      [
+        "WHO: doporučení k pohybu a sedavému chování, 2020 (PDF)",
+        "https://iris.who.int/server/api/core/bitstreams/faa83413-d89e-4be9-bb01-b24671aef7ca/content"
       ]
-    },
-    {
-      id: "tehotenstvi-150-minut",
-      category: "Těhotenství",
-      teaser: "Těhotným ženám bez komplikací doporučují WHO i ACOG alespoň 150 minut středně intenzivní aerobní aktivity týdně.",
-      explanation: "ACOG vysvětluje, že při střední intenzitě stoupne tep, člověk se začne potit a ještě mluví, ale nezpívá. 150 minut lze rozdělit třeba na 30 minut pětkrát týdně nebo na kratší desetiminutové úseky. Kdo s pohybem začíná, může podle ACOG začít na 5 minutách denně a každý týden přidat 5 minut, dokud se nedostane na 30 minut. ACOG mezi přínosy uvádí úlevu od bolesti zad a zácpy a to, že pohyb může snížit riziko těhotenské cukrovky, preeklampsie a císařského řezu.",
-      tip: "Svižná chůze je příklad střední intenzity, který ACOG uvádí. Jde skládat i z krátkých desetiminutových úseků.",
-      sources: [
-        { name: "ACOG: Exercise During Pregnancy (aktualizace září 2024, revize listopad 2025)", url: ACOG },
-        { name: "WHO: plné znění doporučení k pohybu a sedavému chování (2020, PDF)", url: WHO_PDF },
-        { name: "CDC: doporučený pohyb podle věku, včetně těhotenství", url: CDC }
+    ]
+  },
+  "tehotenstvi-davka": {
+    "id": "tehotenstvi-davka",
+    "kind": "fakt",
+    "topic": "Těhotenství",
+    "image": "images/tehotenstvi-davka.svg",
+    "claim": "V těhotenství stačí jako základ 150 minut svižného pohybu týdně, klidně po kouskách.",
+    "myth": "",
+    "means": "WHO i ACOG doporučují ženám bez komplikací aspoň 150 minut středně intenzivní aerobní aktivity za týden. Střední intenzita znamená, že tep stoupne, člověk se může zpotit a ještě mluví, ale nezpívá. 150 minut se dá rozdělit na pětkrát 30 minut nebo na desetiminutové kusy. Kdo začíná, může podle ACOG začít na 5 minutách denně a každý týden přidat 5 minut, dokud se nedostane na 30.",
+    "why": "Tahle dávka je stejný řád jako u ostatních dospělých a studie, ze kterých WHO vychází, u ní vidí přínos bez nárůstu rizik, o která jde rodičům. Kratší kusy se sčítají, protože tělo nerozlišuje, jestli pohyb přišel v jednom bloku. Pozvolný start chrání ženu, která před těhotenstvím nesportovala, před skokem, na který není zvyklá.",
+    "leads": "150 minut není maraton. Je to třeba procházka svižným tempem většinu dní. ACOG mezi přínosy uvádí úlevu od bolesti zad a zácpy a to, že pohyb může snížit riziko těhotenské cukrovky, preeklampsie a císařského řezu. Slovo „může“ je ve zdroji schválně. V podkladech WHO vyšlo u těhotenské cukrovky relativní riziko 0,71.",
+    "tip": "Napište na ledničku pět procházek. Když je den divoký, udělejte dvakrát deset minut. Partner může jít s sebou a hlídat, že ještě jde souvisle mluvit.",
+    "sources": [
+      [
+        "ACOG: Exercise During Pregnancy",
+        "https://www.acog.org/womens-health/faqs/exercise-during-pregnancy"
+      ],
+      [
+        "WHO: doporučení k pohybu a sedavému chování, 2020 (PDF)",
+        "https://iris.who.int/server/api/core/bitstreams/faa83413-d89e-4be9-bb01-b24671aef7ca/content"
       ]
-    },
-    {
-      id: "tehotenska-cukrovka",
-      category: "Těhotenství",
-      teaser: "V podkladech WHO souvisí pohyb v těhotenství s nižším rizikem těhotenské cukrovky: relativní riziko vyšlo 0,71.",
-      explanation: "Interval spolehlivosti byl 0,57 až 0,89, tedy celý pod hodnotou 1, která by znamenala stejné riziko. Stejné shrnutí uvádí i nižší přírůstek hmotnosti v těhotenství, v průměru o 1,14 kg, s intervalem 0,62 až 1,67 kg. WHO mluví o vysoké jistotě důkazů, že pohyb v těhotenství může přírůstek hmotnosti i riziko těhotenské cukrovky snížit, nejde ale o slib pro každou ženu.",
-      tip: "O pohybovém plánu v těhotenství rozhoduje lékař. Číslo ze studií nenahrazuje vyšetření.",
-      sources: [
-        { name: "WHO: plné znění doporučení k pohybu a sedavému chování (2020, PDF)", url: WHO_PDF }
+    ]
+  },
+  "naznak": {
+    "id": "naznak",
+    "kind": "fakt",
+    "topic": "Těhotenství",
+    "image": "images/naznak.svg",
+    "claim": "Po prvním trimestru necvičte vleže na zádech. Děloha tlačí na žílu k srdci.",
+    "myth": "",
+    "means": "WHO mezi bezpečnostními zásadami uvádí vyhnout se cvičení vleže na zádech po prvním trimestru. ACOG vysvětluje proč: děloha v té poloze tlačí na velkou žílu, která vrací krev k srdci. Dlouhé nehybné stání zase nechává krev hromadit v nohou. Obojí může na chvíli snížit krevní tlak a přivodit slabost.",
+    "why": "Žíla, která sbírá krev z dolní poloviny těla, běží pod dělohou. Když na ni leží váha, průtok klesne a srdce má míň krve k vypumpování. V prvních měsících je děloha ještě malá, proto WHO mluví o době po prvním trimestru. ACOG radí vyhýbat se dlouhému ležení na zádech i dlouhému stání v klidu, jak to jen jde.",
+    "leads": "Cviky „leh na zádech a zvedej nohy“ do pozdějšího těhotenství nepatří. Patří tam cviky na boku, vsedě, v kleku nebo ve stoji. Když se ženě v lehu zatočí hlava, stačí překulit se na bok. Není to panika. Je to mechanika cév, která se dá obejít polohou.",
+    "tip": "Cvičte spolu na boku nebo o zeď, ne na zádech na koberci. Když si žena potřebuje lehnout, ať je pod zády polštář a ramena výš, nebo ať je na boku.",
+    "sources": [
+      [
+        "WHO: doporučení k pohybu a sedavému chování, 2020 (PDF)",
+        "https://iris.who.int/server/api/core/bitstreams/faa83413-d89e-4be9-bb01-b24671aef7ca/content"
+      ],
+      [
+        "ACOG: Exercise During Pregnancy",
+        "https://www.acog.org/womens-health/faqs/exercise-during-pregnancy"
       ]
-    },
-    {
-      id: "klouby-a-teziste",
-      category: "Těhotenství",
-      teaser: "Hormony v těhotenství uvolňují vazy, klouby jsou pohyblivější a snáze se zraní, proto ACOG radí vyhnout se trhavým a výskokovým pohybům.",
-      explanation: "ACOG popisuje i posun těžiště: rostoucí břicho táhne váhu dopředu, pánev a bedra jsou víc zatížené a roste riziko pádu. Kvůli tomu je na klasickém kole větší riziko pádu než na rotopedu. Mezi šetrnější volby ACOG řadí svižnou chůzi, plavání a cvičení ve vodě, kde voda nese část váhy.",
-      tip: "Boty s dobrou přilnavostí a rovný povrch snižují riziko pádu, které ACOG u těhotných zdůrazňuje.",
-      sources: [
-        { name: "ACOG: Exercise During Pregnancy (aktualizace září 2024, revize listopad 2025)", url: ACOG }
+    ]
+  },
+  "klouby-tehotenstvi": {
+    "id": "klouby-tehotenstvi",
+    "kind": "fakt",
+    "topic": "Těhotenství",
+    "image": "images/klouby-tehotenstvi.svg",
+    "claim": "V těhotenství jsou vazy volnější a těžiště jinde, proto jsou výskoky a klasické kolo rizikovější.",
+    "myth": "",
+    "means": "ACOG popisuje, že hormony v těhotenství uvolňují vazy. Klouby jsou pohyblivější a snáz se zraní, takže se mají vynechat trhavé a výskokové pohyby. Rostoucí břicho zároveň posouvá těžiště dopředu. Pánev a bedra nesou víc a rovnováha je horší. Proto je na obyčejném kole větší riziko pádu než na rotopedu.",
+    "why": "Volnější vaz nebolí hned, ale pustí kloub dál, než je zvyklý. Když k tomu přidáte odraz nebo pád, šlacha a vaz dostanou ránu, kterou by jindy udržely. Posunuté těžiště znamená, že schod nebo obrubník, který žena dřív ani nevnímala, najednou stačí k pádu. Voda při plavání část váhy nese, proto ACOG plavání mezi šetrné volby řadí.",
+    "leads": "Těhotenství není zákaz pohybu. Je zákaz zbytečného rizika pádu a nárazu do břicha. Kontaktní sporty, sjezd, gymnastika a potápění s přístrojem ACOG výslovně odkládá. Chůze, plavání a rotoped zůstávají. Boty s dobrou podrážkou a rovný povrch jsou součást cvičení, ne móda. Rovný povrch a pomalejší krok jsou součást cvičení, ne ústup.",
+    "tip": "Vyměňte kolo venku za rotoped nebo za procházku. Skákejte až po šestinedělí, pokud lékař neřekne jinak. Doma ukliďte kabely z cesty.",
+    "sources": [
+      [
+        "ACOG: Exercise During Pregnancy",
+        "https://www.acog.org/womens-health/faqs/exercise-during-pregnancy"
       ]
-    },
-    {
-      id: "poloha-naznak-a-sporty",
-      category: "Těhotenství",
-      teaser: "Po prvním trimestru se nemají cvičit polohy na zádech: děloha tlačí na velkou žílu, která vrací krev k srdci.",
-      explanation: "WHO to uvádí mezi bezpečnostními zásadami pro těhotné. ACOG vysvětluje totéž a přidává, že dlouhé nehybné stání může nechat krev hromadit v nohou a obojí může na chvíli snížit krevní tlak. V těhotenství se také vynechávají kontaktní sporty, sporty s velkým rizikem pádu, potápění s přístrojem a hot jóga, při které hrozí přehřátí.",
-      tip: "ACOG mezi aktivitami, kterým se vyhnout, uvádí i pohyb ve výšce nad 6 000 stop (přibližně 1 829 metrů), pokud v takové výšce žena běžně nežije.",
-      sources: [
-        { name: "WHO: plné znění doporučení k pohybu a sedavému chování (2020, PDF)", url: WHO_PDF },
-        { name: "ACOG: Exercise During Pregnancy (aktualizace září 2024, revize listopad 2025)", url: ACOG }
+    ]
+  },
+  "panevni": {
+    "id": "panevni",
+    "kind": "fakt",
+    "topic": "Těhotenství",
+    "image": "images/panevni.svg",
+    "claim": "Svaly pánevního dna se v těhotenství dají cvičit každý den, aby míň hrozil únik moči.",
+    "myth": "",
+    "means": "WHO u těhotných a u žen po porodu uvádí, že cvičení pánevního dna lze dělat denně, aby se snížilo riziko úniku moči. Je to vedle 150 minut aerobního pohybu a vedle posilování, ne místo nich. Po císařském řezu se má pohyb vracet postupně a po poradě s lékařem.",
+    "why": "Pánevní dno je skupina svalů, která drží močový měchýř a další orgány a při kašli nebo zátěži se stáhne. Těhotenství a porod tuhle skupinu zatíží vahou i průchodem dítěte. Cílené stahy ji učí zapnout se včas. Není to vidět zvenku, proto se cvik snadno vynechá, ačkoli zabere minutku.",
+    "leads": "Žena, která dno necvičí, častěji řeší únik při smíchu nebo při zvednutí dítěte. Cvik to neumí slíbit každé, ale doporučení ho dává právě jako prevenci. Po císařském řezu se nespěchá s během. Spěchá se s tím, zeptat se, kdy smí začít aspoň jemné stahy a chůze. Stačí, když stah poznáte. Síla přijde opakováním, ne křečí.",
+    "tip": "Naučte se stah „jako když zadržíte plyny i moč“, vydržte pár vteřin a pusťte. Desetkrát denně, klidně u mytí nádobí. Když to bolí nebo nejde poznat, požádejte poradnu o fyzioterapeuta.",
+    "sources": [
+      [
+        "WHO: doporučení k pohybu a sedavému chování, 2020 (PDF)",
+        "https://iris.who.int/server/api/core/bitstreams/faa83413-d89e-4be9-bb01-b24671aef7ca/content"
       ]
-    },
-    {
-      id: "panevni-dno-a-po-porodu",
-      category: "Těhotenství",
-      teaser: "Cvičení svalů pánevního dna lze podle WHO v těhotenství dělat každý den, aby se snížilo riziko úniku moči.",
-      explanation: "Je to uvedeno jako možnost vedle 150 minut aerobní aktivity a posilování. Po císařském řezu se má pohyb vracet postupně a po poradě s lékařem. Po porodu může cvičení podle ACOG zlepšit náladu a snižuje riziko hluboké žilní trombózy, tedy krevní sraženiny v žíle.",
-      tip: "Po porodu, a zvlášť po císařském řezu, se má pohyb podle WHO vracet postupně a po poradě s lékařem.",
-      sources: [
-        { name: "WHO: plné znění doporučení k pohybu a sedavému chování (2020, PDF)", url: WHO_PDF },
-        { name: "ACOG: Exercise During Pregnancy (aktualizace září 2024, revize listopad 2025)", url: ACOG }
+    ]
+  },
+  "chuze-pady": {
+    "id": "chuze-pady",
+    "kind": "mytus",
+    "topic": "Stárnutí",
+    "image": "images/chuze-pady.svg",
+    "claim": "Samotná pomalá procházka pádům se zraněním nestačí.",
+    "myth": "Kdo chodí, spadnout nemůže.",
+    "means": "Americká doporučení upozorňují, že samotná chůze nízké intenzity riziko zranění a zlomenin z pádů nejspíš nesnižuje. Nejlépe vycházejí programy z více složek: posilování, rovnováha, někdy nácvik chůze a středně intenzivní pohyb. WHO proto lidem od 65 let přidává aspoň tři dny v týdnu cvičení rovnováhy a síly, aby se zlepšila soběstačnost a pádům se předcházelo.",
+    "why": "Pád často přijde ve chvíli, kdy se tělo zakymácí a sval nohy nestihne přitáhnout. Pomalá chůze po rovné cestě tenhle reflex neučí. Stoj na jedné noze, vstávání ze židle a chůze pata–špička ano. Síla stehen pak dá energii vstát a krok zachránit. Bez nich je chůze příjemná, ale pojistka chybí.",
+    "leads": "Prarodič, který „přece chodí každý den“, může stejně spadnout doma o koberec. Chůze je základ pro srdce a náladu. K pádům se musí přilepit pár minut rovnováhy a síly. CDC jako příklady uvádí chůzi pata–špička a vstávání ze sedu. Když na 150 minut aerobního pohybu zdraví nestačí, platí být aktivní podle možností, ne nedělat nic.",
+    "tip": "Ke každé procházce přilepte u linky jednu minutu: vstát ze židle bez rukou pětkrát a stát na jedné noze u stolu. Třikrát v týdnu. Ruce jsou připravené chytit se, ne opírat se pořád.",
+    "sources": [
+      [
+        "U.S. HHS: Physical Activity Guidelines for Americans, 2. vydání (PDF)",
+        "https://health.gov/sites/default/files/2019-09/Physical_Activity_Guidelines_2nd_edition.pdf"
+      ],
+      [
+        "WHO: doporučení k pohybu a sedavému chování, 2020 (PDF)",
+        "https://iris.who.int/server/api/core/bitstreams/faa83413-d89e-4be9-bb01-b24671aef7ca/content"
+      ],
+      [
+        "CDC: pohyb pro lidi od 65 let",
+        "https://www.cdc.gov/physical-activity-basics/guidelines/older-adults.html"
       ]
-    },
-    {
-      id: "poporodni-deprese",
-      category: "Těhotenství",
-      teaser: "Souhrn studií, z něhož vychází WHO, našel souvislost mezi pohybem v těhotenství a mírnějšími příznaky poporodní deprese.",
-      explanation: "Šlo o metaanalýzu 6 studií, ve kterých se pohyb zadával, a 11 pozorovacích studií. Standardizovaný rozdíl průměrů byl 0,58 a interval 0,08 až 1,09. U pěti studií se střední nebo vyšší intenzitou byl rozdíl 0,70. WHO označuje jistotu tohoto důkazu za nízkou, takže jde o souvislost, ne o jistou ochranu před depresí.",
-      tip: "Pohyb může být jedna z věcí, které náladě pomáhají. Příznaky deprese po porodu patří k lékaři nebo k jiné odborné pomoci, nestačí jen „víc sportovat“.",
-      sources: [
-        { name: "WHO: plné znění doporučení k pohybu a sedavému chování (2020, PDF)", url: WHO_PDF }
+    ]
+  },
+  "rovnovaha": {
+    "id": "rovnovaha",
+    "kind": "fakt",
+    "topic": "Stárnutí",
+    "image": "images/rovnovaha.svg",
+    "claim": "Od pětašedesáti patří rovnováha do týdne stejně jako chůze.",
+    "myth": "",
+    "means": "WHO doporučuje lidem od 65 let stejnou aerobní dávku jako mladším dospělým a k tomu aspoň dva dny posilování. Navíc aspoň tři dny rozmanitého cvičení, které zdůrazní rovnováhu a sílu, aby se zlepšila soběstačnost a předcházelo se pádům. CDC to překládá do příkladů: chůze pata–špička a vstávání ze sedu, vedle 150 minut střední aktivity.",
+    "why": "S věkem se zhoršuje cit v chodidle, rychlost záškubu svalu i síla, která pád vyrovná. Rovnovážné cviky tyhle tři věci znovu trénují v bezpečí, ne až na schodech. Tři dny nejsou náhoda. Jde o opakování, bez kterého se rovnováha neudrží, podobně jako se neudrží síla. Jeden nedělní výlet to nenahradí.",
+    "leads": "Rodina, která seniorovi zařídí jen „ať jde ven“, splní půlku rady. Druhá půlka je krátká a dá se dělat v kuchyni. Kdo rovnováhu trénuje, déle si sám dojde na záchod, do obchodu a ze židle. To je soběstačnost, ne sportovní výkon. Kuchyně na to stačí. Není potřeba tělocvična.",
+    "tip": "Dejte na ledničku tři tečky v týdnu. V ten den se u stolu udělá stoj na jedné noze na každou stranu a pět vstávání ze židle. Až to jde jistě, teprve pusťte oporu na pár vteřin.",
+    "sources": [
+      [
+        "WHO: doporučení k pohybu a sedavému chování, 2020 (PDF)",
+        "https://iris.who.int/server/api/core/bitstreams/faa83413-d89e-4be9-bb01-b24671aef7ca/content"
+      ],
+      [
+        "CDC: pohyb pro lidi od 65 let",
+        "https://www.cdc.gov/physical-activity-basics/guidelines/older-adults.html"
       ]
-    },
-    {
-      id: "rovnovaha-tri-dny",
-      category: "Stárnutí",
-      teaser: "Lidem od 65 let WHO doporučuje aspoň 3 dny v týdnu cvičení rovnováhy a síly, aby se zlepšila soběstačnost a předcházelo se pádům.",
-      explanation: "Aerobní část je stejná jako u mladších dospělých: 150 až 300 minut střední nebo 75 až 150 minut vysoké intenzity a k tomu posilování hlavních svalových skupin aspoň 2 dny v týdnu. Americké CDC to shrnuje jako 150 minut střední aktivity, 2 dny posilování a cvičení rovnováhy, třeba chůzi pata–špička nebo vstávání ze židle. Když na 150 minut zdraví nestačí, platí být aktivní podle svých možností.",
-      tip: "CDC jako příklady rovnováhy uvádí chůzi pata–špička a vstávání ze sedu. Ministerstvo zdravotnictví přidává stoj na jedné noze u opory, chůzi po čáře a vstávání ze židle bez pomoci rukou.",
-      sources: [
-        { name: "WHO: plné znění doporučení k pohybu a sedavému chování (2020, PDF)", url: WHO_PDF },
-        { name: "CDC: pohyb pro lidi od 65 let", url: CDC_OA },
-        { name: "Ministerstvo zdravotnictví ČR: Kolik pohybu potřebujeme (23. 9. 2026)", url: MZ }
+    ]
+  },
+  "sezeni": {
+    "id": "sezeni",
+    "kind": "fakt",
+    "topic": "Sezení",
+    "image": "images/sezeni.svg",
+    "claim": "I pomalá chůze místo sezení se podle WHO počítá jako zdravotní zisk.",
+    "myth": "",
+    "means": "Sedavé chování je bdělý čas vsedě, vleže nebo v polosedě s velmi nízkým výdejem, pod zhruba 1,5 násobku klidové energie. WHO říká, ať dospělí, starší lidé i těhotné tenhle čas omezí a nahradí ho pohybem jakékoli intenzity, včetně lehké. Pomalá chůze už do sedavého chování nepatří. U dětí se má omezit hlavně rekreační čas u obrazovek.",
+    "why": "Dlouhé sezení drží svaly vypnuté a krevní oběh pomalý. Lehký pohyb to přeruší, i když se u něj nezadýcháte. Směrnice zároveň neznají jedno číslo hodin, které by bylo bezpečné pro všechny, protože riziko závisí i na tom, kolik středního a intenzivního pohybu člověk stihne. Kdo sedí skoro pořád, má podle WHO dělat středního a intenzivního pohybu víc, než je běžné doporučení.",
+    "leads": "Večerní trénink nevymaže celý den na židli. Pomůže, ale mezery mezi sezením taky. Rodina, která při filmu jednou vstane a projde se po bytě, plní přesně tuhle radu. Není potřeba hodina. Je potřeba vyměnit kus sezení za jakýkoli pohyb.",
+    "tip": "Ke každé reklamě nebo ke každé kapitole učení vstaňte a dojďte si pro vodu. Domluvte se, že u jídla telefony leží v jiné místnosti, ať sezení u obrazovky nesplyne s večeří.",
+    "sources": [
+      [
+        "WHO: doporučení k pohybu a sedavému chování, 2020 (PDF)",
+        "https://iris.who.int/server/api/core/bitstreams/faa83413-d89e-4be9-bb01-b24671aef7ca/content"
+      ],
+      [
+        "WHO: Physical activity, přehled faktů",
+        "https://www.who.int/news-room/fact-sheets/detail/physical-activity"
       ]
-    },
-    {
-      id: "sila-do-stari",
-      category: "Stárnutí",
-      teaser: "Pohyb může oddálit řadu potíží spojených se stářím a udržet sílu na běžné denní činnosti, aby člověk nebyl závislý na druhých.",
-      explanation: "Tak to formuluje CDC pro lidi od 65 let. NIAMS doplňuje, že starší lidé častěji ztrácejí svaly, čemuž se říká sarkopenie, a že silné svaly pomáhají držet rovnováhu a snižují riziko pádu a zlomeniny. Posilování přitom účinkuje jen na svaly, které pracují, proto se mají procvičit nohy, boky, záda, břicho, hrudník, ramena i paže.",
-      tip: "Dřep u židle, nošení nákupu nebo cvičení s gumou zapojí velké svaly nohou, které člověk potřebuje na chůzi a vstávání.",
-      sources: [
-        { name: "CDC: pohyb pro lidi od 65 let", url: CDC_OA },
-        { name: "NIAMS: Exercise for Your Bone Health", url: NIAMS_EX },
-        { name: "U.S. HHS: Physical Activity Guidelines for Americans, 2. vydání (2018, PDF)", url: PAG }
+    ]
+  },
+  "kratke-useky": {
+    "id": "kratke-useky",
+    "kind": "fakt",
+    "topic": "Návyky",
+    "image": "images/kratke-useky.svg",
+    "claim": "I pár minut se počítá. Podmínka „aspoň deset minut v kuse“ už neplatí.",
+    "myth": "",
+    "means": "Starší doporučení chtěla, aby se aerobní pohyb sčítal jen v blocích od deseti minut. WHO v podkladech z roku 2020 tuhle podmínku zrušila. Je střední jistota, že pohyb jakékoli délky souvisí s lepšími zdravotními výsledky. Americká směrnice z roku 2018 říká totéž: i krátká epizoda, třeba vyjít pár pater, se do součtu počítá. Jakékoli množství je lepší než žádné.",
+    "why": "Dřív se myslelo, že tělo potřebuje nejdřív „naskočit“ a teprve potom pohyb něco dělá. Měření pohybovými čidly ukázala, že i krátké úseky střední a vysoké intenzity jdou do celkového prospěchu. Desetiminutové pravidlo proto lidi od pohybu spíš odhánělo. Kdo neměl souvislou půlhodinu, měl pocit, že nemá smysl začínat.",
+    "leads": "Schody do bytu, cesta na zastávku a dvouminutová hra s dítětem nejsou zbytky. Jsou to kusy týdne. Pořád platí, že víc pohybu udělá víc, a že dospělý míří k 150 až 300 minutám střední intenzity. Ale cesta k tomu může být poskládaná z drobků, ne z jediného hrdinského tréninku.",
+    "tip": "Dejte si dnes tři krátké kusy: schody, procházka kolem bloku a večerní dřepy. Zapište je čárkou. Na konci týdne uvidíte, že drobky udělaly součet.",
+    "sources": [
+      [
+        "WHO: doporučení k pohybu a sedavému chování, 2020 (PDF)",
+        "https://iris.who.int/server/api/core/bitstreams/faa83413-d89e-4be9-bb01-b24671aef7ca/content"
+      ],
+      [
+        "U.S. HHS: Physical Activity Guidelines for Americans, 2. vydání (PDF)",
+        "https://health.gov/sites/default/files/2019-09/Physical_Activity_Guidelines_2nd_edition.pdf"
       ]
-    },
-    {
-      id: "pomala-chuze-a-pady",
-      category: "Stárnutí",
-      teaser: "Samotná pomalá chůze podle amerických doporučení nestačí ke snížení rizika zranění z pádů.",
-      explanation: "Nejlépe v těchto doporučeních vycházejí programy z více složek, které spojují posilování a nácvik rovnováhy a mohou přidat i nácvik chůze a středně intenzivní aktivitu, třeba svižnější chůzi. Samotná chůze nízké intenzity riziko zranění a zlomenin z pádů podle textu snižovat nejspíš neumí. Pohyb přesto dál pomáhá jinak: aktivní lidé ve středním a vyšším věku mají nižší riziko toho, že nezvládnou běžné denní činnosti.",
-      tip: "Ke každodenní chůzi přidejte aspoň třikrát týdně pár minut rovnováhy a síly. Právě tuhle kombinaci WHO u starších lidí chce.",
-      sources: [
-        { name: "U.S. HHS: Physical Activity Guidelines for Americans, 2. vydání (2018, PDF)", url: PAG },
-        { name: "WHO: plné znění doporučení k pohybu a sedavému chování (2020, PDF)", url: WHO_PDF }
+    ]
+  },
+  "test-reci": {
+    "id": "test-reci",
+    "kind": "fakt",
+    "topic": "Návyky",
+    "image": "images/test-reci.svg",
+    "claim": "Střední tempo poznáte tak, že ještě mluvíte a už nezpíváte.",
+    "myth": "",
+    "means": "Britská NHS popisuje střední intenzitu větou: ještě dokážete mluvit, ale nezazpíváte slova písničky. Dech i tep jsou rychlejší a je vám tepleji. Ministerstvo zdravotnictví ČR používá stejnou pomůcku a vysokou intenzitu pozná podle toho, že se dýchá zhluboka a rychle a bez zastavení zvládnete jen pár slov. Nemusíte mít hodinky.",
+    "why": "Intenzita není rychlost na displeji. Je to poměr vaší práce k tomu, co vaše tělo zrovna umí. Stejná chůze je pro někoho střední a pro trénovaného lehká. Řeč to změří bez přístroje, protože dech, který zbývá na větu, odpovídá tomu, kolik kyslíku svaly právě berou. Proto se tahle zkouška objevuje i v radách pro těhotné u ACOG.",
+    "leads": "Kdo celou procházku zpívá, je spíš na lehké intenzitě. Ta pořád nahrazuje sezení, ale do 150 minut střední intenzity se nepočítá celá. Kdo nemůže říct větu, je výš a takovou dávku stačí mít kratší: ve směru WHO odpovídá 75 minut vysoké intenzity 150 minutám střední. Rodina si tím srovná tempo, aniž by někdo musel „držet krok“ s nejrychlejším.",
+    "tip": "Jděte spolu a vyprávějte, co bylo ve škole. Když věta jde a písnička ne, jste ve středním tempu. Když zpíváte, přidejte do kroku. Když věta nejde, zpomalte.",
+    "sources": [
+      [
+        "NHS: Benefits of exercise",
+        "https://www.nhs.uk/live-well/exercise/exercise-health-benefits/"
+      ],
+      [
+        "Ministerstvo zdravotnictví ČR: Kolik pohybu potřebujeme",
+        "https://ministerstvozdravotnictvi.cz/magazin/pohyb/kolik-pohybu/"
       ]
-    },
-    {
-      id: "kost-je-ziva",
-      category: "Kosti a svaly",
-      teaser: "Kost není mrtvá výztuha: je to živá tkáň, která se pořád přestavuje, a nejvíc jí máme kolem poloviny až konce dvacátých let.",
-      explanation: "NIAMS píše, že v dětství a dospívání se nové kosti ukládá mnohem víc, než se odbourává. Množství kostní hmoty u většiny lidí vrcholí v polovině až na konci dvacátých let a tahle zásoba pak ovlivňuje kosti po zbytek života. U dospělých se podle NIAMS přestaví téměř celá kost zhruba každých 10 let.",
-      tip: "Druhý stupeň základní školy je pořád doba, kdy se kost staví. Pravidelný běh, skoky a hry s dopadem se do té stavby počítají.",
-      sources: [
-        { name: "NIAMS: Kids and Their Bones", url: NIAMS_KIDS },
-        { name: "NIAMS: Osteoporosis in Men", url: NIAMS_MEN }
+    ]
+  },
+  "jeste-dnes": {
+    "id": "jeste-dnes",
+    "kind": "fakt",
+    "topic": "Nálada a spánek",
+    "image": "images/jeste-dnes.svg",
+    "claim": "Jeden úsek pohybu umí ještě tentýž den ztišit úzkost a zlepšit kus myšlení.",
+    "myth": "",
+    "means": "Americká doporučení říkají, že jediné sezení středního až intenzivního pohybu může ještě v ten den snížit krevní tlak, zlepšit citlivost na inzulin, zlepšit spánek, zmírnit příznaky úzkosti a zlepšit některé poznávací funkce. Při pravidelnosti jsou tyhle změny většinou větší. Snížení rizika nemocí přichází v řádu dnů až týdnů, ne až po letech.",
+    "why": "Pohyb hned mění průtok krve, hormony stresu i to, jak mozek filtruje podněty. Není potřeba čekat, až se změní váha nebo vytrvalost. Část účinku je chemie jednoho odpoledne. Proto má smysl vyjít ven i v den, kdy „už to nestihnete pořádně“. Krátký živý pohyb není záloha. Je to dnešní dávka.",
+    "leads": "Dítě před písemkou nebo dospělý před těžkým rozhovorem nemusí čekat na změnu kondice. Procházka nebo hra ještě ten den umí ubrat úzkost a srovnat pozornost. Není to léčba úzkostné poruchy. Je to páka, kterou máte po ruce a kterou směrnice berou vážně. Když se opakuje, přidá se i lepší spánek a trvalejší klid krevního tlaku.",
+    "tip": "Než otevřete úkol, který vám svírá žaludek, dejte deset minut svižné chůze nebo hry na schodech. Všimněte si nálady předtím a potom. Nic nezapisujte, jen to srovnejte.",
+    "sources": [
+      [
+        "U.S. HHS: Physical Activity Guidelines for Americans, 2. vydání (PDF)",
+        "https://health.gov/sites/default/files/2019-09/Physical_Activity_Guidelines_2nd_edition.pdf"
       ]
-    },
-    {
-      id: "kosti-v-detstvi",
-      category: "Kosti a svaly",
-      teaser: "Fyzicky aktivní děti získají víc kostní hmoty než méně aktivní a cvičení před pubertou je pro růst kostí zvlášť důležité.",
-      explanation: "NIAMS uvádí, že načasování vrcholu kostní hmoty určují geny, ale pohyb, zejména před pubertou, je pro zdravý růst kostí důležitý. Vyšší kostní hmota z dětství obvykle zůstává vysoká i v dospělosti. Americká doporučení doplňují, že fyzicky aktivní děti a dospívající ve věku 3 až 17 let, kteří běhají, skáčou a dělají další aktivity posilující kosti, mají vyšší kostní hmotu, lepší stavbu kosti a větší pevnost.",
-      tip: "Švihadlo, skoky, běh, tanec, gymnastika nebo míčové hry jsou příklady, které NIAMS pro dětské kosti uvádí.",
-      sources: [
-        { name: "NIAMS: Kids and Their Bones", url: NIAMS_KIDS },
-        { name: "U.S. HHS: Physical Activity Guidelines for Americans, 2. vydání (2018, PDF)", url: PAG }
+    ]
+  },
+  "spanek-kvalita": {
+    "id": "spanek-kvalita",
+    "kind": "fakt",
+    "topic": "Nálada a spánek",
+    "image": "images/spanek-kvalita.svg",
+    "claim": "Pravidelný střední pohyb zkracuje usínání a přidává hluboký spánek.",
+    "myth": "",
+    "means": "Americká doporučení označují za silný důkaz, že střední až intenzivní pohyb zlepšuje kvalitu spánku u dospělých. Zkracuje čas, než člověk usne, i čas, kdy je po usnutí vzhůru. Umí přidat hluboký spánek a ubrat denní ospalost. WHO doplňuje, že spánek zlepšují jak jednotlivé úseky pohybu, tak pravidelná aktivita.",
+    "why": "Tělo, které přes den pracovalo, má jasnější rozdíl mezi dnem a nocí. Teplota, hormony a únava svalů se srovnají do vlny, která večer klesá. Proto spánek není jen „vypnutí hlavy“. Je to dohra dne. Když den nemá žádný živější pohyb, vlna je plošší a usínání se táhne.",
+    "leads": "Člověk, který chce spát a přitom celý den sedí, řeší jen večerní rituál. Rituál pomáhá, ale chybí mu denní práce těla. Rodina, která odpoledne jde ven, má večer fyziologický důvod být unavená správným způsobem. Není to prášek. Je to opakování většiny dní, ne jeden hrdinský výlet. Většina dní venku je víc než jeden dlouhý víkend.",
+    "tip": "Dejte pohyb do odpoledne nebo do podvečera a večer už jen klid. Držte podobnou hodinu vstávání i o víkendu. Ráno světlo, odpoledne kroky.",
+    "sources": [
+      [
+        "U.S. HHS: Physical Activity Guidelines for Americans, 2. vydání (PDF)",
+        "https://health.gov/sites/default/files/2019-09/Physical_Activity_Guidelines_2nd_edition.pdf"
+      ],
+      [
+        "WHO: doporučení k pohybu a sedavému chování, 2020 (PDF)",
+        "https://iris.who.int/server/api/core/bitstreams/faa83413-d89e-4be9-bb01-b24671aef7ca/content"
       ]
-    },
-    {
-      id: "ubytek-kosti-90-minut",
-      category: "Kosti a svaly",
-      teaser: "Úbytek hustoty kostí, který přichází s věkem, může pravidelný pohyb zpomalit, a podstatné změny podle amerických doporučení začínají už kolem 90 minut týdně.",
-      explanation: "Platí to pro programy aerobního pohybu, posilování svalů a aktivit posilujících kosti, ve střední nebo vysoké intenzitě. Rozptyl celkové dávky, u které se přínos ve studiích objevil, je široký. Věta o 90 minutách se týká zpomalení úbytku kostní hmoty, ne všech zdravotních přínosů pohybu.",
-      tip: "90 minut týdně je třeba třikrát 30 minut svižné chůze, tance nebo cvičení se zátěží. Pro celkový cíl dospělých je to pořád jen část doporučených 150 až 300 minut.",
-      sources: [
-        { name: "U.S. HHS: Physical Activity Guidelines for Americans, 2. vydání (2018, PDF)", url: PAG }
+    ]
+  },
+  "nalada": {
+    "id": "nalada",
+    "kind": "fakt",
+    "topic": "Nálada a spánek",
+    "image": "images/nalada.svg",
+    "claim": "Pohyb umí zmírnit příznaky úzkosti ještě dnes a příznaky deprese spíš s pravidelností.",
+    "myth": "",
+    "means": "WHO řadí zmírnění příznaků deprese a úzkosti mezi hlavní přínosy pohybu u dospělých. Americká doporučení rozlišují tempo: jedno cvičení může úzkost ztišit ještě ten den, zatímco ústup depresivních příznaků se objevuje spíš tehdy, když se pohyb opakuje. Není to náhrada pomoci, když je člověku dlouho těžko.",
+    "why": "Úzkost je často tělesná: tep, dech, napětí. Pohyb těm signálům dá úkol a pak je nechá opadnout. Depresivní příznaky souvisejí s delším rytmem spánku, aktivity a odměny, proto jedna procházka nestačí jako celý plán. Opakování ten rytmus vrací. Proto směrnice mluví o příznacích, ne o vyléčení diagnózy.",
+    "leads": "Špatný den se dá zmenšit deseti minutami venku. Špatné týdny potřebují, aby pohyb v kalendáři zůstal, i když se nechce. Když smutek nebo úzkost trvají, pohyb je jedna věc a druhá je říct to někomu a zajít k lékaři. Jedno nevylučuje druhé. Čekat, že sport depresi „zažene“, a proto nevyhledat pomoc, je opačná chyba. Procházka a pomoc se nevylučují.",
+    "tip": "Domluvte se, že ve špatný den jdete spolu kolem bloku, bez řečí o výkonu. Když je těžko několik týdnů, pohyb nechte a k němu přidejte rozhovor s dospělým nebo s lékařem.",
+    "sources": [
+      [
+        "WHO: Physical activity, přehled faktů",
+        "https://www.who.int/news-room/fact-sheets/detail/physical-activity"
+      ],
+      [
+        "U.S. HHS: Physical Activity Guidelines for Americans, 2. vydání (PDF)",
+        "https://health.gov/sites/default/files/2019-09/Physical_Activity_Guidelines_2nd_edition.pdf"
       ]
-    },
-    {
-      id: "posilovani-vlastni-vahou",
-      category: "Kosti a svaly",
-      teaser: "Posilovat nejde jen v posilovně: odpor může tvořit guma, činka i vlastní tělo, třeba při kliku nebo šplhu.",
-      explanation: "Americká doporučení výslovně uvádějí gumové pásy a váhu vlastního těla, například šplh nebo klik. Účinek se týká jen svalů, které právě pracují, proto je potřeba střídat partie. NIAMS přidává, že taková zátěž namáhá i kost a může ji zpevnit, a mezi příklady řadí kliky i shyby.",
-      tip: "Dospělým se posilování všech hlavních skupin doporučuje aspoň 2 dny v týdnu, dětem aspoň 3 dny jako součást jejich hodiny pohybu.",
-      sources: [
-        { name: "U.S. HHS: Physical Activity Guidelines for Americans, 2. vydání (2018, PDF)", url: PAG },
-        { name: "NIAMS: Exercise for Your Bone Health", url: NIAMS_EX },
-        { name: "WHO: plné znění doporučení k pohybu a sedavému chování (2020, PDF)", url: WHO_PDF }
+    ]
+  },
+  "deti-60": {
+    "id": "deti-60",
+    "kind": "fakt",
+    "topic": "Děti",
+    "image": "images/deti-60.svg",
+    "claim": "Dětem WHO počítá v průměru hodinu živějšího pohybu denně, součet za celý týden.",
+    "myth": "",
+    "means": "Pro věk 5 až 17 let WHO doporučuje v průměru 60 minut středního až intenzivního pohybu denně, většinou aerobního, v součtu za týden. Není to příkaz mít každý den přesně stejných šedesát minut. Podklady říkají, že studie používaly práh průměru, ne minimum v každém jednotlivém dni. Alespoň tři dny v týdnu má být pohyb intenzivní a má posilovat svaly a kosti.",
+    "why": "Srdce, kost i mozek dětí reagují na součet a na občasnou vyšší intenzitu, ne na to, jestli neděle vyšla přesně jako úterý. Průměr dovolí, aby jeden den pršelo a druhý se dohnalo. Tři dny síly a kostí zůstávají, protože právě ty tkáně potřebují opakovaný signál, ne jen jednu dlouhou procházku.",
+    "leads": "Rodina, která se trápí, že ve středu „nebyla hodina“, může klidně přidat ve čtvrtek. Rodina, která má jen nedělní výlet, průměr nesplní a mine i tři dny síly. Praktický účet je 7 krát 60, tedy 420 minut týdně, plus skoky nebo lezení aspoň třikrát. Americké CDC pro věk 6 až 17 let formuluje cíl přísněji jako 60 minut každý den. Oba směry se shodnou na tom, že hodina živého pohybu je měřítko, ne strop.",
+    "tip": "V neděli večer sečtěte minuty, kdy dítě opravdu zadýchalo nebo skákalo. Když je součet pod 420, příští den přidejte cestu do školy pěšky a deset minut hry před večeří.",
+    "sources": [
+      [
+        "WHO: doporučení k pohybu a sedavému chování, 2020 (PDF)",
+        "https://iris.who.int/server/api/core/bitstreams/faa83413-d89e-4be9-bb01-b24671aef7ca/content"
+      ],
+      [
+        "CDC: doporučený pohyb podle věku",
+        "https://www.cdc.gov/physical-activity-basics/guidelines/"
       ]
-    },
-    {
-      id: "osteoartritida",
-      category: "Kosti a svaly",
-      teaser: "Až 10 000 kroků denně podle amerických doporučení nezhoršuje průběh osteoartrózy, tedy opotřebení kloubů.",
-      explanation: "150 minut středně intenzivního aerobního pohybu týdně plus posilování u lidí s osteoartrózou zlepšuje zvládání bolesti, funkci a kvalitu života. Velmi vysoká zátěž s tvrdými dopady, typická pro vrcholové a profesionální sportovce, už s vyšším rizikem osteoartrózy kyčle a kolena souvisí, hlavně kvůli zraněním. Běžná chůze a doporučená dávka pohybu tedy nejsou totéž co profesionální sport s opakovanými nárazy.",
-      tip: "Bolavý kloub není automaticky důvod přestat chodit. Druh a dávku pohybu je ale rozumné sladit s lékařem nebo fyzioterapeutem.",
-      sources: [
-        { name: "U.S. HHS: Physical Activity Guidelines for Americans, 2. vydání (2018, PDF)", url: PAG }
+    ]
+  },
+  "predskolaci": {
+    "id": "predskolaci",
+    "kind": "fakt",
+    "topic": "Děti",
+    "image": "images/predskolaci.svg",
+    "claim": "Předškolák potřebuje za den aspoň tři hodiny různého pohybu, z toho hodinu živějšího.",
+    "myth": "",
+    "means": "WHO pro děti ve věku 3 až 4 roky doporučuje aspoň 180 minut různých pohybových aktivit denně. Z toho aspoň 60 minut má být střední až vysoká intenzita, rozložená do dne, a víc je lepší. Sedavý čas u obrazovky nemá přesáhnout hodinu a méně je lepší. U dětí od jednoho do dvou let je také aspoň 180 minut pohybu různé intenzity. U ročních se obrazovka nedoporučuje vůbec a u dvouletých je strop hodina.",
+    "why": "Malé dítě se učí svět pohybem. Hodina „kroužku“ tenhle účet nesplní, protože zbylé hodiny v kočárku nebo u videa ho přebijí. Živější kus, běh a hra, zatíží srdce a kosti. Zbytek může být lezení, chůze a obyčejné hraní. Obrazovka ten čas nenahradí, proto má strop už v předškolním věku, přísnější než později.",
+    "leads": "Rodič školáka, který má mladšího sourozence, často řeší pohyb až na druhém stupni. Tahle rada je pro mladšího. Tři hodiny nejsou trénink. Jsou to hry venku, cesta pěšky a míň času připoutaný v kočárku. Když obrazovka svítí celé odpoledne, 180 minut pohybu se do dne nevejde.",
+    "tip": "Dopoledne hřiště, odpoledne aspoň jedna hra, při které dítě běhá. Obrazovku měřte kuchynskou minutkou a skončete dřív než u hodiny. Kočárek nechte na dlouhé rovné cestě složený, ať jde samo.",
+    "sources": [
+      [
+        "WHO: doporučení pro děti do 5 let, 2019 (PDF)",
+        "https://iris.who.int/server/api/core/bitstreams/60a1cbaa-2bef-4251-9557-e52ce22112b3/content"
       ]
-    },
-    {
-      id: "definice-sezeni",
-      category: "Sezení",
-      teaser: "Sedavé chování není totéž co stání: je to bdělý čas vsedě, vleže nebo v polosedě s velmi nízkým výdejem energie.",
-      explanation: "WHO i americká doporučení používají hranici 1,5 MET nebo méně. MET je násobek energie, kterou tělo vydá v klidu. Typické příklady jsou práce u stolu, řízení auta a sledování televize. Stání má taky nízký výdej, americká doporučení ho ale od sedavého chování odlišují, protože na zdraví působí jinak.",
-      tip: "Lehká aktivita, třeba pomalá chůze, je už nad hranicí sezení. WHO ji popisuje jako zhruba 1,5 až 3 MET.",
-      sources: [
-        { name: "WHO: plné znění doporučení k pohybu a sedavému chování (2020, PDF)", url: WHO_PDF },
-        { name: "U.S. HHS: Physical Activity Guidelines for Americans, 2. vydání (2018, PDF)", url: PAG }
+    ]
+  },
+  "konkretni-sval": {
+    "id": "konkretni-sval",
+    "kind": "fakt",
+    "topic": "Svaly",
+    "image": "images/konkretni-sval.svg",
+    "claim": "Posílí jen sval, který opravdu pracuje. Ostatní se vezou.",
+    "myth": "",
+    "means": "Americká doporučení píšou, že účinek posilování je omezený na svaly, které právě dělají práci. Proto se mají procvičit nohy, boky, záda, břicho, hrudník, ramena i paže. Odpor může být činka, guma nebo vlastní tělo, třeba klik nebo šplh. Není potřeba posilovna. Je potřeba, aby v týdnu přišel signál na každou velkou partii.",
+    "why": "Sval roste a sílí tam, kde opakovaně táhne nebo brzdí. Sousední sval o tom nedostane zprávu. Kdo celý rok dělá jen břicho, má silnější břicho a pořád slabé nohy na schody. Kdo jen běhá, má vytrvalost a pořád slabý úchop i záda na zvednutí dítěte. Specifičnost je důvod, proč „nějaký pohyb“ sílu celého těla nezajistí.",
+    "leads": "Dospělým WHO i americké směrnice říkají aspoň dva dny v týdnu na všechny hlavní skupiny. Dětem aspoň tři dny v rámci jejich pohybu. Rodina to složí z věcí, které už doma jsou: židle, schod, guma, nákup. Dva dny po dvaceti minutách přebijí jeden náhodný víkend v posilovně jednou za měsíc.",
+    "tip": "Sepište sedm partii a ke každé jeden domácí cvik. V úterý a v pátek je projděte. Když cvik jde snadno dvanáctkrát, zpomalte spouštění, nepřidávejte hned druhou sadu.",
+    "sources": [
+      [
+        "U.S. HHS: Physical Activity Guidelines for Americans, 2. vydání (PDF)",
+        "https://health.gov/sites/default/files/2019-09/Physical_Activity_Guidelines_2nd_edition.pdf"
+      ],
+      [
+        "WHO: doporučení k pohybu a sedavému chování, 2020 (PDF)",
+        "https://iris.who.int/server/api/core/bitstreams/faa83413-d89e-4be9-bb01-b24671aef7ca/content"
       ]
-    },
-    {
-      id: "nahradit-sezeni",
-      category: "Sezení",
-      teaser: "Nahrazení sezení pohybem jakékoli intenzity, i pomalou chůzí, má podle WHO zdravotní přínos.",
-      explanation: "Platí to pro dospělé, starší lidi i těhotné ženy bez kontraindikace. U dětí WHO doporučuje sezení omezit, zejména rekreační čas u obrazovek. Přesný počet hodin, který by byl pro všechny bezpečný, se stanovit nepodařilo: americká doporučení píšou, že riziko sezení závisí na tom, kolik středního a intenzivního pohybu člověk stihne.",
-      tip: "Při učení vstaňte aspoň jednou za delší blok, projděte se po místnosti nebo si dojděte pro vodu. I lehký pohyb se do nahrazení sezení počítá.",
-      sources: [
-        { name: "WHO: plné znění doporučení k pohybu a sedavému chování (2020, PDF)", url: WHO_PDF },
-        { name: "WHO: Physical activity, přehled faktů (4. 11. 2026)", url: WHO_FS },
-        { name: "British Journal of Sports Medicine 2020: otevřené shrnutí doporučení WHO", url: WHO_BJSM },
-        { name: "U.S. HHS: Physical Activity Guidelines for Americans, 2. vydání (2018, PDF)", url: PAG }
+    ]
+  },
+  "zvolna": {
+    "id": "zvolna",
+    "kind": "fakt",
+    "topic": "Zranění",
+    "image": "images/zvolna.svg",
+    "claim": "Zranění často udělá skok v dávce, ne pohyb sám.",
+    "myth": "",
+    "means": "Americká doporučení píšou, že riziko úrazu kostí, svalů a kloubů souvisí s mezerou mezi tím, co tělo umí, a tím, co po něm najednou chcete. Když se má dávka zvýšit, má se zvýšit postupně, ať je startovní úroveň jakákoli. Neaktivní lidé mají začít nízko a pomalu: nižší intenzita, pak častěji, pak déle.",
+    "why": "Tkáň se přizpůsobuje zátěži, kterou opakuje. Nová dávka, která je o kus dál, přijde dřív, než se vaz, šlacha a kost stihnou předělat. Proto stejný výlet, který zvládne člověk zvyklý chodit, zraní člověka, který vstal z gauče rovnou na horu. Postup není slabost. Je to způsob, jak mezeru zmenšit dřív, než skočí.",
+    "leads": "Pondělní předsevzetí „od zítra každý den hodinu“ je častý scénář úrazu i konce motivace. Lepší je tento týden polovina toho, co chcete za měsíc. Platí to pro děti, které po zimě naskočí do kroužku, i pro dospělé po nemoci. Návrat po pauze je nový start, ne pokračování tam, kde jste skončili v létě.",
+    "tip": "Zvyšujte za týden jen jednu věc: buď minuty, nebo tempo, nebo váhu. Ne všechny tři. Když druhý den bolest mění chůzi, vraťte se o krok, nepřidávejte.",
+    "sources": [
+      [
+        "U.S. HHS: Physical Activity Guidelines for Americans, 2. vydání (PDF)",
+        "https://health.gov/sites/default/files/2019-09/Physical_Activity_Guidelines_2nd_edition.pdf"
       ]
-    },
-    {
-      id: "vycvik-proti-sedu",
-      category: "Sezení",
-      teaser: "Aby se u lidí, kteří sedí nejvíc, srovnalo vyšší riziko úmrtí, odhadují americká doporučení zhruba 60 až 75 minut středního pohybu denně.",
-      explanation: "Druhá možnost ve stejném odhadu je 30 až 40 minut vysoké intenzity denně. Takové množství splní jen velmi malá část lidí. U neaktivních proto dává smysl i lehčí krok: nahradit část sezení lehkou aktivitou, což podle doporučení snižuje riziko úmrtí z jakékoli příčiny. WHO k vysokému sezení dodává, že je vhodné překročit běžné doporučené množství středního a intenzivního pohybu.",
-      tip: "Kdo sedí skoro celý den, nevyřeší to jedním večerním tréninkem za týden. Pomáhá víc pohybových přestávek i delší součet za týden.",
-      sources: [
-        { name: "U.S. HHS: Physical Activity Guidelines for Americans, 2. vydání (2018, PDF)", url: PAG },
-        { name: "WHO: plné znění doporučení k pohybu a sedavému chování (2020, PDF)", url: WHO_PDF }
+    ]
+  },
+  "propriocepce": {
+    "id": "propriocepce",
+    "kind": "fakt",
+    "topic": "Zranění",
+    "image": "images/propriocepce.svg",
+    "claim": "Cvičení rovnováhy ve studiích snižovalo sportovní zranění zhruba na polovinu.",
+    "myth": "",
+    "means": "V metaanalýze Lauersena a kolegů mělo cvičení propriocepce, tedy vnímání polohy a rovnováhy, relativní riziko zranění 0,550. Interval byl 0,347 až 0,869. To je zhruba polovina rizika proti srovnání, i když interval je širší než u silového tréninku. Není to nula. Je to posun, který se ve studiích opakoval.",
+    "why": "Kotník a koleno se zraní, když tělo pozdě zjistí, že se kloub hýbe špatným směrem. Rovnovážné cviky tenhle odhad trénují na malé ploše a v bezpečí. Sval se naučí přitáhnout dřív, než je pozdě. Proto se rovnováha objevuje i v rozcvičkách typu FIFA 11+, které zranění ve fotbale snižovaly. Není to jen stoj na jedné noze pro seniory.",
+    "leads": "Hráč, který jen běhá a nikdy nestojí na jedné noze, má rychlost a nemá pojistku při doskoku. Dvě minuty rovnováhy po tréninku jsou levnější než týden bez kotníku. Děti je berou jako hru. Dospělí je berou jako nudu, dokud si nevzpomenou na poslední výron.",
+    "tip": "Po každé hře stůjte na jedné noze, až napočítáte do dvaceti, a pak na měkkém polštáři do deseti. Když to jde, zavřete oči jen na tři vteřiny a hned je otevřete.",
+    "sources": [
+      [
+        "Lauersen, Bertelsen a Andersen, British Journal of Sports Medicine 2014",
+        "https://pubmed.ncbi.nlm.nih.gov/24100287/"
       ]
-    },
-    {
-      id: "sed-7-7-hodiny",
-      category: "Sezení",
-      teaser: "V americkém měření, které citují doporučení z roku 2018, trávili děti i dospělí vsedě přibližně 7,7 hodiny denně.",
-      explanation: "Bylo to 55 % sledovaného času, kdy byli vzhůru, a data pocházejí z přístrojů v průzkumu NHANES. Není to údaj za Českou republiku ani za dnešek. Ukazuje ale, jak velkou část dne může sezení zabrat, i když člověk občas sportuje. Přínos má proto nejen trénink, ale i to, čím se vyplní zbytek dne.",
-      tip: "Zkuste jeden všední den zapsat, kolik hodin prosedíte ve škole, v dopravě a u obrazovky. Číslo často překvapí víc než obecná rada.",
-      sources: [
-        { name: "U.S. HHS: Physical Activity Guidelines for Americans, 2. vydání (2018, PDF)", url: PAG }
+    ]
+  },
+  "kosti-90": {
+    "id": "kosti-90",
+    "kind": "fakt",
+    "topic": "Kosti",
+    "image": "images/kosti-90.svg",
+    "claim": "Úbytek hustoty kostí umí pohyb zpomalit. Změny ve studiích začínají už kolem 90 minut týdně.",
+    "myth": "",
+    "means": "Americká doporučení píšou, že častý úbytek hustoty kostí s věkem lze pravidelným pohybem zpomalit. Platí to pro programy aerobního pohybu, posilování a aktivit, které kost zatěžují, ve střední nebo vysoké intenzitě. Rozptyl dávek ve studiích je široký. Podstatné změny podle textu začínají už kolem 90 minut týdně.",
+    "why": "Kost, která cítí tah a náraz, zpomalí odbourávání a podrží víc minerálů. Devadesát minut není celý týden v posilovně. Jsou to třeba tři půlhodiny svižné chůze, tance nebo cvičení se zátěží. Věta se týká zpomalení úbytku, ne toho, že by 90 minut splnilo všechny ostatní cíle. Pro srdce dospělých pořád platí 150 až 300 minut.",
+    "leads": "Člověk po čtyřicítce, který „už nemá čas na sport“, může kosti pořád něco dát třemi kratšími okny. Není to omluva, proč nedělat víc. Je to práh, od kterého už studie vidí změnu na kosti. Kdo přidá i posilování, trefí zároveň sval, který kost tahá a při pádu ji chrání.",
+    "tip": "Třikrát týdně 30 minut: jednou svižná chůze, jednou schody nebo poskoky, jednou činka nebo guma. Zapište to jako tři kostičky v kalendáři, ne jako předsevzetí.",
+    "sources": [
+      [
+        "U.S. HHS: Physical Activity Guidelines for Americans, 2. vydání (PDF)",
+        "https://health.gov/sites/default/files/2019-09/Physical_Activity_Guidelines_2nd_edition.pdf"
       ]
-    },
-    {
-      id: "deti-prumer-60",
-      category: "Děti a doporučení",
-      teaser: "Dětem ve věku 5 až 17 let WHO doporučuje v průměru 60 minut středního až intenzivního pohybu denně, součet za celý týden.",
-      explanation: "Není to příkaz mít každý den úplně stejných 60 minut. V podkladech WHO se píše, že studie používaly práh průměru 60 minut denně, ne minimum 60 minut v každém jednotlivém dni. Alespoň 3 dny v týdnu má být pohyb intenzivní a má posilovat svaly a kosti. Americké CDC pro věk 6 až 17 let formuluje cíl přísněji: 60 minut nebo víc každý den.",
-      tip: "Týdenní součet si můžete spočítat: 7 × 60 = 420 minut. Když jeden den prší, dá se část dohnat jindy, ale tři dny síly, kostí a intenzity v týdnu pořád platí.",
-      sources: [
-        { name: "WHO: plné znění doporučení k pohybu a sedavému chování (2020, PDF)", url: WHO_PDF },
-        { name: "British Journal of Sports Medicine 2020: otevřené shrnutí doporučení WHO", url: WHO_BJSM },
-        { name: "CDC: doporučený pohyb podle věku", url: CDC },
-        { name: "Ministerstvo zdravotnictví ČR: Kolik pohybu potřebujeme (23. 9. 2026)", url: MZ }
+    ]
+  },
+  "obrazovka": {
+    "id": "obrazovka",
+    "kind": "fakt",
+    "topic": "Děti",
+    "image": "images/obrazovka.svg",
+    "claim": "U dětí víc sezení souvisí s kratším spánkem. Večerní obrazovka je nejsnazší kus, který jde ubrat.",
+    "myth": "",
+    "means": "WHO u dětí a dospívajících spojuje větší množství sezení s větším množstvím tělesného tuku, horší zdatností, horším chováním vůči druhým a s kratším spánkem. Doporučení zní sezení omezit, zejména rekreační čas u obrazovek. Přesný minutový strop pro věk 5 až 17 let z důkazů nevyčíslili. U předškoláků strop je: hodina, a méně je lepší.",
+    "why": "Sezení u obrazovky často sahá do hodiny, kdy má tělo zhasínat. Světlo a příběh drží pozornost vzhůru a svaly mezitím nedostaly denní práci, po které se lépe usíná. V podkladech WHO delší čas u televize a u obrazovek souvisel s kratším spánkem. U počítačových her se v citovaném přehledu stejná souvislost nenašla, takže nejde o každé kliknutí stejně. Širší závěr o sezení a spánku ale zůstává.",
+    "leads": "Rodina, která večer nechá video „ještě jednu epizodu“, prodlužuje sezení právě v hodině spánku. Nemusíte mít dokonalý zákaz. Stačí, že poslední hodina před spaním patří knize, hře nebo krátké procházce. Přes den pak pohyb, který sezení nahradí, ne jen další pravidlo na papíře.",
+    "tip": "Nabíječku dejte mimo ložnici a poslední hodinu před spaním nechte obrazovku v jiné místnosti. Místo ní jděte spolu na konec ulice a zpátky.",
+    "sources": [
+      [
+        "WHO: doporučení k pohybu a sedavému chování, 2020 (PDF)",
+        "https://iris.who.int/server/api/core/bitstreams/faa83413-d89e-4be9-bb01-b24671aef7ca/content"
+      ],
+      [
+        "WHO: doporučení pro děti do 5 let, 2019 (PDF)",
+        "https://iris.who.int/server/api/core/bitstreams/60a1cbaa-2bef-4251-9557-e52ce22112b3/content"
       ]
-    },
-    {
-      id: "dospivajici-2-7-dne",
-      category: "Děti a doporučení",
-      teaser: "V roce 2025 měli dospívající na světě v průměru jen 2,7 dne v týdnu, kdy se hýbali aspoň 60 minut.",
-      explanation: "Aktivní den v této studii znamená den s alespoň 60 minutami středního až intenzivního pohybu u lidí ve věku 11 až 17 let. 24,9 % nemělo takový den ani jeden (interval 21,8 až 28,5 %) a 13,9 % je mělo všech sedm (interval 12,6 až 15,6 %). WHO z toho shrnuje, že 86 % nemělo sedm aktivních dní a že bez jediného aktivního dne byla asi čtvrtina, tedy 240 milionů dospívajících.",
-      tip: "2,7 dne je světový průměr, ne známka vaší třídy. Férový týdenní záznam pohybu ve škole řekne víc než globální číslo.",
-      sources: [
-        { name: "Strain a spol., Lancet Global Health 2026 (DOI 10.1016/j.langlo.2026.104099)", url: DOI_ADOL },
-        { name: "WHO: Physical activity, přehled faktů (4. 11. 2026)", url: WHO_FS }
-      ]
-    },
-    {
-      id: "divky-a-chlapci",
-      category: "Děti a doporučení",
-      teaser: "Bez jediného dne s 60 minutami pohybu bylo v odhadu pro rok 2025 28,4 % dívek a 21,7 % chlapců ve věku 11 až 17 let.",
-      explanation: "Průměr aktivních dní byl 2,4 u dívek (interval 2,2 až 2,7) a 3,0 u chlapců (interval 2,8 až 3,2). WHO tento rozdíl zaokrouhluje na 28 % dívek a 22 % chlapců bez aktivního dne. Jde o světový odhad ze sebehodnocení, ne o měření v jedné české škole.",
-      tip: "Když ve škole chybí nabídka, která holky baví, rozdíl se snadno udrží. Ptejte se, jaký pohyb by dělaly rády, a ten do hodin zařaďte.",
-      sources: [
-        { name: "Strain a spol., Lancet Global Health 2026 (DOI 10.1016/j.langlo.2026.104099)", url: DOI_ADOL },
-        { name: "WHO: Physical activity, přehled faktů (4. 11. 2026)", url: WHO_FS }
-      ]
-    },
-    {
-      id: "omezit-obrazovky",
-      category: "Děti a doporučení",
-      teaser: "Děti a dospívající mají podle WHO omezit sezení, zejména rekreační čas u obrazovek, i když přesný minutový strop pro věk 5 až 17 let nestanovila.",
-      explanation: "Je to silné doporučení, jistota důkazů je ale nízká. Vyšší množství sezení souvisí s větším množstvím tělesného tuku, horším stavem srdce a metabolismu, horší zdatností, chováním vůči druhým a kratším spánkem. Číselný limit „tolik a tolik minut denně“ z těchto důkazů pro školní věk nevyplývá.",
-      tip: "Domluvte si aspoň jedno místo nebo denní dobu bez obrazovky, třeba večeři a hodinu před spaním, a místo toho jděte ven.",
-      sources: [
-        { name: "WHO: plné znění doporučení k pohybu a sedavému chování (2020, PDF)", url: WHO_PDF },
-        { name: "British Journal of Sports Medicine 2020: otevřené shrnutí doporučení WHO", url: WHO_BJSM },
-        { name: "WHO: Physical activity, přehled faktů (4. 11. 2026)", url: WHO_FS }
-      ]
-    },
-    {
-      id: "predskolaci-180",
-      category: "Děti a doporučení",
-      teaser: "Děti ve věku 3 až 4 roky mají podle WHO za den aspoň 180 minut různého pohybu, a z toho aspoň 60 minut středního až intenzivního.",
-      explanation: "Sedavý čas u obrazovky u nich nemá přesáhnout 1 hodinu a méně je lepší. U dětí ve věku 1 až 2 roky WHO doporučuje aspoň 180 minut pohybu různé intenzity rozložených do dne. U ročních dětí se sedavý čas u obrazovky nedoporučuje vůbec a u dvouletých je strop také 1 hodina, méně je lepší. Jde o doporučení pro mladší sourozence, ne pro druhý stupeň.",
-      tip: "Rodičům předškoláků stačí často hra venku, chůze a méně času v kočárku nebo u videa. WHO říká, že víc pohybu je lepší.",
-      sources: [
-        { name: "WHO: Guidelines on physical activity, sedentary behaviour and sleep for children under 5 years of age (2019, PDF)", url: WHO_U5_PDF },
-        { name: "WHO: stránka publikace doporučení pro děti do 5 let (2019)", url: WHO_U5 },
-        { name: "Ministerstvo zdravotnictví ČR: Kolik pohybu potřebujeme (23. 9. 2026)", url: MZ }
-      ]
-    }
-  ];
+    ]
+  }
+}
+  };
 })(typeof window !== "undefined" ? window : globalThis);

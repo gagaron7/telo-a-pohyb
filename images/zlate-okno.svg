@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-label="Okno a cesta, která pokračuje">
+  <rect width="640" height="360" fill="#f4efe6"/>
+  <g fill="none" stroke="#1c2b24" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+    
+    <rect x="150" y="80" width="150" height="180" rx="8" stroke="#d7a441"/>
+    <path d="M150 170 h150 M225 80 v180" stroke="#d7a441"/>
+    <path d="M360 240 C420 240 430 140 520 120" stroke="#1f4d3a"/>
+    <path d="M490 110 l30 10 -20 24" stroke="#1f4d3a"/>
+  
+  </g>
+</svg>

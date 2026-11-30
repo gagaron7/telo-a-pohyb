@@ -1,5 +1,7 @@
 # Tělo a pohyb
 
-Fakt dne: jeden ověřený fakt o lidském těle a pohybu, stejný pro všechny návštěvníky v daný kalendářní den v Česku (Europe/Prague).
+Fakt dne. Jeden ověřený výrok o těle a pohybu, stejný pro všechny v daný kalendářní den v Česku.
 
-Fakta jsou v `data/facts.js`. Pořadí v souboru je pořadí rotace. Stránka je čisté HTML, CSS a JS a je připravená na GitHub Pages z kořene větve `main`.
+Start archivu je 30. 11. 2026. Pořadí v `data/facts.js` (`order`) je jen prodlužovací: den `D` od startu ukazuje `order[D]`, dokud banka stačí. Nové výroky patří na konec, minulé dny se neposouvají.
+
+Stránka je čisté HTML, CSS a JS pro GitHub Pages z kořene větve `main`.

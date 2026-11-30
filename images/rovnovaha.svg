@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-label="Stoj na jedné noze">
+  <rect width="640" height="360" fill="#f4efe6"/>
+  <g fill="none" stroke="#1c2b24" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+    
+    <circle cx="320" cy="110" r="28" fill="#f4efe6"/>
+    <path d="M320 142 v90 M320 180 l-50 20 M320 250 l10 40 M300 290 h70" stroke="#1f4d3a"/>
+    <path d="M250 300 h140" stroke="#d7a441"/>
+  
+  </g>
+</svg>

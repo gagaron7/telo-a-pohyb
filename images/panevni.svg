@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-label="Pánev a jemné cvičení">
+  <rect width="640" height="360" fill="#f4efe6"/>
+  <g fill="none" stroke="#1c2b24" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+    
+    <path d="M220 120 h200 v40 c0 90-40 140-100 140 s-100-50-100-140z" stroke="#1f4d3a"/>
+    <path d="M280 200 v40 M360 200 v40" stroke="#6e8f72"/>
+  
+  </g>
+</svg>

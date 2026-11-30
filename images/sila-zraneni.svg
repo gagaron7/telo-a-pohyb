@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-label="Síla jako štít">
+  <rect width="640" height="360" fill="#f4efe6"/>
+  <g fill="none" stroke="#1c2b24" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+    
+    <path d="M180 220 h80 l20-70 20 70 h80" stroke="#1f4d3a"/>
+    <circle cx="430" cy="160" r="48" stroke="#1f4d3a"/>
+    <path d="M430 136 v48 M406 160 h48" stroke="#1f4d3a"/>
+  
+  </g>
+</svg>

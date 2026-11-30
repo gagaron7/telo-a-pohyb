@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-label="Vrchol kostní hmoty">
+  <rect width="640" height="360" fill="#f4efe6"/>
+  <g fill="none" stroke="#1c2b24" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+    
+    <path d="M120 250 C220 250 240 80 320 80 C420 80 430 250 540 250" stroke="#1f4d3a"/>
+    <circle cx="320" cy="80" r="10" fill="#d7a441" stroke="#d7a441"/>
+  
+  </g>
+</svg>

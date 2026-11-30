@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-label="Dospělý dohlíží na cvičení">
+  <rect width="640" height="360" fill="#f4efe6"/>
+  <g fill="none" stroke="#1c2b24" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+    
+    <circle cx="230" cy="150" r="26" fill="#f4efe6"/>
+    <path d="M230 180 v60 M200 200 h60"/>
+    <circle cx="400" cy="120" r="30" fill="#f4efe6"/>
+    <path d="M400 154 v90 M455 130 l-30 20"/>
+    <path d="M470 200 c20 30 10 50-20 60" stroke="#1f4d3a"/>
+  
+  </g>
+</svg>

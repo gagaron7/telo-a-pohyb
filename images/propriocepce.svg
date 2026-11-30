@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-label="Rovnováha na úzké ploše">
+  <rect width="640" height="360" fill="#f4efe6"/>
+  <g fill="none" stroke="#1c2b24" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+    
+    <path d="M160 260 h320" stroke="#d7a441"/>
+    <circle cx="320" cy="150" r="26" fill="#f4efe6"/>
+    <path d="M320 180 v40 M290 210 h60 M320 220 l-30 40 M320 220 l30 40" stroke="#1f4d3a"/>
+    <circle cx="470" cy="200" r="30" stroke="#6e8f72" stroke-dasharray="8 10"/>
+  
+  </g>
+</svg>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-label="Posunuté těžiště">
+  <rect width="640" height="360" fill="#f4efe6"/>
+  <g fill="none" stroke="#1c2b24" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+    
+    <circle cx="280" cy="140" r="26" fill="#f4efe6"/>
+    <path d="M280 170 v50 c50 20 70 40 40 80"/>
+    <circle cx="300" cy="230" r="14" stroke="#d7a441"/>
+    <path d="M430 250 l20-80 40 30" stroke="#6e8f72"/>
+  
+  </g>
+</svg>

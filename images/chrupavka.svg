@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-label="Rostoucí kost a ochrana">
+  <rect width="640" height="360" fill="#f4efe6"/>
+  <g fill="none" stroke="#1c2b24" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+    
+    <path d="M250 70 v220" stroke="#3d6f8f"/>
+    <path d="M210 150 h80" stroke="#d7a441" stroke-width="14"/>
+    <circle cx="430" cy="150" r="54" stroke="#1f4d3a"/>
+    <path d="M430 122 v56 M402 150 h56" stroke="#1f4d3a"/>
+  
+  </g>
+</svg>
