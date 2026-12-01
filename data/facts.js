@@ -298,7 +298,7 @@
     "id": "zlate-okno",
     "kind": "mytus",
     "topic": "Děti",
-    "claim": "Mezi šestým a dvanáctým rokem se okno pro učení nezavře.",
+    "claim": "Pohybové dovednosti se dá naučit i po dvanáctém roce. Žádné okno se nezavírá.",
     "body": [
       "Ve sportu se často říká, že věk zhruba od šesti do dvanácti let je zlaté okno pro techniku. Studie, která srovnala desetileté, osmnáctileté a čtyřicetileté na hodu šipkou slabší rukou, to nepotvrdila. Všichni začínali podobně a terč byl přizpůsobený velikosti těla. Křivky učení se nelišily. Děti byly jen nestálejší.",
       "Modely dlouhodobé přípravy sportovce kreslí okna pro rychlost, sílu nebo vytrvalost podle věku. Přehled ve Strength and Conditioning Journal dochází k tomu, že obecná citlivá období pro celé pohybové schopnosti oporu nemají a neměla by přípravu mládeže řídit. Když se něco v jednom věku netrénuje, neznamená to, že dospělý už svůj strop nepotká.",
