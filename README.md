@@ -2,7 +2,9 @@
 
 Fakt dne. Jeden ověřený výrok o těle a pohybu, stejný pro všechny v daný kalendářní den v Česku.
 
-Start archivu je 30. 11. 2026. Pořadí v `data/facts.js` (`order`) je jen prodlužovací: den `D` od startu ukazuje `order[D]`, dokud banka stačí. Nové výroky patří na konec, minulé dny se neposouvají.
+Start archivu je 30. 11. 2026. Den `D` od startu ukazuje `order[D]` v `data/facts.js`, dokud banka stačí. Nové výroky patří na konec, minulé dny se neposouvají.
+
+30. 11. 2026 je natvrdo `rust-posilovani` a 1. 12. 2026 natvrdo `chrupavka`. Oba jsou o posilování, protože už byly zveřejněné. Od 2. 12. 2026 nesmí dva sousední dny sdílet pole `topic`. Stejná kontrola je ve `scripts/rewrite_facts.py`. Poslední den kola nesmí mít téma Posilování, protože po něm znovu přijde 30. listopad.
 
 ## Obrázky
 
