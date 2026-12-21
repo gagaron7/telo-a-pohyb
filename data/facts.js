@@ -75,7 +75,32 @@
     "stari-sila",
     "fascie-sit",
     "dech-nos",
-    "mozek-energie"
+    "mozek-energie",
+    "svalova-pamet",
+    "krizovy-prenos",
+    "srdce-objem",
+    "reflex-micha",
+    "klenba-chodidla",
+    "vestibularni-reflex",
+    "svaly-bdnf",
+    "cirkadianni-sila",
+    "drobny-pohyb",
+    "vydech-tep",
+    "svalova-vlakna",
+    "jatra-regenerace",
+    "kuze-obnova",
+    "chuze-tvorivost",
+    "uchop-kondice",
+    "sliny-traveni",
+    "strevo-nervy",
+    "plice-plocha",
+    "svaly-teplo",
+    "voda-zizen",
+    "svaly-tuk-premena",
+    "protazeni-svalovka",
+    "kosti-voda",
+    "hmat-prsty",
+    "mitochondrie-svaly"
   ],
   "items": {
     "rust-posilovani": {
@@ -1234,6 +1259,471 @@
         [
           "Raichle & Gusnard: Appraising the brain's energy budget (PNAS, PMC)",
           "https://pmc.ncbi.nlm.nih.gov/articles/PMC124895/"
+        ]
+      ]
+    },
+    "svalova-pamet": {
+      "id": "svalova-pamet",
+      "kind": "fakt",
+      "topic": "Svaly",
+      "claim": "Svaly si pamatují dřívější trénink — buněčná jádra v nich zůstávají i po dlouhé pauze.",
+      "body": [
+        "Když člověk dlouhodobě posiluje a pak na celé měsíce přestane, objem svalů časem klesne, ale po návratu k pohybu se síla i hmota vrací mnohem rychleji než poprvé. Tomuhle jevu se říká svalová paměť a neodehrává se jen v nervovém systému.",
+        "Svalové vlákno je obrovská buňka, která potřebuje stovky buněčných jader k tomu, aby stíhala vyrábět nové bílkoviny. Při růstu svalu mu další jádra dodávají okolní satelitní buňky — a podle výzkumů velká část těchto přidaných jader ve vlákně zůstává i ve chvíli, kdy sval bez zátěže zmenší svůj objem.",
+        "Jakmile sval znovu dostane podnět k práci, nemusí složitě budovat buněčné zázemí od nuly. Výrobní kapacita už uvnitř čeká připravená, a proto se tělo dokáže vrátit do dřívější formy překvapivě svižně."
+      ],
+      "sources": [
+        [
+          "Eftestøl et al.: Muscle memory: are myonuclei ever lost? (J Appl Physiol, PubMed)",
+          "https://pubmed.ncbi.nlm.nih.gov/31854249/"
+        ],
+        [
+          "Gundersen: Muscle memory: virtues of your youth? (J Physiol, PubMed)",
+          "https://pubmed.ncbi.nlm.nih.gov/30145845/"
+        ]
+      ]
+    },
+    "krizovy-prenos": {
+      "id": "krizovy-prenos",
+      "kind": "fakt",
+      "topic": "Nervy",
+      "claim": "Když posilujete jen jednu ruku nebo nohu, částečně zesílí i druhá, která vůbec necvičila.",
+      "body": [
+        "V těle neplatí, že by levá a pravá strana fungovaly jako dva oddělené světy. Když člověk několik týdnů silově zatěžuje pouze jednu končetinu, měřitelný nárůst síly se objeví i u té druhé, která celou dobu odpočívala.",
+        "Za tento křížový přenos síly nemůže růst samotného svalu na netrénované straně, ale adaptace nervového systému. Motorická kůra mozku a míšní dráhy se učí vysílat silnější a lépe sladěné signály do svalových vláken a část tohoto řízení se přenáší i do zrcadlové poloviny těla.",
+        "Právě díky tomu má pohyb jedné strany velký význam třeba při znehybnění druhé končetiny v sádře. Nervové spojení na zraněné straně zůstává aktivnější a ztráta síly bývá během pauzy menší."
+      ],
+      "sources": [
+        [
+          "Manca et al.: Cross-education of muscular strength following unilateral resistance training (Eur J Appl Physiol, PubMed)",
+          "https://pubmed.ncbi.nlm.nih.gov/28936703/"
+        ]
+      ]
+    },
+    "srdce-objem": {
+      "id": "srdce-objem",
+      "kind": "fakt",
+      "topic": "Srdce",
+      "claim": "Trénované srdce nebije v klidu pomaleji ze slabosti, ale proto, že jedním stahem vypumpuje víc krve.",
+      "body": [
+        "Vytrvalostní sportovci mívají v klidu výrazně nižší tepovou frekvenci než lidé bez pravidelného pohybu — někdy kolem padesáti nebo i čtyřiceti úderů za minutu. Nejde o známku únavy, ale o vysokou efektivitu krevního oběhu.",
+        "Pravidelná aerobní zátěž postupně zvětšuje objem srdečních komor a zlepšuje pružnost srdečního svalu. Srdce se pak mezi údery naplní větším množstvím krve a jediným stahem jí dokáže do těla vypudit znatelně větší dávku — roste takzvaný tepový objem.",
+        "Protože tělo v klidu potřebuje přibližně stálý přísun kyslíku, stačí výkonnější pumpě méně úderů za minutu. Každý další rok tak trénované srdce ušetří miliony zbytečných stahů a při zátěži má mnohem větší výkonovou rezervu."
+      ],
+      "sources": [
+        [
+          "Helgerud et al.: Aerobic high-intensity intervals improve VO2max more than moderate training (Med Sci Sports Exerc, PubMed)",
+          "https://pubmed.ncbi.nlm.nih.gov/17414804/"
+        ],
+        [
+          "Dalen et al.: Diastolic function and dysfunction in athletes (Eur Heart J Cardiovasc Imaging, PubMed)",
+          "https://pubmed.ncbi.nlm.nih.gov/39023211/"
+        ]
+      ]
+    },
+    "reflex-micha": {
+      "id": "reflex-micha",
+      "kind": "fakt",
+      "topic": "Reflexy",
+      "claim": "Ruku z horké plotny ucukne mícha dřív, než si mozek vůbec uvědomí bolest.",
+      "body": [
+        "Když se člověk nečekaně dotkne rozpáleného hrnce nebo ostrého předmětu, ruka vystřelí zpátky během zlomku sekundy — a samotný pálivý vjem bolesti často dojde až o chvilku později. Tělo totiž v nouzi nečeká na vědomé rozhodnutí.",
+        "Záchranný povel vyřizuje takzvaný obranný reflexní oblouk přímo v páteřní míše. Signál z receptorů v kůži dorazí do míchy, která okamžitě zapojí ohýbače paže a zároveň uvolní protilehlé svaly, zatímco informace teprve putuje nahoru do mozkové kůry.",
+        "Tahle zkrácená nervová zkratka šetří cenné desítky milisekund. U popálení nebo poranění rozhoduje právě tento nepatrný náskok o tom, jak hluboké poškození tkáně tělo utrpí."
+      ],
+      "sources": [
+        [
+          "Derderian & Tadi: Physiology, Withdrawal Response (NCBI StatPearls, PubMed)",
+          "https://pubmed.ncbi.nlm.nih.gov/31335012/"
+        ]
+      ]
+    },
+    "klenba-chodidla": {
+      "id": "klenba-chodidla",
+      "kind": "fakt",
+      "topic": "Chodidla",
+      "claim": "Chodidlo obsahuje čtvrtinu všech kostí v těle a jeho klenba při každém kroku pruží i zpevňuje odraz.",
+      "body": [
+        "V každé lidské noze od kotníku dolů najdeme dvacet šest kostí, takže obě chodidla dohromady tvoří více než čtvrtinu ze všech dvou set šesti kostí dospělé kostry. Desítky drobných kloubů, vazů a svalů dělají z chodidla mimořádně citlivý a přizpůsobivý mechanismus.",
+        "Při dopadu se podélná klenba mírně oploští, čímž tlumí náraz a ukládá pružnou energii do vazů a plantární povázky. V závěru kroku, kdy se zvedají prsty, se povázka napne jako tětiva a klenba se zpevní do pevné páky — biomechanika tomu říká efekt rumpálu.",
+        "Chodidlo tak během jediného kroku plynule přepíná mezi měkkým tlumičem a pevným odrazovým můstkem. Bez téhle proměnlivé konstrukce by lidská chůze i běh byly mnohem méně úsporné."
+      ],
+      "sources": [
+        [
+          "Welte et al.: Influence of the windlass mechanism on arch-spring mechanics (J R Soc Interface, PubMed)",
+          "https://pubmed.ncbi.nlm.nih.gov/30111662/"
+        ]
+      ]
+    },
+    "vestibularni-reflex": {
+      "id": "vestibularni-reflex",
+      "kind": "fakt",
+      "topic": "Smysly",
+      "claim": "Při běhu se vám obraz před očima netřese díky jednomu z nejrychlejších reflexů v těle.",
+      "body": [
+        "Kdybyste natáčeli běh z ruky obyčejnou kamerou bez stabilizace, záznam by byl roztřesený a téměř nekoukatelný. Lidské oči ale při stejném pohybu vidí překvapivě klidný, ostrý svět.",
+        "Starost o stabilní obraz má vestibulookulární reflex. Jakmile senzory ve vnitřním uchu zaznamenají sebemenší pootočení nebo otřes hlavy, během přibližně deseti milisekund pošlou přímý povel okohybným svalům, aby oči stočily stejnou rychlostí přesně na opačnou stranu.",
+        "Obraz na sítnici tak zůstává zakotvený na svém místě bez vědomého úsilí. Díky tomu dokáže člověk za běhu číst směrovky, sledovat letící míč nebo jistě vybrat další krok v nerovném terénu."
+      ],
+      "sources": [
+        [
+          "Somisetty & Das: Neuroanatomy, Vestibulo-ocular Reflex (NCBI StatPearls, PubMed)",
+          "https://pubmed.ncbi.nlm.nih.gov/31424881/"
+        ]
+      ]
+    },
+    "svaly-bdnf": {
+      "id": "svaly-bdnf",
+      "kind": "fakt",
+      "topic": "Mozek",
+      "claim": "Pohyb spouští v mozku tvorbu bílkoviny BDNF, která podporuje růst a propojování nervových buněk.",
+      "body": [
+        "Fyzická aktivita neprospívá jen svalům a srdci — mění i chemické prostředí přímo uvnitř mozku. Už středně intenzivní vytrvalostní nebo svižný pohyb zvyšuje hladinu neurotrofního faktoru BDNF, kterému neurovědci někdy přezdívají hnojivo pro mozek.",
+        "Tato signální bílkovina pomáhá stávajícím neuronům přežívat, podporuje tvorbu nových spojení na synapsích a usnadňuje neuroplasticitu — tedy schopnost mozku přestavovat své obvody na základě nových zkušeností.",
+        "Právě vyšší dostupnost BDNF vysvětluje, proč pravidelný pohyb dlouhodobě podporuje paměť, pozornost i schopnost učit se novým věcem v každém věku."
+      ],
+      "sources": [
+        [
+          "de Sousa Fernandes et al.: Effects of Physical Exercise on Neuroplasticity and Brain Function (Neural Plast, PubMed)",
+          "https://pubmed.ncbi.nlm.nih.gov/33414823/"
+        ]
+      ]
+    },
+    "cirkadianni-sila": {
+      "id": "cirkadianni-sila",
+      "kind": "fakt",
+      "topic": "Biorytmy",
+      "claim": "Svalová síla a rychlost reakcí nejsou celý den stejné — u většiny lidí vrcholí v pozdním odpoledni.",
+      "body": [
+        "Lidské tělo nepracuje s plochým výkonem od rána do večera, ale řídí se vnitřními biologickými hodinami. Měření síly, výbušnosti i koordinace u většiny lidí ukazují, že fyzický výkon bývá o několik procent vyšší odpoledne a k večeru než brzy ráno.",
+        "Hlavní roli hraje přirozený denní průběh tělesné teploty. Kolem pozdního odpoledne bývá teplota tělesného jádra nejvyšší, což zrychluje vedení nervových vzruchů, snižuje tuhost svalů i kloubů a zlepšuje efektivitu svalových enzymů.",
+        "Zároveň ale platí, že tělo se umí na pravidelnou denní dobu tréninku částečně přizpůsobit. Biorytmus vysvětluje, proč se ranní rozjezd zdá těžší — ne proto, že by síla přes noc zmizela, ale protože organismus se teprve zahřívá."
+      ],
+      "sources": [
+        [
+          "Hayes et al.: Interactions of cortisol, testosterone, and resistance training: influence of circadian rhythms (Chronobiol Int, PubMed)",
+          "https://pubmed.ncbi.nlm.nih.gov/20560706/"
+        ]
+      ]
+    },
+    "drobny-pohyb": {
+      "id": "drobny-pohyb",
+      "kind": "fakt",
+      "topic": "Metabolismus",
+      "claim": "Běžné denní pobíhání, gesta a chůze po schodech dokážou spálit víc energie než samotné cvičení.",
+      "body": [
+        "Když lidé přemýšlejí o výdeji energie, většinou počítají jen plánovaný sport. Ve skutečnosti ale obrovskou část denního energetického výdeje tvoří takzvaný NEAT — veškerý běžný pohyb mimo cvičení, od stání a chůze přes úklid až po gestikulaci.",
+        "Zatímco hodina cvičení zabere jen malý zlomek dne, drobné pohyby se sčítají po celých patnáct až šestnáct bdělých hodin. Mezi člověkem, který většinu dne prosedí, a člověkem v běžném denním provozu na nohou může rozdíl činit stovky i přes tisíc kilokalorií denně.",
+        "Tělo tak reaguje na celkový objem každodenního pohybu, ne jen na izolovanou návštěvu tělocvičny. Přirozená pohyblivost během dne je z pohledu metabolismu překvapivě silný motor."
+      ],
+      "sources": [
+        [
+          "Levine: Non-exercise activity thermogenesis (NEAT) (Best Pract Res Clin Endocrinol Metab, PubMed)",
+          "https://pubmed.ncbi.nlm.nih.gov/12468415/"
+        ]
+      ]
+    },
+    "vydech-tep": {
+      "id": "vydech-tep",
+      "kind": "fakt",
+      "topic": "Dech",
+      "claim": "Při každém nádechu srdce nepatrně zrychlí a při delším výdechu zase zpomalí.",
+      "body": [
+        "Zdravé srdce v klidu nebije s mechanickou přesností metronomu. Naopak — rozestupy mezi jednotlivými údery se plynule mění v rytmu dýchání, čemuž fyziologie říká respirační sinusová arytmie.",
+        "Při nádechu se na chvíli utlumí brzdný vliv bloudivého nervu a tep mírně zrychlí, aby krev rychleji prošla okysličenými plícemi. Při výdechu se bloudivý nerv — hlavní dráha zklidňujícího parasympatiku — znovu naplno zapojí a srdeční frekvence znatelně klesne.",
+        "Tahle jemná souhra šetří srdci práci a zároveň propojuje dech s nervovým systémem. Výrazné kolísání tepu v rytmu dechu je přirozeným znakem pružného a zdravě reagujícího oběhu."
+      ],
+      "sources": [
+        [
+          "Yasuma & Hayano: Respiratory sinus arrhythmia (Chest, PubMed)",
+          "https://pubmed.ncbi.nlm.nih.gov/14769752/"
+        ],
+        [
+          "Menuet et al.: Redefining respiratory sinus arrhythmia as respiratory heart rate variability (Nat Rev Cardiol, PubMed)",
+          "https://pubmed.ncbi.nlm.nih.gov/40328963/"
+        ]
+      ]
+    },
+    "svalova-vlakna": {
+      "id": "svalova-vlakna",
+      "kind": "fakt",
+      "topic": "Svaly",
+      "claim": "Každý sval je směsí pomalých vytrvalostních a rychlých silových vláken, jejichž vlastnosti se mění podle zátěže.",
+      "body": [
+        "Lidské svaly nejsou jednolitá hmota se stejnou výdrží a rychlostí. Každý kosterní sval v sobě kombinuje pomalá vlákna typu I, která skvěle využívají kyslík a vydrží pracovat dlouho bez únavy, a rychlá vlákna typu II, která dokážou vyvinout prudkou sílu a rychlost.",
+        "Základní poměr těchto vláken je zčásti dán genetikou i funkcí konkrétního svalu — například svaly držící páteř mají více vytrvalostních vláken než rychlé svaly okohybné. Výrazná část rychlých vláken je ale překvapivě tvárná a dokáže měnit svůj metabolický profil podle toho, jakou zátěž tělo dlouhodobě dostává.",
+        "Díky téhle kombinaci zvládne stejná lidská noha jít celé hodiny do kopce i během zlomku sekundy uskočit před překážkou. Svalová soustava je navržená jako univerzální nástroj, ne jednoúčelový stroj."
+      ],
+      "sources": [
+        [
+          "Dave et al.: Anatomy, Skeletal Muscle (NCBI StatPearls, PubMed)",
+          "https://pubmed.ncbi.nlm.nih.gov/30725921/"
+        ]
+      ]
+    },
+    "jatra-regenerace": {
+      "id": "jatra-regenerace",
+      "kind": "fakt",
+      "topic": "Orgány",
+      "claim": "Játra jsou jediný vnitřní orgán člověka, který dokáže dorůst zpět do původní velikosti i po ztrátě většiny tkáně.",
+      "body": [
+        "Zatímco většina vnitřních orgánů po větším poškození vytvoří jizvu, lidská játra mají výjimečnou schopnost plnohodnotné regenerace. I když chirurg odstraní více než polovinu jaterní tkáně, zbývající část dokáže během několika týdnů dorůst zpět k původní hmotnosti a funkci.",
+        "Děje se tak proto, že dospělé jaterní buňky — hepatocyty — zůstávají v pohotovosti a po ztrátě tkáně se dokážou rychle znovu začít dělit. Proces je přesně řízený růstovými signály, takže játra zastaví růst ve chvíli, kdy dosáhnou velikosti odpovídající potřebám organismu.",
+        "Právě tato biologická vlastnost umožňuje například dárcovství části jater od žijícího dárce. Jak dárcova zbývající část, tak transplantovaný štěp u příjemce se dokážou přestavět do plně funkčního orgánu."
+      ],
+      "sources": [
+        [
+          "Michalopoulos & Bhushan: Liver regeneration: biological and pathological mechanisms (Nat Rev Gastroenterol Hepatol, PubMed)",
+          "https://pubmed.ncbi.nlm.nih.gov/32764740/"
+        ]
+      ]
+    },
+    "kuze-obnova": {
+      "id": "kuze-obnova",
+      "kind": "fakt",
+      "topic": "Kůže",
+      "claim": "Vrchní vrstva lidské kůže se úplně obmění přibližně každý měsíc.",
+      "body": [
+        "Pokožka, kterou na sobě vidíme dnes, není táž, jakou jsme měli před pár týdny. Svrchní vrstva kůže se nepřetržitě obnovuje z hloubky směrem k povrchu a celý tento cyklus trvá u zdravého dospělého člověka zhruba čtyři až šest týdnů.",
+        "V nejhlubší zárodečné vrstvě pokožky se neustále dělí nové buňky zvané keratinocyty. Postupně jsou vytlačovány vzhůru, plní se pevnou bílkovinou keratinem, zplošťují se a na povrchu vytvoří odolnou ochrannou bariéru, ze které se nakonec nenápadně odloupnou.",
+        "Tahle tichá a stálá výměna chrání tělo před vysycháním, drobným odřením i mikroorganismy. Kůže tak funguje jako živý štít, který sám sebe bez přestání opravuje."
+      ],
+      "sources": [
+        [
+          "Weinstein et al.: Cell proliferation in normal epidermis (J Invest Dermatol, PubMed)",
+          "https://pubmed.ncbi.nlm.nih.gov/6725985/"
+        ]
+      ]
+    },
+    "chuze-tvorivost": {
+      "id": "chuze-tvorivost",
+      "kind": "fakt",
+      "topic": "Mozek",
+      "claim": "Obyčejná chůze prokazatelně zvyšuje příliv originálních nápadů ve srovnání se sezením.",
+      "body": [
+        "Mnoho spisovatelů, vědců i učitelů si všimlo, že nejlepší nápady často nepřicházejí u stolu, ale za chůze. Experimentální psychologie ukázala, že nejde jen o hezký zvyk — lidé při chůzi skutečně vymýšlejí znatelně více nových a neotřelých řešení než vsedě.",
+        "Zajímavé je, že efekt se projevil i při chůzi v uzavřené místnosti na pásu bez výhledu do přírody, a přetrvával ještě krátce po zastavení. Rytmický pohyb zlepšuje prokrvení mozku, lehce uvolňuje sevřenou pozornost a podporuje volnější propojování vzdálenějších souvislostí.",
+        "Naproti tomu u úloh s jedinou přesnou odpovědí chůze takový rozdíl nedělala. Pohyb těla tak zjevně neotevírá jen plíce a svaly, ale i prostor pro tvořivé myšlení."
+      ],
+      "sources": [
+        [
+          "Oppezzo & Schwartz: Give your ideas some legs: the positive effect of walking on creative thinking (J Exp Psychol Learn Mem Cogn, PubMed)",
+          "https://pubmed.ncbi.nlm.nih.gov/24749966/"
+        ]
+      ]
+    },
+    "uchop-kondice": {
+      "id": "uchop-kondice",
+      "kind": "fakt",
+      "topic": "Síla",
+      "claim": "Síla stisku ruky není jen o předloktí — ve výzkumech spolehlivě vypovídá o celkové kondici těla.",
+      "body": [
+        "Jednoduché stisknutí siloměru v dlani vypadá jako malý lokální test, v medicíně a sportovních vědách ale patří k nejpřekvapivěji přesným ukazatelům celkového tělesného stavu. Síla úchopu úzce souvisí s množstvím svalové hmoty, funkcí nervového systému i celkovou vitalitou.",
+        "Důvodem není to, že by samotné svaly předloktí chránily srdce nebo kosti. Úchop je spíš citlivým zrcadlem toho, jak aktivně člověk tělo používá, jak dobře funguje jeho nervosvalové řízení a jakou si udržuje silovou rezervu.",
+        "Proto se jednoduché měření stisku dnes využívá napříč výzkumem stárnutí i rehabilitace. Ruka v něm funguje jako rychlé okénko do kondice celého pohybového aparátu."
+      ],
+      "sources": [
+        [
+          "Bohannon: Grip Strength: An Indispensable Biomarker For Older Adults (Clin Interv Aging, PubMed)",
+          "https://pubmed.ncbi.nlm.nih.gov/31631989/"
+        ]
+      ]
+    },
+    "sliny-traveni": {
+      "id": "sliny-traveni",
+      "kind": "fakt",
+      "topic": "Trávení",
+      "claim": "Trávení nezačíná v žaludku, ale už v ústech — enzym ve slinách rozkládá škrob během prvních vteřin žvýkání.",
+      "body": [
+        "Když chvíli žvýkáte kousek nesladkého chleba, začne v ústech chutnat lehce nasládle. Není to klam — přímo na jazyku v tu chvíli probíhá první chemický krok trávení potravy.",
+        "Lidské sliny totiž nejsou jen voda na zvlhčení sousta. Obsahují enzym slinnou amylázu, která okamžitě štěpí dlouhé řetězce škrobu na kratší cukry, zatímco zuby zvětšují povrch potravy, aby se k ní enzymy snadno dostaly.",
+        "Sliny zároveň chrání zubní sklovinu před kyselinami, pomáhají rozpouštět látky pro chuťové pohárky a obalují sousto hlenem pro bezpečné polknutí. Už samotná ústa tak pracují jako promyšlená chemická laboratoř."
+      ],
+      "sources": [
+        [
+          "Dawes et al.: The functions of human saliva (Arch Oral Biol, PubMed)",
+          "https://pubmed.ncbi.nlm.nih.gov/25841068/"
+        ],
+        [
+          "Boehlke et al.: Salivary amylase (Arch Oral Biol, PubMed)",
+          "https://pubmed.ncbi.nlm.nih.gov/26043446/"
+        ]
+      ]
+    },
+    "strevo-nervy": {
+      "id": "strevo-nervy",
+      "kind": "fakt",
+      "topic": "Nervy",
+      "claim": "Ve stěně trávicího traktu žije vlastní síť stovek milionů nervových buněk, která řídí trávení i bez pokynu z mozku.",
+      "body": [
+        "Trávicí trubice není jen pasivní potrubí, kterým projde jídlo. Po celé délce jícnu, žaludku a střev je rozprostřena složitá enterická nervová soustava, která obsahuje stovky milionů neuronů — zhruba tolik, kolik má celá mícha.",
+        "Tato nervová síť sama vyhodnocuje složení a objem potravy, řídí rytmické vlny stahů střevní stěny, vylučování trávicích šťáv i místní prokrvení. Proto jí fyziologové často přezdívají druhý mozek.",
+        "S hlavním mozkem je přitom propojená obousměrnou dálnicí přes bloudivý nerv a chemické signály. Právě tahle hustá komunikace vysvětluje, proč se stres, napětí nebo radost tak bezprostředně ozývají v břiše."
+      ],
+      "sources": [
+        [
+          "Cryan et al.: The Microbiota-Gut-Brain Axis (Physiol Rev, PubMed)",
+          "https://pubmed.ncbi.nlm.nih.gov/31460832/"
+        ]
+      ]
+    },
+    "plice-plocha": {
+      "id": "plice-plocha",
+      "kind": "fakt",
+      "topic": "Dech",
+      "claim": "Kdyby se rozprostřely všechny plicní sklípky v lidských plicích, pokryly by plochu velkého bytu.",
+      "body": [
+        "Plíce se pohodlně vejdou do hrudního koše, přesto v sobě ukrývají obrovský pracovní povrch. V dospělých plicích jsou stovky milionů drobných plicních sklípků — alveolů — jejichž celková plocha dosahuje zhruba sedmdesáti metrů čtverečních.",
+        "Každý sklípek má stěnu tenčí než setina tloušťky lidského vlasu a je hustě obalený sítí jemných krevních vlásečnic. Díky této kombinaci obří plochy a minimální vzdálenosti dokáže kyslík přejít ze vzduchu do krve a oxid uhličitý zpět během zlomku sekundy.",
+        "Právě tahle důmyslná prostorová úspora umožňuje, aby tělo při náročném běhu dokázalo během minuty vyměnit násobně více plynů než v klidu."
+      ],
+      "sources": [
+        [
+          "Powers & Dhamoon: Physiology, Pulmonary Ventilation and Perfusion (NCBI StatPearls, PubMed)",
+          "https://pubmed.ncbi.nlm.nih.gov/30969729/"
+        ],
+        [
+          "Schittny: Development of the lung (Cell Tissue Res, PubMed)",
+          "https://pubmed.ncbi.nlm.nih.gov/28144783/"
+        ]
+      ]
+    },
+    "svaly-teplo": {
+      "id": "svaly-teplo",
+      "kind": "fakt",
+      "topic": "Termoregulace",
+      "claim": "Když se člověk třese zimou, svaly záměrně mění chemickou energii na teplo místo pohybu.",
+      "body": [
+        "Svalový třes v mrazu působí jako nepříjemná ztráta kontroly, ve skutečnosti jde ale o vysoce účinný nouzový ohřívač. Jakmile chladové receptory v kůži a centrum termoregulace v mozku zjistí, že tělesné jádro ztrácí teplo, spustí rychlé mimovolní stahy kosterních svalů.",
+        "Protože se přitom stahují protichůdné svalové skupiny proti sobě, nevzniká žádná užitečná mechanická práce — téměř sto procent spotřebované chemické energie se přemění přímo v teplo. Intenzivní třes dokáže klidovou tvorbu tepla zvýšit i několikanásobně.",
+        "Svaly tak neslouží jen k chůzi a zvedání břemen, ale i jako záložní topný systém, který chrání životně důležité orgány před podchlazením."
+      ],
+      "sources": [
+        [
+          "Castellani & Young: Human physiological responses to cold exposure (Auton Neurosci, PubMed)",
+          "https://pubmed.ncbi.nlm.nih.gov/26924539/"
+        ]
+      ]
+    },
+    "voda-zizen": {
+      "id": "voda-zizen",
+      "kind": "mytus",
+      "topic": "Hydratace",
+      "claim": "Pocit žízně není znak, že je na pití pozdě — je to přesný a včasný signál zdravého těla.",
+      "body": [
+        "Často se opakuje, že když člověk ucítí žízeň, už je dávno dehydratovaný. Fyziologie ale ukazuje, že u zdravého dospělého člověka funguje pocit žízně jako citlivě seřízený senzor, který se ozve včas, nikoli až v krizové situaci.",
+        "V hypotalamu mozku hlídají hustotu krve speciální osmoreceptory. Už nepatrné zvýšení koncentrace rozpuštěných látek v krevní plazmě — řádově o jedno až dvě procenta — vyvolá pocit žízně a zároveň dá ledvinám signál šetřit vodou.",
+        "Tělo si tak samo a spolehlivě hlídá vodní rovnováhu v běžném dni i při mírném pohybu. Výjimkou bývají spíš malí jedinci, velmi staří lidé nebo extrémní dlouhá zátěž v horku, kde může být vnímání žízně otupené."
+      ],
+      "sources": [
+        [
+          "Koshy & Tadi: Physiology, Osmoreceptors (NCBI StatPearls, PubMed)",
+          "https://pubmed.ncbi.nlm.nih.gov/32491442/"
+        ],
+        [
+          "Stricker & Sved: Thirst (Nutrition, PubMed)",
+          "https://pubmed.ncbi.nlm.nih.gov/11054586/"
+        ]
+      ]
+    },
+    "svaly-tuk-premena": {
+      "id": "svaly-tuk-premena",
+      "kind": "mytus",
+      "topic": "Tělo",
+      "claim": "Svaly se po přestání cvičení nikdy nemění v tuk — jde o dvě úplně odlišné tkáně.",
+      "body": [
+        "Mezi sportovci i laiky přežívá představa, že když člověk přestane pravidelně trénovat, vybudované svaly se mu časem přemění v tuk. Biologicky je něco takového nemožné, stejně jako se kost nemůže proměnit v kůži.",
+        "Svalová vlákna a tukové buňky mají zcela odlišnou stavbu, původ i úkol. Když zmizí tréninkový podnět, svalová vlákna se postupně zmenší — nastává svalová atrofie — a pokud si člověk zároveň nechá stejný příjem jídla při nižším výdeji, tělo začne ukládat přebytečnou energii do tukové tkáně.",
+        "Klamný dojem přeměny vzniká jen proto, že oba děje probíhají souběžně. Ve skutečnosti ubývá jedna tkáň a přibývá druhá, ale žádná svalová buňka se na tuk nikdy nepromění."
+      ],
+      "sources": [
+        [
+          "Dave et al.: Anatomy, Skeletal Muscle (NCBI StatPearls, PubMed)",
+          "https://pubmed.ncbi.nlm.nih.gov/30725921/"
+        ],
+        [
+          "Rahmati et al.: Myonuclear permanence in skeletal muscle memory (J Cachexia Sarcopenia Muscle, PubMed)",
+          "https://pubmed.ncbi.nlm.nih.gov/35961635/"
+        ]
+      ]
+    },
+    "protazeni-svalovka": {
+      "id": "protazeni-svalovka",
+      "kind": "mytus",
+      "topic": "Zranění",
+      "claim": "Protahování po náročném tréninku svalovici druhý den neodstraní.",
+      "body": [
+        "Po těžkém výběhu nebo posilování si mnoho lidí poctivě protáhne nohy v naději, že je druhý den nebudou bolet svaly. Rozsáhlé přehledy kontrolovaných studií ale opakovaně ukázaly, že statické protahování před ani po zátěži opožděnou svalovou bolestivost prakticky nezmírní.",
+        "Svalovice totiž nevzniká zkrácením nebo zatuhnutím svalu, které by šlo vyžehlit tahem. Je výsledkem drobných mikroskopických poškození svalových vláken a následné přirozené zánětlivé a opravné reakce, která vrcholí jeden až dva dny po nezvyklé zátěži.",
+        "Protahování může být příjemné na uvolnění a dlouhodobě rozvíjí rozsah pohybu, ale jako pojistka proti svalovici nefunguje. Nejspolehlivější cestou, jak svaly chránit, je postupné zvykání na nový typ zátěže."
+      ],
+      "sources": [
+        [
+          "Herbert et al.: Stretching to prevent or reduce muscle soreness after exercise (Cochrane Database Syst Rev, PubMed)",
+          "https://pubmed.ncbi.nlm.nih.gov/21735398/"
+        ]
+      ]
+    },
+    "kosti-voda": {
+      "id": "kosti-voda",
+      "kind": "mytus",
+      "topic": "Kosti",
+      "claim": "Kosti nejsou suchý kámen — živá kostní tkáň je zhruba z pětiny až třetiny tvořena vodou.",
+      "body": [
+        "Když si lidé představí kost, vybaví se jim suchý bílý exponát ze školní vitríny. Živá kost uvnitř lidského těla je ale výrazně jiný materiál — kromě minerálů a pružných kolagenových vláken tvoří přibližně dvacet až třicet procent jejího objemu voda.",
+        "Voda v kostech není jen pasivní výplň, ale důležitý konstrukční prvek. Obklopuje kolagen i minerální krystaly, umožňuje přenos živin k živým kostním buňkám a dodává kosti houževnatost, díky níž dokáže pohlcovat rázy bez prasknutí.",
+        "Jakmile kost ztratí vodu — jak se děje u vysušených preparátů nebo zčásti s věkem — stává se výrazně křehčí. Právě spojení tvrdého minerálu, pružného kolagenu a vody dělá z lidské kostry tak odolný kompozit."
+      ],
+      "sources": [
+        [
+          "Surowiec et al.: In Vivo Assessment of Bone Quality Without X-rays (Curr Osteoporos Rep, PubMed)",
+          "https://pubmed.ncbi.nlm.nih.gov/38227178/"
+        ],
+        [
+          "Willett et al.: Bone collagen network integrity and fracture toughness (Bone, PubMed)",
+          "https://pubmed.ncbi.nlm.nih.gov/30394355/"
+        ]
+      ]
+    },
+    "hmat-prsty": {
+      "id": "hmat-prsty",
+      "kind": "fakt",
+      "topic": "Smysly",
+      "claim": "Bříška prstů patří k nejcitlivějším místům těla — dokážou rozlišit nerovnost tenčí než lidský vlas.",
+      "body": [
+        "Lidský hmat v konečcích prstů má rozlišení, které předčí většinu běžných představ. V experimentech dokázali lidé pouhým přejetím prstu rozpoznat mikroskopické vlnky na hladkém povrchu o výšce v řádu desítek nanometrů — tisíckrát tenčí než lidský vlas.",
+        "Za tuhle jemnost mohou tisíce specializovaných mechanoreceptorů namačkaných v kůži prstů a také samotné papilární linie otisků prstů. Když bříško klouže po povrchu, drobné rýhy zesilují vznikající vibrace přesně na frekvence, na které jsou nervová zakončení nejcitlivější.",
+        "Proto dokážeme poslepu najít správný klíč v kapse, odhadnout kvalitu látky nebo jemně dávkovat sílu při držení křehkého předmětu. Prsty jsou nejen nástroj k uchopení, ale i mimořádně přesný měřicí přístroj."
+      ],
+      "sources": [
+        [
+          "Skedung et al.: Feeling small: exploring the tactile perception limits (Sci Rep, PubMed)",
+          "https://pubmed.ncbi.nlm.nih.gov/24030568/"
+        ],
+        [
+          "Nakatani et al.: Mechanotransduction in epidermal Merkel cells (Pflugers Arch, PubMed)",
+          "https://pubmed.ncbi.nlm.nih.gov/25053537/"
+        ]
+      ]
+    },
+    "mitochondrie-svaly": {
+      "id": "mitochondrie-svaly",
+      "kind": "fakt",
+      "topic": "Energie",
+      "claim": "Pravidelný pohyb násobí ve svalech počet mitochondrií — buněčných elektráren, které vyrábějí energii z kyslíku.",
+      "body": [
+        "Každá svalová buňka obsahuje drobné organely zvané mitochondrie, které pomocí kyslíku přeměňují živiny na použitelnou buněčnou energii. Právě na jejich množství a výkonnosti závisí, jak dlouho sval vydrží pracovat bez rychlého vyčerpání.",
+        "Pravidelný vytrvalostní i intervalový pohyb spouští v buňkách řídicí dráhu kolem bílkoviny PGC-1α, která dává povel k tvorbě nových mitochondrií a propojuje je do hustší sítě. Už po několika týdnech tréninku tak dokážou svaly zpracovat výrazně více kyslíku.",
+        "Díky téhle přestavbě se tělo při stejném tempu méně zadýchává, šetří zásoby cukru a rychleji regeneruje mezi výkony. Vytrvalost se tak neodehrává jen v plicích, ale hluboko uvnitř každé svalové buňky."
+      ],
+      "sources": [
+        [
+          "Abrego-Guandique et al.: The impact of exercise on mitochondrial biogenesis in skeletal muscle (Biomol Concepts, PubMed)",
+          "https://pubmed.ncbi.nlm.nih.gov/40459444/"
+        ],
+        [
+          "Halling & Pilegaard: PGC-1α-mediated regulation of mitochondrial function (Appl Physiol Nutr Metab, PubMed)",
+          "https://pubmed.ncbi.nlm.nih.gov/32516539/"
         ]
       ]
     }
