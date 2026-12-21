@@ -3,10 +3,18 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Fakt dne o těle a pohybu. Jeden ověřený výrok denně, s vysvětlením a zdroji.">
-  <meta name="theme-color" content="#f4efe6">
+  <meta name="description" content="Fakt dne o lidském těle a pohybu. Každý den jeden ověřený výrok s ilustrací, srozumitelným vysvětlením a vědeckými zdroji.">
+  <meta name="theme-color" content="#f3ede2" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#121614" media="(prefers-color-scheme: dark)">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="cs_CZ">
+  <meta property="og:title" content="Fakt dne · Tělo a pohyb">
+  <meta property="og:description" content="Každý den jeden ověřený fakt o tom, jak úžasně funguje lidské tělo a pohyb — s ilustrací, vysvětlením a zdroji.">
   <title>Fakt dne</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,SOFT,wght@9..144,40,500..600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
@@ -14,9 +22,13 @@
     <div class="perspektiva">
       <div class="karta" id="karta">
         <div class="lice" id="lice" tabindex="0" role="button" aria-expanded="false" aria-controls="rub">
-          <img id="obrazek" alt="" hidden loading="lazy" decoding="async">
-          <h1 id="veta">Načítá se…</h1>
-          <span class="otoc" aria-hidden="true" title="Otočit">
+          <div class="ram-obrazku" id="ram-obrazku" hidden>
+            <img id="obrazek" alt="" decoding="async">
+          </div>
+          <div class="obsah-lice">
+            <h1 id="veta">Načítá se…</h1>
+          </div>
+          <span class="otoc" aria-hidden="true" title="Otočit kartu">
             <svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.2-5.5"/><path d="M20 4v5h-5"/></svg>
           </span>
         </div>
@@ -28,14 +40,17 @@
         </div>
       </div>
     </div>
+
     <div class="rada" role="toolbar" aria-label="K výroku">
       <button type="button" class="ikona" id="btn-kalendar" aria-haspopup="dialog" aria-controls="dialog-kalendar" aria-label="Kalendář a archiv" title="Kalendář">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3.5v4M16 3.5v4"/></svg>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3.5v3.5M16 3.5v3.5"/></svg>
       </button>
       <button type="button" class="ikona" id="btn-sdilet" aria-label="Sdílet odkaz na tento den" title="Sdílet">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="12" r="2"/><circle cx="17" cy="7" r="2"/><circle cx="17" cy="17" r="2"/><path d="M8 11.2 15 8.2M8 12.8l7 3"/></svg>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="12" r="2.1"/><circle cx="17" cy="6.8" r="2.1"/><circle cx="17" cy="17.2" r="2.1"/><path d="M8 11.1 15 7.8M8 12.9l7 3.3"/></svg>
       </button>
     </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
     <p class="sr" id="ohlas" aria-live="polite"></p>
     <noscript><p class="bez-js">Stránka vybírá výrok podle data a potřebuje JavaScript.</p></noscript>
   </main>
@@ -45,17 +60,20 @@
   <dialog id="dialog-kalendar" aria-labelledby="kalendar-nadpis">
     <div class="dialog-hlava">
       <h2 id="kalendar-nadpis">Archiv</h2>
-      <button type="button" class="ikona" data-zavri aria-label="Zavřít" title="Zavřít">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
-      </button>
+      <div class="dialog-akce">
+        <button type="button" class="tlacitko-dnes" id="btn-dnes" hidden>Dnes</button>
+        <button type="button" class="ikona ikona-mala" data-zavri aria-label="Zavřít" title="Zavřít">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+        </button>
+      </div>
     </div>
     <div class="dialog-telo">
       <div class="mesic-rada">
-        <button type="button" class="ikona" id="mesic-zpet" aria-label="Předchozí měsíc" title="Předchozí měsíc">
+        <button type="button" class="ikona ikona-mala" id="mesic-zpet" aria-label="Předchozí měsíc" title="Předchozí měsíc">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 6 8 12l6 6"/></svg>
         </button>
         <p id="mesic-nazev"></p>
-        <button type="button" class="ikona" id="mesic-dal" aria-label="Další měsíc" title="Další měsíc">
+        <button type="button" class="ikona ikona-mala" id="mesic-dal" aria-label="Další měsíc" title="Další měsíc">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m10 6 6 6-6 6"/></svg>
         </button>
       </div>
