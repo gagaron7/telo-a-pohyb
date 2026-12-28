@@ -100,7 +100,37 @@
       "protazeni-svalovka",
       "kosti-voda",
       "hmat-prsty",
-      "mitochondrie-svaly"
+      "mitochondrie-svaly",
+      "slachy-jadro",
+      "dech-co2",
+      "chrupavka-bez-cev",
+      "protazeni-vykon",
+      "opakovany-ucinek",
+      "lytkova-pumpa",
+      "hnedy-tuk",
+      "rem-atonie",
+      "kofein-vecer",
+      "ploche-nohy",
+      "svich-pazi",
+      "zada-klid",
+      "bolest-zazitek",
+      "krece-svalu",
+      "tenis-kost",
+      "velikostni-princip",
+      "nervova-sila",
+      "titin-pruzina",
+      "anticipace-postoje",
+      "toceni-ucho",
+      "mrkani-obrazovka",
+      "slepa-skvrna",
+      "reakce-sluch",
+      "spanek-vykon",
+      "nordic-hamstringy",
+      "myelin-uceni",
+      "vyska-rano",
+      "bezecke-opojeni",
+      "lehky-pohyb-laktat",
+      "ponorovy-reflex"
     ],
     "items": {
       "rust-posilovani": {
@@ -1722,6 +1752,584 @@
           [
             "PubMed – Halling a Pilegaard: PGC-1α a funkce mitochondrií",
             "https://pubmed.ncbi.nlm.nih.gov/32516539/"
+          ]
+        ]
+      },
+      "slachy-jadro": {
+        "id": "slachy-jadro",
+        "kind": "fakt",
+        "topic": "Šlachy",
+        "claim": "Jádro Achillovy šlachy vzniká během růstu a v dospělosti se už téměř neobměňuje.",
+        "body": [
+          "Achillova šlacha přenáší sílu z lýtkových svalů na patní kost a při každém odrazu snáší obrovské zatížení. Přesto je její vnitřní jádro překvapivě stálé – mnohem stálejší než sval, ke kterému patří.",
+          "Vědci toho využili díky uhlíku 14, jehož množství v ovzduší prudce vzrostlo při jaderných zkouškách v letech 1955–1963 a od té doby zase klesá. V jádře Achillovy šlachy dospělých zůstalo tolik tohoto uhlíku, kolik ho bylo v ovzduší v jejich prvních zhruba sedmnácti letech. Jádro šlachy se tedy vytvořilo během růstu a potom se už v podstatě neobnovovalo. Svalová tkáň se naproti tomu obměňovala průběžně.",
+          "Tím se dá vysvětlit, proč se poraněné šlachy hojí tak pomalu a proč potíže se šlachami bývají vleklé. Šlacha je z velké části tkáň, kterou si tělo vybudovalo v mládí, a proto jí prospívá dlouhodobá, postupně stupňovaná zátěž."
+        ],
+        "sources": [
+          [
+            "PubMed – Heinemeier a kol.: Jádro dospělé Achillovy šlachy se téměř neobnovuje (FASEB J)",
+            "https://pubmed.ncbi.nlm.nih.gov/23401563/"
+          ],
+          [
+            "PubMed – Magnusson a Kjaer: Jak šlacha reaguje na zátěž, stárnutí a zranění (J Physiol)",
+            "https://pubmed.ncbi.nlm.nih.gov/29920664/"
+          ]
+        ]
+      },
+      "dech-co2": {
+        "id": "dech-co2",
+        "kind": "mytus",
+        "topic": "Dech",
+        "claim": "Klidné dýchání neřídí hlavně nedostatek kyslíku, ale hladina oxidu uhličitého v krvi.",
+        "body": [
+          "Snadno se nabízí představa, že se nadechujeme proto, že tělo potřebuje kyslík. Při běžném, klidném dýchání je ale hlavním řídicím signálem oxid uhličitý, který vzniká v buňkách jako odpad látkové výměny.",
+          "Oxid uhličitý mění kyselost krve a mozkomíšního moku. Tuto změnu zachycují centrální chemoreceptory v mozkovém kmeni, například v retrotrapezoidním jádru, a spolu s periferními chemoreceptory v cévách upravují rytmus a hloubku dechu. Když oxidu uhličitého přibude, dýchání zesílí a přebytek se vydýchá, takže se jeho hladina i kyselost krve rychle vrátí do rovnováhy.",
+          "Dýchání tak funguje jako jemný regulátor vnitřního prostředí. Kyslíku má krev za běžných okolností dostatek, a proto o tom, jak usilovně dýcháme, rozhoduje především to, kolik oxidu uhličitého je potřeba z těla odvést."
+        ],
+        "sources": [
+          [
+            "PubMed – Guyenet a Bayliss: Nervové řízení dýchání a rovnováha oxidu uhličitého (Neuron)",
+            "https://pubmed.ncbi.nlm.nih.gov/26335642/"
+          ],
+          [
+            "NCBI StatPearls – Fyziologie: dechový pohon",
+            "https://pubmed.ncbi.nlm.nih.gov/29494021/"
+          ]
+        ]
+      },
+      "chrupavka-bez-cev": {
+        "id": "chrupavka-bez-cev",
+        "kind": "fakt",
+        "topic": "Klouby",
+        "claim": "Kloubní chrupavka nemá žádné cévy a živiny získává z kloubní tekutiny.",
+        "body": [
+          "Kloubní chrupavka pokrývá konce kostí v kloubu jako hladká, pružná vrstva. Je zvláštní tím, že do ní nevedou žádné cévy, a přesto v ní žijí buňky, které ji udržují a opravují.",
+          "Živiny se k těmto buňkám dostávají hlavně difuzí z kloubní tekutiny, která chrupavku omývá. Při pohybu se chrupavka střídavě stlačuje a uvolňuje a tekutina se v ní pohybuje. U malých molekul, jako je glukóza a kyslík, probíhá výměna převážně samotnou difuzí, u větších látek ji střídavé zatěžování zrychluje.",
+          "Chrupavka je tak závislá na pohybu kloubu. Pravidelné střídání zatížení a odlehčení při chůzi, běhu nebo cvičení pomáhá udržovat prostředí, ze kterého chrupavka žije."
+        ],
+        "sources": [
+          [
+            "PubMed – O’Hara, Urban a Maroudas: Vliv střídavého zatěžování na výživu kloubní chrupavky (Ann Rheum Dis)",
+            "https://pubmed.ncbi.nlm.nih.gov/2383080/"
+          ]
+        ]
+      },
+      "protazeni-vykon": {
+        "id": "protazeni-vykon",
+        "kind": "fakt",
+        "topic": "Protahování",
+        "claim": "Dlouhé statické protažení těsně před výkonem může na chvíli snížit sílu a výbušnost.",
+        "body": [
+          "Statické protažení znamená, že sval natáhneme do krajní polohy a chvíli v ní vydržíme. Mnoho lidí ho zařazuje těsně před výkon v domnění, že tím sval připraví na zátěž.",
+          "Přehledové práce ale ukazují, že záleží na délce protažení. Krátké statické protažení, do jedné minuty na svalovou skupinu, sílu a výbušnost sníží jen nepatrně, zhruba o jedno až dvě procenta. Pokud však protažení trvá déle než minutu, pokles bývá zřetelnější, přibližně o čtyři až sedm procent. Sval je po dlouhém protažení na chvíli méně schopný vyvinout prudkou sílu.",
+          "Když po protažení následuje běžné rozcvičení s pohybem, tento vliv se většinou ztratí. Dynamické protažení s plynulými pohyby naopak výkon mírně zlepšuje. Rozhoduje tedy nejen to, zda se protahujeme, ale i jak dlouho a co následuje potom."
+        ],
+        "sources": [
+          [
+            "PubMed – Behm a kol.: Okamžité účinky protahování na výkon (Appl Physiol Nutr Metab)",
+            "https://pubmed.ncbi.nlm.nih.gov/26642915/"
+          ],
+          [
+            "PubMed – Chaabene a kol.: Okamžité účinky statického protahování na sílu a výbušnost (Front Physiol)",
+            "https://pubmed.ncbi.nlm.nih.gov/31849713/"
+          ]
+        ]
+      },
+      "opakovany-ucinek": {
+        "id": "opakovany-ucinek",
+        "kind": "fakt",
+        "topic": "Svaly",
+        "claim": "Stejná nezvyklá zátěž bolí podruhé méně, protože sval se už po prvním setkání s ní přizpůsobí.",
+        "body": [
+          "Když člověk poprvé po dlouhé době běží z kopce nebo dělá nezvyklé dřepy, o den či dva později se často dostaví svalovice. Pokud stejnou činnost brzy zopakuje, bolest bývá výrazně menší.",
+          "Tomuto jevu se říká efekt opakované zátěže. Už jediná dávka cvičení, při kterém se sval napíná a zároveň prodlužuje, chrání před poškozením při dalším stejném cvičení. Na ochraně se podílejí změny ve stavbě svalových vláken, například přidání dalších sarkomer, tedy základních stažlivých jednotek, a také jiná zánětlivá odpověď.",
+          "Sval se tak na nezvyklou práci připraví velmi rychle. První setkání s novou zátěží bývá nejnepříjemnější, další už tělo zvládá s menším poškozením."
+        ],
+        "sources": [
+          [
+            "PubMed – McHugh: Efekt opakované zátěže a ochrana před poškozením svalu (Scand J Med Sci Sports)",
+            "https://pubmed.ncbi.nlm.nih.gov/12641640/"
+          ]
+        ]
+      },
+      "lytkova-pumpa": {
+        "id": "lytkova-pumpa",
+        "kind": "fakt",
+        "topic": "Cévy",
+        "claim": "Lýtka při chůzi fungují jako pumpa, která tlačí krev z nohou zpět k srdci.",
+        "body": [
+          "Krev se z nohou musí vracet k srdci směrem vzhůru, proti gravitaci. Samotný tlak, který vytváří srdce, by na to při stání a chůzi nestačil tak snadno.",
+          "Pomáhají lýtkové svaly. Když se při kroku stáhnou, stlačí hluboké žíly v lýtku a vytlačí z nich krev vzhůru. Zpětnému toku brání žilní chlopně, které fungují jako jednosměrné ventily. Když sval povolí, žíly se znovu naplní a při dalším kroku se vše opakuje.",
+          "Proto se chůzi někdy říká, že roztáčí druhé srdce v nohách. Každý krok pomáhá vrátit krev z dolních končetin, zatímco dlouhé nehybné stání tuto pumpu nechává v klidu."
+        ],
+        "sources": [
+          [
+            "PubMed – Recek: Činnost lýtkové pumpy a žilní oběh dolní končetiny (Int J Angiol)",
+            "https://pubmed.ncbi.nlm.nih.gov/24436580/"
+          ],
+          [
+            "PubMed – Miller a kol.: Svalová a dechová pumpa a návrat krve z dolní končetiny (J Physiol)",
+            "https://pubmed.ncbi.nlm.nih.gov/15649978/"
+          ]
+        ]
+      },
+      "hnedy-tuk": {
+        "id": "hnedy-tuk",
+        "kind": "fakt",
+        "topic": "Termoregulace",
+        "claim": "I dospělý člověk má hnědý tuk, který se v chladu aktivuje a vyrábí teplo.",
+        "body": [
+          "Kromě běžného bílého tuku, který ukládá energii, má tělo i tuk hnědý. Jeho buňky obsahují mnoho mitochondrií a bílkovinu UCP1, díky níž dokážou energii přeměňovat přímo na teplo.",
+          "Dlouho se předpokládalo, že hnědý tuk má význam jen u novorozenců. Snímky pozitronovou emisní tomografií ale ukázaly jeho ložiska i u dospělých, hlavně v oblasti krku a nad klíčními kostmi. Při mírném chladu se tato ložiska aktivují a začnou spotřebovávat energii na tvorbu tepla.",
+          "Zahřívání těla tedy nestojí jen na třesu svalů. Hnědý tuk přidává teplo bez pohybu, i když je ho u dospělého člověka jen malé množství."
+        ],
+        "sources": [
+          [
+            "PubMed – van Marken Lichtenbelt a kol.: Chladem aktivovaný hnědý tuk u zdravých mužů (N Engl J Med)",
+            "https://pubmed.ncbi.nlm.nih.gov/19357405/"
+          ],
+          [
+            "PubMed – Cypess a kol.: Hnědý tuk u dospělých lidí (N Engl J Med)",
+            "https://pubmed.ncbi.nlm.nih.gov/19357406/"
+          ]
+        ]
+      },
+      "rem-atonie": {
+        "id": "rem-atonie",
+        "kind": "fakt",
+        "topic": "Spánek",
+        "claim": "Ve fázi spánku, kdy se zdají nejživější sny, jsou kosterní svaly ochromené.",
+        "body": [
+          "Během noci se střídají klidnější fáze spánku a fáze REM, pojmenovaná podle rychlých pohybů očí. Právě v této fázi se nejčastěji zdají živé, dějové sny.",
+          "Mozek přitom aktivně vypíná napětí kosterních svalů. Tomuto stavu se říká svalová atonie a řídí ho okruhy v mozkovém kmeni. Svaly končetin a trupu tak zůstávají ochablé, zatímco mozek je velmi aktivní a oči se pod víčky rychle pohybují.",
+          "Díky tomu tělo během snění zůstává v klidu, i když se ve snu utíká nebo bojuje. Když tento mechanismus selže, může člověk své sny pohybově prožívat. Za běžných okolností ale ochromení svalů drží spící tělo v bezpečí."
+        ],
+        "sources": [
+          [
+            "PubMed – Vetrivelan a Bandaru: Nervové řízení REM spánku a svalové atonie (Curr Neurol Neurosci Rep)",
+            "https://pubmed.ncbi.nlm.nih.gov/38060134/"
+          ],
+          [
+            "NCBI StatPearls – Fyziologie: fáze spánku",
+            "https://pubmed.ncbi.nlm.nih.gov/30252388/"
+          ]
+        ]
+      },
+      "kofein-vecer": {
+        "id": "kofein-vecer",
+        "kind": "fakt",
+        "topic": "Kofein",
+        "claim": "Kofein může narušit spánek, i když si ho dáte šest hodin před ulehnutím.",
+        "body": [
+          "Kofein zahání ospalost tím, že v mozku blokuje adenosin, látku, která se během dne hromadí a zvyšuje potřebu spánku. Jeho účinek ale odeznívá pomalu, a proto může zasahovat do noci i tehdy, když už ho člověk nevnímá.",
+          "V jedné studii dostali dospělí 400 miligramů kofeinu buď těsně před spaním, nebo tři či šest hodin před ulehnutím. Ve všech třech případech byl spánek narušený víc než po placebu. I dávka užitá šest hodin předem zkrátila celkovou dobu spánku natolik, že to autoři považovali za významné.",
+          "Káva nebo energetický nápoj pozdě odpoledne tak může ovlivnit noc, aniž by si to člověk spojil s kofeinem. Čím blíž k ulehnutí kofein přijde, tím snáz spánek zkrátí a rozruší."
+        ],
+        "sources": [
+          [
+            "PubMed – Drake a kol.: Vliv kofeinu užitého 0, 3 nebo 6 hodin před spaním (J Clin Sleep Med)",
+            "https://pubmed.ncbi.nlm.nih.gov/24235903/"
+          ]
+        ]
+      },
+      "ploche-nohy": {
+        "id": "ploche-nohy",
+        "kind": "mytus",
+        "topic": "Chodidla",
+        "claim": "Plochá noha u malých dětí je většinou běžná fáze vývoje, ne nemoc.",
+        "body": [
+          "Rodiče se někdy leknou, když má malé dítě ploché chodidlo bez viditelné klenby. U kojenců a malých dětí je to ale velmi časté, protože chodidlo má víc tukového polštáře a vazy jsou volnější.",
+          "Ve většině případů jde o takzvanou flexibilní plochou nohu: klenba se objeví, když dítě stojí na špičkách nebo nohu odlehčí. Taková noha bývá nebolestivá a nijak neomezuje pohyb a s růstem se klenba u většiny dětí postupně vytvoří. Jiná situace nastává, když je noha bolestivá nebo ztuhlá, protože to může ukazovat na jiný problém.",
+          "Samotný pohled na nízkou klenbu u malého dítěte tedy ještě neznamená vadu. Odborné přehledy uvádějí, že dítě s pružnou plochou nohou bez bolesti stačí sledovat."
+        ],
+        "sources": [
+          [
+            "PubMed – Carr, Yang a Lather: Dětská plochá noha – přehled současných poznatků (Pediatrics)",
+            "https://pubmed.ncbi.nlm.nih.gov/26908688/"
+          ],
+          [
+            "NCBI StatPearls – Poruchy postavení dětského chodidla",
+            "https://pubmed.ncbi.nlm.nih.gov/37276311/"
+          ]
+        ]
+      },
+      "svich-pazi": {
+        "id": "svich-pazi",
+        "kind": "fakt",
+        "topic": "Biomechanika",
+        "claim": "Švih paží dokáže výskok z místa výrazně zvýšit.",
+        "body": [
+          "Při výskoku z podřepu nepracují jen nohy. Když se paže současně švihnou vzhůru, přidají celému tělu hybnost směrem nahoru.",
+          "U elitních volejbalistů byl výskok se švihem paží v průměru o 38 procent vyšší než stejný výskok s pažemi u těla. Švih zkrátil fázi, ve které tělo brzdí pohyb dolů, a pomohl vytvořit větší sílu při odrazu.",
+          "Výskok je proto pohyb celého těla. Paže nejsou jen doprovod, ale aktivní pomocník, který dokáže poslat těžiště výš."
+        ],
+        "sources": [
+          [
+            "PubMed – Vaverka a kol.: Vliv švihu paží na výskok u elitních volejbalistů (J Hum Kinet)",
+            "https://pubmed.ncbi.nlm.nih.gov/28149409/"
+          ]
+        ]
+      },
+      "zada-klid": {
+        "id": "zada-klid",
+        "kind": "mytus",
+        "topic": "Záda",
+        "claim": "Při běžné akutní bolesti zad je lepší zůstat přiměřeně v pohybu než ležet v posteli.",
+        "body": [
+          "Když záda náhle zabolí, působí jako nejpřirozenější řešení ulehnout a nehýbat se. Dřív se klid na lůžku při bolesti zad skutečně často předepisoval.",
+          "Souhrn randomizovaných studií v databázi Cochrane porovnal radu zůstat aktivní s radou ležet v posteli. U lidí s akutní bolestí zad vedla aktivita k o něco menší bolesti a o něco lepší schopnosti zvládat běžné činnosti než klid na lůžku.",
+          "Běžná akutní bolest zad tedy neznamená, že páteř potřebuje nehybnost. Šetrný pohyb v rozsahu, který člověk zvládne, vychází lépe než několikadenní ležení."
+        ],
+        "sources": [
+          [
+            "Cochrane – Dahm a kol.: Klid na lůžku, nebo aktivita při akutní bolesti zad (Cochrane Database Syst Rev)",
+            "https://pubmed.ncbi.nlm.nih.gov/20556780/"
+          ]
+        ]
+      },
+      "bolest-zazitek": {
+        "id": "bolest-zazitek",
+        "kind": "fakt",
+        "topic": "Bolest",
+        "claim": "Bolest není přesný otisk poškození tkáně, ale nepříjemný zážitek, na kterém se podílejí smysly i emoce.",
+        "body": [
+          "Bolest si často představujeme jako měřidlo, které ukazuje, jak moc je tělo poškozené. Ve skutečnosti je vztah mezi bolestí a poškozením mnohem volnější.",
+          "Mezinárodní asociace pro studium bolesti definuje bolest jako nepříjemný smyslový a emoční zážitek, který souvisí se skutečným nebo možným poškozením tkáně nebo se mu podobá. Bolest je tedy vždy osobní zkušenost. Vzniká v nervovém systému, který kromě signálů z těla zohledňuje i emoce, očekávání a okolnosti.",
+          "Proto může bolet i místo, kde není velké poškození, a naopak vážné zranění může být v zápalu hry chvíli téměř necítit. Bolest je skutečná a důležitá, ale nedá se číst jako přesný údaj o škodě v tkáni."
+        ],
+        "sources": [
+          [
+            "PubMed – Raja a kol.: Revidovaná definice bolesti Mezinárodní asociace pro studium bolesti (Pain)",
+            "https://pubmed.ncbi.nlm.nih.gov/32694387/"
+          ]
+        ]
+      },
+      "krece-svalu": {
+        "id": "krece-svalu",
+        "kind": "mytus",
+        "topic": "Křeče",
+        "claim": "Svalová křeč při sportu nevzniká jen z nedostatku tekutin nebo minerálů.",
+        "body": [
+          "Když sportovce v závěru závodu chytne bolestivá křeč do lýtka, obvyklé vysvětlení zní, že málo pil nebo se potem připravil o minerály. Toto vysvětlení je velmi rozšířené, ale důkazy pro něj jsou slabé.",
+          "Přehledová práce v British Journal of Sports Medicine ukázala, že teorie dehydratace a ztráty elektrolytů stojí hlavně na ojedinělých pozorováních a malých souborech případů. Výsledky čtyř prospektivních studií, které sportovce sledovaly předem, tyto teorie nepodpořily. Lépe odpovídá představa změněného nervového řízení: unavený sval dostává z nervů víc podnětů ke stažení a méně signálů k uvolnění.",
+          "Křeč proto není spolehlivý důkaz, že člověk málo pil. Často souvisí s únavou svalu a s tím, jak ho při velké zátěži řídí nervová soustava."
+        ],
+        "sources": [
+          [
+            "PubMed – Schwellnus: Příčina svalových křečí při sportu – nervové řízení, dehydratace, nebo ztráta elektrolytů? (Br J Sports Med)",
+            "https://pubmed.ncbi.nlm.nih.gov/18981039/"
+          ],
+          [
+            "NCBI StatPearls – Svalové křeče",
+            "https://pubmed.ncbi.nlm.nih.gov/29763070/"
+          ]
+        ]
+      },
+      "tenis-kost": {
+        "id": "tenis-kost",
+        "kind": "fakt",
+        "topic": "Kosti",
+        "claim": "Hrací paže tenistů má výrazně mohutnější kost než paže druhá.",
+        "body": [
+          "Kost se přestavuje podle toho, jak je zatěžovaná, a to hlavně tam, kde zátěž působí. Tenis je krásný příklad, protože jedna paže při úderech pracuje mnohem víc než druhá.",
+          "U bývalých finských tenistů na národní úrovni měla hrací paže o 14 až 27 procent víc kostní hmoty než paže druhá. Kost byla širší a měla silnější stěnu, zatímco hustota samotné kostní tkáně se mezi pažemi nelišila. Kost tedy zesílila hlavně tím, že narostla do šířky.",
+          "Zátěž tak působí na kost místně. Paže, která roky opakovaně nese údery, si vybuduje mohutnější a pevnější kost než paže, která jen doprovází pohyb."
+        ],
+        "sources": [
+          [
+            "PubMed – Haapasalo a kol.: Kost hrací paže tenistů roste do šířky (Bone)",
+            "https://pubmed.ncbi.nlm.nih.gov/10962345/"
+          ]
+        ]
+      },
+      "velikostni-princip": {
+        "id": "velikostni-princip",
+        "kind": "fakt",
+        "topic": "Nervy",
+        "claim": "Sval zapojuje své motorické jednotky postupně, od nejmenších k největším.",
+        "body": [
+          "Motorická jednotka je jeden motoneuron v míše spolu se svalovými vlákny, která ovládá. Malé motorické jednotky mají menší motoneurony a ovládají méně vláken, velké jednotky jich ovládají mnohem víc.",
+          "Když sval potřebuje sílu, nezapojí všechny jednotky najednou. Platí takzvaný Hennemanův princip velikosti: nejdřív se aktivují malé jednotky, které pracují přesně a vydrží dlouho. Teprve když je potřeba větší síla, přidávají se postupně větší a silnější jednotky.",
+          "Díky tomuto pořadí umí sval dávkovat sílu velmi jemně. Jinak zapojí svaly, když zvedáme tužku, a jinak, když zvedáme plnou bednu."
+        ],
+        "sources": [
+          [
+            "PubMed – Gordon a kol.: Stálost principu velikosti při zapojování motorických jednotek (Can J Physiol Pharmacol)",
+            "https://pubmed.ncbi.nlm.nih.gov/15523522/"
+          ]
+        ]
+      },
+      "nervova-sila": {
+        "id": "nervova-sila",
+        "kind": "fakt",
+        "topic": "Síla",
+        "claim": "V prvních týdnech posilování roste síla hlavně díky tomu, že se nervový systém naučí sval lépe zapojit.",
+        "body": [
+          "Kdo začne posilovat, často už po pár týdnech zvedne víc, i když svaly ještě viditelně nenarostly. Přírůstek síly totiž zpočátku nevzniká hlavně růstem svalu.",
+          "V osmitydenním silovém tréninku připadla větší část počátečního nárůstu síly na nervové faktory. Nervový systém se naučil zapojit víc motorických jednotek, vysílat povely rychleji a lépe sladit spolupráci svalů. Teprve po třech až pěti týdnech začal převažovat podíl hypertrofie, tedy skutečného růstu svalových vláken.",
+          "První pokroky při posilování jsou proto z velké části otázkou učení a koordinace. Síla roste i tehdy, když se na svalu ještě nic nezměnilo."
+        ],
+        "sources": [
+          [
+            "PubMed – Moritani a deVries: Nervové faktory a hypertrofie v průběhu nárůstu síly (Am J Phys Med)",
+            "https://pubmed.ncbi.nlm.nih.gov/453338/"
+          ]
+        ]
+      },
+      "titin-pruzina": {
+        "id": "titin-pruzina",
+        "kind": "fakt",
+        "topic": "Svaly",
+        "claim": "Uvnitř svalového vlákna je obří bílkovina titin, která funguje jako pružina.",
+        "body": [
+          "Sval se stahuje díky dvěma bílkovinám, aktinu a myosinu, které se po sobě posouvají. Mezi nimi je ale ještě třetí, méně známá složka – titin, největší bílkovina v lidském těle.",
+          "Titin spojuje tenká a tlustá vlákna sarkomery, základní stažlivé jednotky svalu. Funguje jako molekulární pružina: dává svalu pasivní napětí a pružnost, takže se protažené vlákno vrací zpět. Zároveň pomáhá řídit, jak sval vyvíjí sílu při různé délce.",
+          "Pružnost pohybu tedy nevzniká jen ve šlachách. Část pružení je uložená přímo uvnitř každého svalového vlákna."
+        ],
+        "sources": [
+          [
+            "PubMed – Linke: Titin a jeho funkce v pasivním i aktivním svalu (Annu Rev Physiol)",
+            "https://pubmed.ncbi.nlm.nih.gov/29131758/"
+          ]
+        ]
+      },
+      "anticipace-postoje": {
+        "id": "anticipace-postoje",
+        "kind": "fakt",
+        "topic": "Rovnováha",
+        "claim": "Ještě než pohneme rukou, tělo si předem zpevní postoj.",
+        "body": [
+          "Když zvedneme ruku nebo sáhneme po těžké tašce, změní se rozložení sil v těle. Kdyby postoj zůstal stejný, vlastní pohyb by nás mohl vychýlit z rovnováhy.",
+          "Nervový systém proto spouští takzvané anticipační posturální úpravy. Svaly trupu a nohou se aktivují o zlomek sekundy dřív než svaly, které provedou samotný pohyb, a předem vyrovnají síly, které teprve přijdou. Mozek tak pohyb předvídá a připraví na něj celé tělo.",
+          "Rovnováha tedy není jen opravování zakolísání. Velká část stability vzniká předem, díky přípravě, kterou si ani neuvědomujeme."
+        ],
+        "sources": [
+          [
+            "PubMed – Horak: Posturální orientace a rovnováha – nervové řízení stability (Age Ageing)",
+            "https://pubmed.ncbi.nlm.nih.gov/16926210/"
+          ],
+          [
+            "PubMed – Massion: Koordinace postojů a pohybu v průběhu vývoje (Neurosci Biobehav Rev)",
+            "https://pubmed.ncbi.nlm.nih.gov/9595556/"
+          ]
+        ]
+      },
+      "toceni-ucho": {
+        "id": "toceni-ucho",
+        "kind": "fakt",
+        "topic": "Smysly",
+        "claim": "Když se přestaneme točit, pocit otáčení ještě chvíli pokračuje.",
+        "body": [
+          "Otáčení hlavy a těla vnímá rovnovážné ústrojí ve vnitřním uchu. Jeho polokruhovité kanálky jsou naplněné tekutinou, která se při otáčení pohybuje a ohýbá smyslové vlásky.",
+          "Když se člověk po delším točení zastaví, tekutina se díky setrvačnosti ještě chvíli pohybuje dál. Mozek proto dostává signál, jako by se tělo stále otáčelo, jen opačným směrem. Oči dělají rychlé záškuby a vzniká pocit, že se svět točí.",
+          "Proto se po kolotoči nebo několika kotoulech okolí na okamžik motá, i když už stojíme. Rovnovážné ústrojí potřebuje chvilku, aby se srovnalo s klidem."
+        ],
+        "sources": [
+          [
+            "PubMed – Howard, Zacher a Allison: Pohyby očí a pocity otáčení po zastavení rotace (J Vestib Res)",
+            "https://pubmed.ncbi.nlm.nih.gov/9652480/"
+          ],
+          [
+            "NCBI StatPearls – Vestibulární dráhy",
+            "https://pubmed.ncbi.nlm.nih.gov/32491312/"
+          ]
+        ]
+      },
+      "mrkani-obrazovka": {
+        "id": "mrkani-obrazovka",
+        "kind": "fakt",
+        "topic": "Zrak",
+        "claim": "Při pohledu na obrazovku mrkáme méně a méně úplně, takže oči snáz vysychají.",
+        "body": [
+          "Každé mrknutí rozetře po povrchu oka slzný film, který ho zvlhčuje, chrání a udržuje hladký pro ostré vidění. Když mrkáme méně nebo víčka nedovřeme úplně, film se rychleji trhá.",
+          "Při sledování obrazovky se pozornost soustředí na obraz a frekvence mrkání klesá, často spolu s tím, že mrknutí nejsou úplná. Odborná zpráva TFOS o vlivu digitálního prostředí uvádí sníženou frekvenci a neúplnost mrkání mezi hlavními mechanismy, které zhoršují potíže s povrchem oka, jako je pálení, suchost a únava očí.",
+          "Unavené oči po dlouhém dni u obrazovky tedy často nesouvisejí jen se zrakem samotným. Podílí se na nich i to, že oko se při soustředěném pohledu méně často svlaží."
+        ],
+        "sources": [
+          [
+            "PubMed – Wolffsohn a kol.: TFOS Lifestyle – vliv digitálního prostředí na povrch oka (Ocul Surf)",
+            "https://pubmed.ncbi.nlm.nih.gov/37062428/"
+          ],
+          [
+            "PubMed – Sheppard a Wolffsohn: Digitální únava očí – výskyt, měření a zmírnění (BMJ Open Ophthalmol)",
+            "https://pubmed.ncbi.nlm.nih.gov/29963645/"
+          ]
+        ]
+      },
+      "slepa-skvrna": {
+        "id": "slepa-skvrna",
+        "kind": "fakt",
+        "topic": "Smysly",
+        "claim": "Slepou skvrnu v oku si běžně neuvědomujeme, protože ji mozek sám doplní.",
+        "body": [
+          "V každém oku je místo, kde zrakový nerv vystupuje ze sítnice. Nejsou tam žádné světločivné buňky, a proto se mu říká slepá skvrna.",
+          "Přesto v zorném poli nevnímáme žádnou díru. Mozek chybějící část obrazu doplní podle toho, co vidí v okolí, takže plocha působí souvisle. Tomuto jevu se říká percepční vyplnění a podílejí se na něm i nervové buňky v primární zrakové kůře.",
+          "Vidění tedy není jen pasivní otisk toho, co dopadne na sítnici. Mozek obraz aktivně skládá a místa, kde informace chybí, dokáže nenápadně zacelit."
+        ],
+        "sources": [
+          [
+            "PubMed – Komatsu, Kinoshita a Murakami: Doplňování slepé skvrny v primární zrakové kůře (Neurosci Res)",
+            "https://pubmed.ncbi.nlm.nih.gov/12413651/"
+          ],
+          [
+            "PubMed – Spillmann a kol.: Percepční vyplnění od okraje slepé skvrny (Vision Res)",
+            "https://pubmed.ncbi.nlm.nih.gov/17034833/"
+          ]
+        ]
+      },
+      "reakce-sluch": {
+        "id": "reakce-sluch",
+        "kind": "fakt",
+        "topic": "Reakce",
+        "claim": "Na zvukový signál reagujeme rychleji než na světelný.",
+        "body": [
+          "Reakční čas je doba od chvíle, kdy se objeví podnět, do začátku pohybu. Není stejný pro všechny smysly – záleží i na tom, zda podnět slyšíme, nebo vidíme.",
+          "V měřeních u zdravých dospělých byly reakce na zvukový podnět kratší než reakce na světelný nebo dotykový podnět. Zvuková dráha zpracuje signál rychleji, a tělo tak může dřív zahájit odpověď.",
+          "Proto se při startech v atletice používá výstřel. Sluch dává tělu rychlejší signál k pohybu než zrak, což při rozhodování o setinách sekundy hraje roli."
+        ],
+        "sources": [
+          [
+            "PubMed – Pascual-Leone a kol.: Reakční čas na sluchové, zrakové a dotykové podněty (Brain)",
+            "https://pubmed.ncbi.nlm.nih.gov/1559148/"
+          ]
+        ]
+      },
+      "spanek-vykon": {
+        "id": "spanek-vykon",
+        "kind": "fakt",
+        "topic": "Spánek",
+        "claim": "Když basketbalisté několik týdnů spali déle, zrychlili sprint a zpřesnili střelbu.",
+        "body": [
+          "Spánek se ve sportu někdy bere jen jako pauza mezi tréninky. Přitom právě během něj se tělo i mozek zotavují a ukládají si, co se naučily.",
+          "Hráči basketbalového týmu Stanfordovy univerzity nejprve několik týdnů spali jako obvykle a potom pět až sedm týdnů trávili v posteli nejméně deset hodin za noc. V průměru spali asi o 110 minut déle. Po tomto období zaběhli sprint rychleji a zlepšili přesnost trestných hodů i střelby ze střední vzdálenosti. Cítili se také méně ospalí a měli lepší náladu.",
+          "Delší spánek se tak projevil přímo ve výkonu na hřišti. Odpočinek v noci je součástí sportovní přípravy stejně jako samotný trénink."
+        ],
+        "sources": [
+          [
+            "PubMed – Mah a kol.: Prodloužení spánku a výkon univerzitních basketbalistů (Sleep)",
+            "https://pubmed.ncbi.nlm.nih.gov/21731144/"
+          ]
+        ]
+      },
+      "nordic-hamstringy": {
+        "id": "nordic-hamstringy",
+        "kind": "fakt",
+        "topic": "Zranění",
+        "claim": "Nordické zakopávání zařazené do preventivního programu snižuje počet zranění hamstringů zhruba na polovinu.",
+        "body": [
+          "Hamstringy, svaly na zadní straně stehna, patří při sprintu k nejčastěji zraněným svalům. Nejvíc trpí ve chvíli, kdy při došlapu brzdí pohyb nohy vpřed.",
+          "Nordické zakopávání je cvik, při kterém člověk klečí, partner mu drží kotníky a on pomalu spouští trup vpřed, zatímco hamstringy pohyb brzdí. Sval se tak posiluje právě při práci, kdy se napíná a prodlužuje. Souhrnná analýza studií s 8459 sportovci ukázala, že programy, které tento cvik obsahovaly, snížily výskyt zranění hamstringů zhruba na polovinu.",
+          "Cílená práce zadní strany stehen tedy neslouží jen výkonu. Je jedním z nejlépe doložených způsobů, jak riziko tohoto nepříjemného zranění snížit."
+        ],
+        "sources": [
+          [
+            "PubMed – van Dyk, Behan a Whiteley: Nordické zakopávání a poloviční výskyt zranění hamstringů (Br J Sports Med)",
+            "https://pubmed.ncbi.nlm.nih.gov/30808663/"
+          ]
+        ]
+      },
+      "myelin-uceni": {
+        "id": "myelin-uceni",
+        "kind": "fakt",
+        "topic": "Mozek",
+        "claim": "Když se učíme novou pohybovou dovednost, mění se v mozku i myelin, izolační obal nervových vláken.",
+        "body": [
+          "Myelin je tukový obal kolem nervových vláken. Funguje podobně jako izolace na elektrickém kabelu a umožňuje, aby signály běžely po nervových drahách rychle a přesně.",
+          "Dlouho se předpokládalo, že se myelin v dospělosti už příliš nemění. Měření u mladých dospělých, kteří absolvovali deset lekcí nové pohybové dovednosti rukou, ale ukázala, že v oblastech mozku zapojených do úkolu podíl myelinu vzrostl. Podobné změny bílé hmoty se objevily i u zvířat, která se učila obratně sahat po potravě.",
+          "Nácvik pohybu tedy nepřestavuje jen svaly a šedou hmotu mozku. Mění i izolaci nervových drah, po kterých se povely k pohybu šíří."
+        ],
+        "sources": [
+          [
+            "PubMed – Lakhani a kol.: Osvojování pohybové dovednosti podporuje plasticitu myelinu (Neural Plast)",
+            "https://pubmed.ncbi.nlm.nih.gov/27293906/"
+          ],
+          [
+            "PubMed – Sampaio-Baptista a kol.: Učení pohybové dovednosti mění bílou hmotu a myelinizaci (J Neurosci)",
+            "https://pubmed.ncbi.nlm.nih.gov/24336716/"
+          ]
+        ]
+      },
+      "vyska-rano": {
+        "id": "vyska-rano",
+        "kind": "fakt",
+        "topic": "Páteř",
+        "claim": "Ráno jsme o něco vyšší než později během dne.",
+        "body": [
+          "Tělesná výška se během dne nepatrně mění. Nejvyšší býváme po noci a během dopoledne se výška o něco sníží.",
+          "U školních dětí klesla výška mezi devátou a jedenáctou hodinou v průměru asi o tři milimetry a do jedné hodiny odpoledne ještě zhruba o další dva. Hlavní příčinou jsou meziobratlové ploténky, pružné polštářky mezi obratli. Přes den na ně působí váha těla a ztrácejí část tekutiny, takže se snižují. Vleže během noci tekutinu znovu nasají.",
+          "Rozdíl je malý, ale měřitelný, a proto záleží na denní době, kdy se výška měří. Páteř je tak každý den ráno o něco delší než večer."
+        ],
+        "sources": [
+          [
+            "PubMed – Voss a Bailey: Denní kolísání tělesné výšky (Arch Dis Child)",
+            "https://pubmed.ncbi.nlm.nih.gov/9389235/"
+          ],
+          [
+            "PubMed – Botsford, Esses a Ogilvie-Harris: Denní změny objemu meziobratlových plotének (Spine)",
+            "https://pubmed.ncbi.nlm.nih.gov/8009352/"
+          ]
+        ]
+      },
+      "bezecke-opojeni": {
+        "id": "bezecke-opojeni",
+        "kind": "mytus",
+        "topic": "Nálada",
+        "claim": "Příjemný pocit po běhu nevzniká jen díky endorfinům.",
+        "body": [
+          "Někteří lidé po delším běhu popisují lehkost, dobrou náladu a menší úzkost. Tomuto stavu se říká běžecké opojení a dlouho se vysvětloval vyplavením endorfinů.",
+          "Endorfiny ale zřejmě nejsou hlavním aktérem. Když dobrovolníci dostali látku, která opioidní receptory blokuje, euforie ani úleva od úzkosti po 45 minutách běhu nezmizely. Běh zároveň zvýšil hladinu endokanabinoidů, látek, které si tělo vyrábí samo a které se podílejí na náladě a pocitu pohody. Protože tyto látky snadno procházejí do mozku, považují se za pravděpodobnější vysvětlení.",
+          "Dobrá nálada po pohybu tak má pestřejší chemii, než se dlouho myslelo. Přesný podíl jednotlivých látek u lidí vědci stále zkoumají."
+        ],
+        "sources": [
+          [
+            "PubMed – Siebers a kol.: Euforie po cvičení nezávisí u lidí na endorfinech (Psychoneuroendocrinology)",
+            "https://pubmed.ncbi.nlm.nih.gov/33582575/"
+          ],
+          [
+            "PubMed – Siebers, Biedermann a Fuss: Způsobují endokanabinoidy běžecké opojení? (Neuroscientist)",
+            "https://pubmed.ncbi.nlm.nih.gov/35081831/"
+          ]
+        ]
+      },
+      "lehky-pohyb-laktat": {
+        "id": "lehky-pohyb-laktat",
+        "kind": "fakt",
+        "topic": "Regenerace",
+        "claim": "Lehký pohyb po maximálním výkonu odstraní laktát z krve rychleji než úplný klid.",
+        "body": [
+          "Po velmi intenzivní zátěži, třeba po sprintu na doraz, stoupne v krvi hladina laktátu. Laktát není odpad, který by svaly poškozoval, ale palivo, které tělo dál využívá, a po výkonu jeho hladina postupně klesá.",
+          "Když lidé po maximálním běhu pokračovali lehkým pohybem, klesal laktát v krvi rychleji než při úplném klidu. Nejrychleji mizel při mírném tempu kolem 80 procent laktátového prahu, tedy při zátěži, která je ještě pohodlná a dá se udržet delší dobu.",
+          "Úplné zastavení proto není nejrychlejší způsob, jak hladinu laktátu v krvi snížit. Klus nebo chůze v lehkém tempu po výkonu tento pokles urychlí."
+        ],
+        "sources": [
+          [
+            "PubMed – Devlin a kol.: Odstraňování laktátu po maximálním výkonu závisí na intenzitě aktivního zotavení (J Sports Med Phys Fitness)",
+            "https://pubmed.ncbi.nlm.nih.gov/24739289/"
+          ],
+          [
+            "PubMed – Van Hooren a Peake: Potřebujeme po cvičení vydýchání? (Sports Med)",
+            "https://pubmed.ncbi.nlm.nih.gov/29663142/"
+          ]
+        ]
+      },
+      "ponorovy-reflex": {
+        "id": "ponorovy-reflex",
+        "kind": "fakt",
+        "topic": "Reflexy",
+        "claim": "Když ponoříme obličej do studené vody a zadržíme dech, srdce se zpomalí.",
+        "body": [
+          "Lidské tělo má reakci, která připomíná potápějící se savce. Spouští se, když se voda dotkne obličeje a zároveň se zadrží dech.",
+          "Srdce se zpomalí, protože zesílí vliv parasympatiku, části nervové soustavy, která srdeční rytmus tlumí. Zároveň se zúží cévy v rukou a nohou, takže krev proudí přednostně k srdci a mozku. Nejsilněji tato reakce probíhá ve studené vodě.",
+          "Tělo tak při ponoření šetří kyslík pro nejdůležitější orgány. Zpomalení srdce tu není známkou slabosti, ale ochrannou reakcí, která pomáhá vydržet déle bez nádechu."
+        ],
+        "sources": [
+          [
+            "PubMed – Gooden: Mechanismus potápěcí reakce u člověka (Integr Physiol Behav Sci)",
+            "https://pubmed.ncbi.nlm.nih.gov/8018553/"
+          ],
+          [
+            "PubMed – Panneton a Gan: Potápěcí reakce savců a její nervové řízení (Front Neurosci)",
+            "https://pubmed.ncbi.nlm.nih.gov/32581683/"
           ]
         ]
       }
