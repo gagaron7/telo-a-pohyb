@@ -173,6 +173,13 @@
     );
     nastavObrazek(id);
     if (jeOtocena()) otoc(false);
+    var datumText = k.d + ". " + k.m + ". " + k.y;
+    var jeArchiv = iso !== prahaDnes();
+    var stitek = document.getElementById("archiv-stitek");
+    document.getElementById("archiv-datum").textContent = datumText;
+    stitek.hidden = !jeArchiv;
+    document.body.classList.toggle("v-archivu", jeArchiv);
+    document.getElementById("tisk-datum").textContent = "Fakt dne · " + k.d + ". " + mesiceMale[k.m - 1] + " " + k.y;
 
     var html = (fakt.body || []).map(function (odstavec) {
       return "<p>" + esc(odstavec) + "</p>";
@@ -256,8 +263,26 @@
     otoc(false);
   });
 
+  // Klepnutí vs. posun: kartu otočí jen čisté klepnutí, ne tah nebo scroll.
+  var dotyk = null;
+  var posunuto = false;
+  rub.addEventListener("pointerdown", function (e) {
+    dotyk = { x: e.clientX, y: e.clientY, s: rubScroll.scrollTop, t: Date.now() };
+    posunuto = false;
+  });
+  rub.addEventListener("pointermove", function (e) {
+    if (!dotyk) return;
+    if (Math.abs(e.clientX - dotyk.x) > 8 || Math.abs(e.clientY - dotyk.y) > 8) posunuto = true;
+  });
+  rub.addEventListener("pointercancel", function () { posunuto = true; });
+  rubScroll.addEventListener("scroll", function () { if (dotyk) posunuto = true; }, { passive: true });
   rub.addEventListener("click", function (e) {
+    var d = dotyk;
+    dotyk = null;
     if (e.target.closest("a, button")) return;
+    if (d && (posunuto || Math.abs(rubScroll.scrollTop - d.s) > 2 || Date.now() - d.t > 600)) return;
+    var vyber = window.getSelection && String(window.getSelection());
+    if (vyber) return;
     otoc(false);
   });
 
@@ -289,6 +314,7 @@
   document.getElementById("btn-kalendar").addEventListener("click", function () {
     pohled = rozpad(aktualniIso || prahaDnes());
     kresliMesic();
+    kresliPrehled();
     otevri(dialog, this);
   });
 
@@ -340,7 +366,7 @@
 
     if (navigator.share) {
       navigator.share({
-        title: document.title,
+        title: "Fakt dne · Tělo a pohyb",
         text: fakt ? fakt.claim : "Fakt dne o těle a pohybu",
         url: cil
       }).catch(function (err) {
@@ -350,6 +376,114 @@
     } else {
       zkopirujOdkaz(cil);
     }
+  });
+
+  // ---- Přehled: hledání a témata (jen zveřejněné dny) ----
+  var hledat = document.getElementById("hledat");
+  var temataEl = document.getElementById("temata");
+  var seznam = document.getElementById("seznam");
+  var pocetEl = document.getElementById("pocet");
+  var tabK = document.getElementById("tab-kalendar");
+  var tabP = document.getElementById("tab-prehled");
+  var panelK = document.getElementById("panel-kalendar");
+  var panelP = document.getElementById("panel-prehled");
+  var tema = "";
+
+  function bezDiakritiky(t) {
+    return String(t).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+  }
+
+  function zverejnene() {
+    var dnes = prahaDnes();
+    var out = [];
+    var n = dnuMezi(banka.launch, dnes);
+    for (var i = n; i >= 0; i -= 1) {
+      var L = rozpad(banka.launch);
+      var dt = new Date(Date.UTC(L.y, L.m - 1, L.d + i));
+      var iso = sloz(dt.getUTCFullYear(), dt.getUTCMonth() + 1, dt.getUTCDate());
+      if (iso > dnes) continue;
+      var id = idProDen(iso);
+      var f = banka.items[id];
+      out.push({ iso: iso, id: id, fakt: f, text: bezDiakritiky([f.claim, f.topic, id].concat(f.body || []).join(" ")) });
+    }
+    return out;
+  }
+
+  function sklonujFakt(n) {
+    if (n === 1) return "1 fakt";
+    if (n >= 2 && n <= 4) return n + " fakty";
+    return n + " faktů";
+  }
+
+  function kresliPrehled() {
+    var vse = zverejnene();
+    var temata = [];
+    vse.forEach(function (x) { if (x.fakt.topic && temata.indexOf(x.fakt.topic) < 0) temata.push(x.fakt.topic); });
+    temata.sort(function (a, b) { return a.localeCompare(b, "cs"); });
+    if (tema && temata.indexOf(tema) < 0) tema = "";
+    temataEl.innerHTML = [""].concat(temata).map(function (t) {
+      return "<button type=\"button\" class=\"tema\" data-tema=\"" + esc(t) + "\" aria-pressed=\"" + (t === tema ? "true" : "false") + "\">" + esc(t || "Vše") + "</button>";
+    }).join("");
+    var slova = bezDiakritiky(hledat.value).trim().split(/\s+/).filter(Boolean);
+    var vysledek = vse.filter(function (x) {
+      if (tema && x.fakt.topic !== tema) return false;
+      return slova.every(function (s) { return x.text.indexOf(s) >= 0; });
+    });
+    pocetEl.textContent = vysledek.length ? sklonujFakt(vysledek.length) : "";
+    if (!vysledek.length) {
+      seznam.innerHTML = "<li class=\"prazdno\">Nic jsme nenašli. Zkuste jiné slovo nebo téma.</li>";
+      return;
+    }
+    seznam.innerHTML = vysledek.map(function (x) {
+      var k = rozpad(x.iso);
+      return "<li><button type=\"button\" class=\"polozka" + (x.iso === aktualniIso ? " aktivni" : "") + "\" data-den=\"" + x.iso + "\" data-id=\"" + esc(x.id) + "\">" +
+        "<span class=\"polozka-hlava\"><time datetime=\"" + x.iso + "\">" + k.d + ". " + k.m + ". " + k.y + (x.iso === prahaDnes() ? " · dnes" : "") + "</time>" +
+        (x.fakt.topic ? "<span class=\"stitek-tema\">" + esc(x.fakt.topic) + "</span>" : "") + "</span>" +
+        "<span class=\"polozka-veta\">" + esc(x.fakt.claim) + "</span></button></li>";
+    }).join("");
+  }
+
+  function prepniTab(naPrehled, fokus) {
+    tabK.setAttribute("aria-selected", naPrehled ? "false" : "true");
+    tabP.setAttribute("aria-selected", naPrehled ? "true" : "false");
+    tabK.tabIndex = naPrehled ? -1 : 0;
+    tabP.tabIndex = naPrehled ? 0 : -1;
+    panelK.hidden = naPrehled;
+    panelP.hidden = !naPrehled;
+    dialog.classList.toggle("rezim-prehled", naPrehled);
+    if (naPrehled) kresliPrehled();
+    if (fokus) (naPrehled ? tabP : tabK).focus();
+  }
+
+  tabK.addEventListener("click", function () { prepniTab(false); });
+  tabP.addEventListener("click", function () { prepniTab(true); });
+  [tabK, tabP].forEach(function (t) {
+    t.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowLeft" || e.key === "ArrowRight") {
+        e.preventDefault();
+        prepniTab(t === tabK, true);
+      }
+    });
+  });
+  hledat.addEventListener("input", kresliPrehled);
+  temataEl.addEventListener("click", function (e) {
+    var b = e.target.closest("[data-tema]");
+    if (!b) return;
+    tema = b.getAttribute("data-tema");
+    kresliPrehled();
+    var akt = temataEl.querySelector("[aria-pressed='true']");
+    if (akt && akt.scrollIntoView) akt.scrollIntoView({ block: "nearest", inline: "nearest" });
+  });
+  seznam.addEventListener("click", function (e) {
+    var b = e.target.closest("[data-den]");
+    if (!b) return;
+    vyber(b.getAttribute("data-den"), true);
+    zavri(dialog);
+  });
+
+  document.getElementById("btn-zpet-dnes").addEventListener("click", function () {
+    vyber(prahaDnes(), true);
+    lice.focus();
   });
 
   window.addEventListener("popstate", function () {

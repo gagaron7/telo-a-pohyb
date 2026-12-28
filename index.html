@@ -5,11 +5,27 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Fakt dne o lidském těle a pohybu: každý den jeden ověřený fakt s ilustrací, srozumitelným vysvětlením a vědeckými zdroji.">
   <meta name="theme-color" content="#f3ede2" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#121614" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#1c1814" media="(prefers-color-scheme: dark)">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="cs_CZ">
   <meta property="og:title" content="Fakt dne · Tělo a pohyb">
   <meta property="og:description" content="Každý den jeden ověřený fakt o tom, jak úžasně funguje lidské tělo a pohyb, s ilustrací, vysvětlením a zdroji.">
+  <meta property="og:url" content="https://gagaron7.github.io/telo-a-pohyb/">
+  <meta property="og:site_name" content="Fakt dne · Tělo a pohyb">
+  <meta property="og:image" content="https://gagaron7.github.io/telo-a-pohyb/images/og-preview.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Fakt dne · Tělo a pohyb – každý den jeden ověřený fakt">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Fakt dne · Tělo a pohyb">
+  <meta name="twitter:description" content="Každý den jeden ověřený fakt o lidském těle a pohybu.">
+  <meta name="twitter:image" content="https://gagaron7.github.io/telo-a-pohyb/images/og-preview.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Fakt dne">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <title>Fakt dne · Tělo a pohyb</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -19,6 +35,7 @@
 </head>
 <body>
   <main>
+    <p class="tisk-datum" id="tisk-datum" aria-hidden="true"></p>
     <div class="perspektiva">
       <div class="karta" id="karta">
         <div class="lice" id="lice" tabindex="0" role="button" aria-expanded="false" aria-controls="rub">
@@ -39,6 +56,11 @@
           </button>
         </div>
       </div>
+    </div>
+
+    <div class="archiv-stitek" id="archiv-stitek" hidden>
+      <span class="archiv-text"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3.5v3.5M16 3.5v3.5"/></svg><span>Archiv · <strong id="archiv-datum"></strong></span></span>
+      <button type="button" id="btn-zpet-dnes">Zpět na dnešek</button>
     </div>
 
     <div class="rada" role="toolbar" aria-label="Ovládání">
@@ -67,18 +89,32 @@
         </button>
       </div>
     </div>
-    <div class="dialog-telo">
+    <div class="prepinac" role="tablist" aria-label="Zobrazení archivu">
+      <button type="button" role="tab" id="tab-kalendar" aria-controls="panel-kalendar" aria-selected="true">Kalendář</button>
+      <button type="button" role="tab" id="tab-prehled" aria-controls="panel-prehled" aria-selected="false" tabindex="-1">Přehled</button>
+    </div>
+    <div class="dialog-telo" id="panel-kalendar" role="tabpanel" aria-labelledby="tab-kalendar">
       <div class="mesic-rada">
         <button type="button" class="ikona ikona-mala" id="mesic-zpet" aria-label="Předchozí měsíc" title="Předchozí měsíc">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 6 8 12l6 6"/></svg>
         </button>
-        <p id="mesic-nazev"></p>
+        <p id="mesic-nazev" aria-live="polite"></p>
         <button type="button" class="ikona ikona-mala" id="mesic-dal" aria-label="Další měsíc" title="Další měsíc">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m10 6 6 6-6 6"/></svg>
         </button>
       </div>
       <div class="tyden" aria-hidden="true"><span>po</span><span>út</span><span>st</span><span>čt</span><span>pá</span><span>so</span><span>ne</span></div>
       <div class="mriz" id="mriz"></div>
+      <div class="legenda" aria-hidden="true"><span><i class="l-dnes"></i>dnes</span><span><i class="l-vybrany"></i>právě čtete</span><span><i class="l-archiv"></i>v archivu</span></div>
+    </div>
+    <div class="dialog-telo prehled" id="panel-prehled" role="tabpanel" aria-labelledby="tab-prehled" hidden>
+      <div class="hledani">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+        <input type="search" id="hledat" placeholder="Hledat ve faktech…" autocomplete="off" spellcheck="false" aria-label="Hledat ve zveřejněných faktech">
+      </div>
+      <div class="temata" id="temata" role="group" aria-label="Filtrovat podle tématu"></div>
+      <p class="pocet" id="pocet" aria-live="polite"></p>
+      <ul class="seznam" id="seznam"></ul>
     </div>
   </dialog>
 
