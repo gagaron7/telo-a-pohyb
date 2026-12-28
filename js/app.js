@@ -102,7 +102,7 @@
     var chci = typeof naRub === "boolean" ? naRub : !jeOtocena();
     karta.classList.toggle("otocena", chci);
     lice.setAttribute("aria-expanded", chci ? "true" : "false");
-    lice.setAttribute("aria-label", chci ? "Otočit kartu zpět na výrok" : "Otočit kartu a zobrazit vysvětlení");
+    lice.setAttribute("aria-label", chci ? "Otočit kartu zpět na fakt" : "Otočit kartu a zobrazit vysvětlení");
     if (chci) {
       lice.tabIndex = -1;
       rub.tabIndex = 0;
@@ -239,7 +239,7 @@
   }
 
   if (!banka || !banka.order || !banka.order.length) {
-    veta.textContent = "Banka výroků se nenačetla.";
+    veta.textContent = "Fakty se nepodařilo načíst.";
     return;
   }
 
